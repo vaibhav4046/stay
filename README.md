@@ -23,20 +23,19 @@ Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-
 
 ## How it works
 
-```
- microphone ──► 16 kHz audio worklet ──► AssemblyAI streaming STT (Universal-3.6 Pro, turn detection)
-                                                       │ finished turn (text)
-                                                       ▼
-   safety gates first ─► crisis? medication? ─► fixed human help / fixed boundary, no model called
-                                                       │ otherwise
-                                                       ▼
-   intent (question, follow-up, task start, feeling, about Stay, about the screen) ─► the right kind of reply
-        │ about Stay: fixed true answers        │ about the screen with nothing shared: says so
-        ▼                                       ▼
-   language model (text) / vision model (one shrunk picture, only when you point at it)
-        │ reply sentences, spoken-friendly text (numbers and units said out loud)
-        ▼
-   AssemblyAI TTS-1 over WebSocket ──► audio worklet player ──► speaker      (a duck on your voice, a cancel on your words)
+```mermaid
+flowchart TD
+  mic["Microphone"] --> worklet["16 kHz audio worklet"]
+  worklet --> stt["AssemblyAI streaming STT<br/>Universal-3.6 Pro, turn detection"]
+  stt -->|"finished turn (text)"| gates["Safety gates first<br/>crisis? medication?"]
+  gates -->|"fixed human help / fixed boundary<br/>no model called"| fixed["Fixed reply"]
+  gates -->|"otherwise"| intent["Intent<br/>question · follow-up · task start · feeling<br/>about Stay · about the screen"]
+  intent -->|"about Stay"| stayans["Fixed true answers"]
+  intent -->|"about the screen, nothing shared"| noshare["Says so"]
+  intent --> model["Language model (text)<br/>Vision model: one shrunk picture,<br/>only when you point at it"]
+  model -->|"reply sentences, spoken-friendly text"| tts["AssemblyAI TTS-1 over WebSocket"]
+  tts --> player["Audio worklet player"]
+  player --> speaker["Speaker<br/>ducks on your voice, cancels on your words"]
 ```
 
 - If the model cannot answer, Stay says so in plain words. It never swaps in a stock coaching line.
