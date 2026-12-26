@@ -51,6 +51,7 @@ test('a choice the server did not accept is not shown as saved', async ({ page }
   await subscribedBrowser(page, 503);
   await page.goto('/app/settings');
   await page.getByTestId('checkin-morning').click();
-  await expect(page.getByRole('alert')).toBeVisible();
+  // Next.js adds its own role="alert" element (the route announcer), so name the one we mean.
+  await expect(page.getByRole('alert').filter({ hasText: 'Could not turn it on' })).toBeVisible();
   await expect(page.getByTestId('checkin-morning')).toBeChecked();
 });
