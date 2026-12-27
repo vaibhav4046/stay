@@ -108,7 +108,8 @@ function createResilientStream(
 
   /** Nothing usable came from the first answer: try the next model once, else say so. */
   async function recover(controller: ReadableStreamDefaultController<Uint8Array>, kind: 'unavailable' | 'timeout', why: string, failed?: string) {
-    console.warn('[stay] ' + why + (failed ? ' ' + failed.replace(/\s+/g, ' ').slice(0, 200) : ''));
+    // never log `failed`: the model writes the person's own words into it
+    console.warn('[stay] ' + why);
     // the model wrote a tool call the provider refused: if what it meant is clear, make that call
     const args = failed && repair ? repair(failed) : null;
     if (args) {
