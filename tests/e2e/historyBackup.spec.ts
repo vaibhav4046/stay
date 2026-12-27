@@ -41,7 +41,8 @@ test('nothing is sent until the person agrees; then it is saved, restored and de
 
   await page.getByTestId('backup-agree').check();
   await page.getByTestId('backup-on').click();
-  await expect(page.getByTestId('backup-count')).toContainText('1 entry');
+  // the first round trip to a cold server and database: slow on a busy machine (it once passed 5 s in a full run)
+  await expect(page.getByTestId('backup-count')).toContainText('1 entry', { timeout: 20_000 });
   expect(sent).toEqual(['POST /api/history/consent', 'POST /api/history']);
   expect(await violations(page), 'settings with the copy on').toEqual([]);
   // the key is out of reach of page scripts
