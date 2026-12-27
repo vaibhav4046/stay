@@ -117,6 +117,12 @@ describe('delete all my data', () => {
     expect(calls.map((c) => `${c.method} ${c.url}`)).toEqual(['DELETE /api/history']);
   });
 
+  it('remembers a delete the server refused, even when this device had no note of a copy', async () => {
+    status = () => 503;
+    await expect(deleteAllUserData()).rejects.toThrow(/server copy/);
+    expect(backupState()).toBe('delete_pending');
+  });
+
   it('does not fail for a person who never had a copy and is offline', async () => {
     status = () => 0;
     await expect(deleteAllUserData()).resolves.toBeUndefined();

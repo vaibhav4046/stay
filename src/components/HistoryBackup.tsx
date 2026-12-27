@@ -18,8 +18,6 @@ export function HistoryBackup() {
     // deletions still waiting go first, so that a copied-back list cannot bring a deleted entry with it
     await saveToServer([]);
     const found = await fetchServerHistory();
-    // the server has the yes but this browser lost its note of it (cleared storage): "On" must mean that new entries are sent
-    if (found?.consented && backupState() === 'off') resumeBackup();
     setStuck(backupState() === 'delete_pending');
     setServer(found);
   }, []);
@@ -39,6 +37,9 @@ export function HistoryBackup() {
     await refresh();
     setBusy(false);
   };
+
+  // false when the server still has a copy but this browser lost its note of it (cleared storage): nothing new is sent then
+  const sending = backupState() === 'on';
 
   const remove = () =>
     run(async () => {
@@ -60,7 +61,7 @@ export function HistoryBackup() {
       ) : server?.consented ? (
         <>
           <p className="text-ink-2 mt-2 text-[0.95rem]" data-testid="backup-count">
-            On. The server holds {entries(server.sessions.length)} for this browser.
+            {sending ? 'On.' : 'Not sending new entries.'} The server holds {entries(server.sessions.length)} for this browser.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <button
@@ -70,12 +71,13 @@ export function HistoryBackup() {
               onClick={() =>
                 run(async () => {
                   const back = mergeSessions(server.sessions);
+                  resumeBackup();
                   return `${entries(back)} copied back to this device.`;
                 })
               }
               data-testid="backup-restore"
             >
-              Copy back to this device
+              {sending ? 'Copy back to this device' : 'Copy back and keep it up to date'}
             </button>
             <button type="button" className="btn btn-danger" disabled={busy} onClick={remove} data-testid="backup-delete">
               Delete the server copy

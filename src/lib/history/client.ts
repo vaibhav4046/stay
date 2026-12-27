@@ -85,7 +85,11 @@ export function deleteServerHistory(): Promise<void> {
   if (backupState() === 'on') storage()?.setItem(BACKUP_KEY, 'delete_pending');
   return queued(async () => {
     const res = await send('DELETE', '/api/history');
-    if (!res.ok) throw Object.assign(new Error('The server copy could not be deleted.'), { status: res.status });
+    if (!res.ok) {
+      // the server answered with an error, so it may hold a copy that this device had no note of: remember it, and send nothing
+      storage()?.setItem(BACKUP_KEY, 'delete_pending');
+      throw Object.assign(new Error('The server copy could not be deleted.'), { status: res.status });
+    }
     storage()?.removeItem(BACKUP_KEY);
     storage()?.removeItem(PENDING_KEY);
   });
