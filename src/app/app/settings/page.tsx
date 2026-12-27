@@ -13,6 +13,8 @@ import type { AuditEventRecord } from '@/types/domain';
 import { useAuth } from '@/lib/auth/useAuth';
 import { AuthModal } from '@/components/AuthModal';
 import { KeysSection } from '@/components/KeysSection';
+import { HistoryBackup } from '@/components/HistoryBackup';
+import { Feedback } from '@/components/Feedback';
 import { StyleSettings } from '@/components/StyleSettings';
 import { ProactiveSettings } from '@/components/ProactiveSettings';
 import { PacingSettings } from '@/components/PacingSettings';
@@ -192,7 +194,7 @@ export default function SettingsPage() {
             </button>
           ) : (
             <div className="notice w-full" role="alertdialog" aria-labelledby="del-q">
-              <p id="del-q" className="text-ink">This permanently deletes your profile, sessions, check-ins and activity log. It can&apos;t be undone.</p>
+              <p id="del-q" className="text-ink">This permanently deletes your profile, sessions, check-ins, activity log and any server copy of your history. It can&apos;t be undone.</p>
               <div className="mt-3 flex gap-3">
                 <button
                   type="button"
@@ -228,6 +230,11 @@ export default function SettingsPage() {
         {deleted && <p className="meta mt-3" role="status">All data deleted.</p>}
         {deleteError && <p className="meta mt-3" style={{ color: "var(--color-danger)" }} role="alert">{deleteError}</p>}
       </section>
+
+      {/* keyed on the delete error: a delete that failed changes what this section must offer */}
+      <HistoryBackup key={deleteError ?? 'ok'} />
+
+      <Feedback />
 
       <section className="card p-5 sm:p-6" aria-labelledby="audit-title">
         <h2 id="audit-title" className="card-title">Activity log</h2>

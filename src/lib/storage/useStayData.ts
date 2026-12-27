@@ -15,6 +15,7 @@ import {
   recordTreatmentCheckin,
   saveProfile,
 } from '@/lib/storage/repository';
+import { saveToServer } from '@/lib/history/client';
 
 export type DataVariant = 'demo' | 'app';
 
@@ -40,6 +41,7 @@ export function useStayData(variant: DataVariant) {
     } else {
       setProfile(getLocalProfile());
       setSessions(getLocalSessions());
+      void saveToServer(getLocalSessions()); // catches up what failed offline; does nothing when the server copy is off
       setCheckins(getLocalCheckins());
     }
     setLoaded(true);

@@ -5,6 +5,8 @@ import type {
   UserProfile,
 } from '@/types/domain';
 import { getSupabaseBrowserClient } from '@/lib/supabase/client';
+import { BACKUP_KEY, backupState, deleteServerHistory, removeFromServer, saveToServer } from '@/lib/history/client';
+import type { ServerSession } from '@/lib/history/schema';
 
 const STORAGE_KEYS = {
   profile: 'stay_v1_profile',
@@ -243,11 +245,44 @@ export function getLocalSessions(): CoachSessionRecord[] {
   return safeReadJson<CoachSessionRecord[]>(STORAGE_KEYS.sessions, []);
 }
 
+/** One session as a row of the Supabase table: its columns are snake_case. */
+function toCloudRow(record: CoachSessionRecord, userId: string) {
+  return {
+    id: record.id,
+    user_id: userId,
+    created_at: record.createdAt,
+    completed_at: record.completedAt,
+    mode: record.mode,
+    care_context: record.careContext,
+    task_text: record.taskText,
+    barrier_type: record.barrierType,
+    strategy_key: record.strategyKey,
+    first_step: record.firstStep,
+    planned_minutes: record.plannedMinutes,
+    actual_seconds: record.actualSeconds,
+    outcome: record.outcome,
+    helpful_rating: record.helpfulRating,
+    crisis_triggered: record.crisisTriggered,
+  };
+}
+
+/** Puts entries from the server copy back on this device; what is already here stays as it is. Returns how many came back. */
+export function mergeSessions(fromServer: ServerSession[]): number {
+  const current = getLocalSessions();
+  const have = new Set(current.map((s) => s.id));
+  const missing: CoachSessionRecord[] = fromServer
+    .filter((s) => !have.has(s.id))
+    .map((s) => ({ ...s, userId: 'local-user', careContext: 'prefer_not_to_say', crisisTriggered: false }));
+  safeWriteJson(STORAGE_KEYS.sessions, [...current, ...missing].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+  return missing.length;
+}
+
 export async function deleteCoachSession(id: string): Promise<void> {
   const current = getLocalSessions();
   const target = current.find((s) => s.id === id);
   const updated = current.filter((s) => s.id !== id);
   safeWriteJson(STORAGE_KEYS.sessions, updated);
+  void removeFromServer(id);
 
   if (target) {
     await appendAuditEvent(
@@ -274,13 +309,14 @@ export async function restoreCoachSession(session: CoachSessionRecord): Promise<
   if (current.some((s) => s.id === session.id)) return;
   const updated = [session, ...current];
   safeWriteJson(STORAGE_KEYS.sessions, updated);
+  void saveToServer([session]);
 
   const supabase = getSupabaseBrowserClient();
   if (supabase) {
     try {
       const { data: userData } = await supabase.auth.getUser();
       if (userData?.user) {
-        await supabase.from('coach_sessions').insert(session);
+        await supabase.from('coach_sessions').insert(toCloudRow(session, userData.user.id));
       }
     } catch {
       // offline fallback
@@ -301,6 +337,7 @@ export async function recordCoachSession(
   const current = getLocalSessions();
   const updated = [record, ...current];
   safeWriteJson(STORAGE_KEYS.sessions, updated);
+  void saveToServer([record]);
 
   await appendAuditEvent(
     'coach_session_logged',
@@ -312,23 +349,7 @@ export async function recordCoachSession(
     try {
       const { data: userData } = await supabase.auth.getUser();
       if (userData?.user) {
-        await supabase.from('coach_sessions').insert({
-          id: record.id,
-          user_id: userData.user.id,
-          created_at: record.createdAt,
-          completed_at: record.completedAt,
-          mode: record.mode,
-          care_context: record.careContext,
-          task_text: record.taskText,
-          barrier_type: record.barrierType,
-          strategy_key: record.strategyKey,
-          first_step: record.firstStep,
-          planned_minutes: record.plannedMinutes,
-          actual_seconds: record.actualSeconds,
-          outcome: record.outcome,
-          helpful_rating: record.helpfulRating,
-          crisis_triggered: record.crisisTriggered,
-        });
+        await supabase.from('coach_sessions').insert(toCloudRow(record, userData.user.id));
       }
     } catch {
       // Keep local record
@@ -384,7 +405,8 @@ export async function recordTreatmentCheckin(
     try {
       const { data: userData } = await supabase.auth.getUser();
       if (userData?.user) {
-        await supabase.from('treatment_checkins').insert({
+        // upsert: a second check-in on the same day keeps its id, and a plain insert of it is refused
+        await supabase.from('treatment_checkins').upsert({
           id: record.id,
           user_id: userData.user.id,
           created_at: record.createdAt,
@@ -472,8 +494,8 @@ export function exportAllUserDataJson(): string {
   return JSON.stringify(payload, null, 2);
 }
 
-/** Config the user typed in (not personal data); kept so a wipe does not break their cloud setup. */
-const KEPT_CONFIG_KEYS = new Set(['stay_supabase_url', 'stay_supabase_anon_key']);
+/** Config the user typed in (not personal data), kept so a wipe does not break their cloud setup; and the note that a server copy exists. */
+const KEPT_CONFIG_KEYS = new Set(['stay_supabase_url', 'stay_supabase_anon_key', BACKUP_KEY]);
 
 function clearAllStayLocalData(): void {
   if (typeof window === 'undefined') return;
@@ -486,10 +508,28 @@ function clearAllStayLocalData(): void {
   doomed.forEach((k) => window.localStorage.removeItem(k));
 }
 
-/** Wipes every local Stay record (profile, history, check-ins, memory, calibration, voice prefs) and, when signed in, the cloud rows. Throws if the cloud delete did not succeed. */
+/**
+ * Wipes every local Stay record (profile, history, check-ins, memory, calibration, voice prefs), the server copy of the history, and,
+ * when signed in, the cloud rows. Throws if a delete on a server did not succeed.
+ */
 export async function deleteAllUserData(): Promise<void> {
+  const hadCopy = backupState() !== 'off';
   clearAllStayLocalData();
 
+  // asked even without the note of a copy: a browser can lose local storage and still hold the cookie
+  let copyFailed = false;
+  try {
+    await deleteServerHistory();
+  } catch (e) {
+    // a person who never had a copy and is offline has nothing to be told
+    copyFailed = hadCopy || (e as { status?: number }).status !== undefined;
+  }
+
+  await deleteCloudRows();
+  if (copyFailed) throw new Error('Local data was deleted, but the server copy could not be deleted. Please try again.');
+}
+
+async function deleteCloudRows(): Promise<void> {
   const supabase = getSupabaseBrowserClient();
   if (!supabase) return;
   const { data: sessionData } = await supabase.auth.getSession();
