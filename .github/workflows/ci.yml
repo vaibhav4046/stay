@@ -1,11 +1,20 @@
 name: ci
 on:
   push:
-    branches: [master]
+    branches: [master, 'gap-proof-**']
   pull_request:
+env:
+  # a throwaway database that lives only for the job
+  DATABASE_URL: postgres://stay:stay-local-only@127.0.0.1:5535/stay
 jobs:
   checks:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: stay, POSTGRES_PASSWORD: stay-local-only, POSTGRES_DB: stay }
+        ports: ['5535:5432']
+        options: --health-cmd "pg_isready -U stay" --health-interval 2s --health-retries 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,14 +23,41 @@ jobs:
       - run: npx tsc --noEmit
       - run: node scripts/claims-lint.mjs
       - run: npx vitest run
+      - run: npm run test:db
       - run: npx next build
   e2e:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: stay, POSTGRES_PASSWORD: stay-local-only, POSTGRES_DB: stay }
+        ports: ['5535:5432']
+        options: --health-cmd "pg_isready -U stay" --health-interval 2s --health-retries 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: npm run db:migrate
       - run: npx next build
       - run: npx playwright test --reporter=line
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: The container serves and reaches its database
+        run: |
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:3300/api/health
+          curl -fsS http://127.0.0.1:3300/api/history | grep '"available":true'
+      - if: always()
+        run: docker compose logs app db && docker compose down -v
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/aws fmt -check
+      - run: terraform -chdir=infra/aws init -backend=false
+      - run: terraform -chdir=infra/aws validate

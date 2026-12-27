@@ -1,0 +1,13 @@
+# Allow list: only what the build reads goes to Docker, so no .env file or local data can end up in an image.
+*
+!package.json
+!package-lock.json
+!next.config.mjs
+!postcss.config.mjs
+!tsconfig.json
+!src
+!public
+!shared
+!db
+# the landing page reads its numbers from these files
+!docs/evidence/**/*.json
