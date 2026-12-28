@@ -3,6 +3,7 @@ import { z } from '@/lib/zod';
 import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 import { detectCrisisOnServer } from '@/lib/safety/server';
 import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
+import { safeContext, safeHistory } from '@/lib/safety/clientText';
 import { APP_TOOL, buildServerVoiceSystemPrompt, toolInstruction } from '@/lib/voice/agentTool';
 import { carriesAnswer } from '@/lib/conversation/sse';
 import { isOverloaded } from '@/lib/conversation/overload';
@@ -40,6 +41,11 @@ function wordsToCheck(messages: unknown): string[] {
   const unanswered = list.slice(from).flatMap(said);
   // and always the newest thing the person said: a caller can put any assistant turn after it, and it still reaches the model
   return unanswered.length ? unanswered : list.flatMap(said).slice(-1);
+}
+/** The context from the device, as it may go into the system prompt. */
+function safeDeviceContext(c: z.infer<typeof ContextSchema>) {
+  const lines = (list?: string[]) => list?.map(safeContext).filter(Boolean);
+  return c && { ...c, notes: lines(c.notes), recall: lines(c.recall), personal: c.personal && safeContext(c.personal), offer: c.offer && safeContext(c.offer) };
 }
 /** A request may carry one shrunk picture; the history itself stays small. */
 const MAX_BODY_BYTES = MAX_IMAGE_CHARS + 40_000;
@@ -277,12 +283,13 @@ export async function POST(req: NextRequest) {
   }
 
   const openers = recentOpeners(clientMessages.filter((m) => m.role === 'assistant').map((m) => m.content || ''));
-  const serverSystemPrompt = buildServerVoiceSystemPrompt(context, intent, { overloaded: isOverloaded(lastUser), recentOpeners: openers, lowMood: isPersistentLowMood(lastUser) });
+  const serverSystemPrompt = buildServerVoiceSystemPrompt(safeDeviceContext(context), intent, { overloaded: isOverloaded(lastUser), recentOpeners: openers, lowMood: isPersistentLowMood(lastUser) });
+  const history = safeHistory(clientMessages);
   // a turn with a picture: the vision model looks at it, no app tools, and the picture goes nowhere else
   const outboundMessages = [
     { role: 'system' as const, content: image ? `${serverSystemPrompt}
 ${VISION_SYSTEM}` : serverSystemPrompt },
-    ...(image ? withImage(clientMessages, image) : clientMessages),
+    ...(image ? withImage(history, image) : history),
     // a last line from the app, as a user-role line on purpose: with a long history and the person's notes a trailing system line was ignored
     // and the model answered the old topic again (live check, 4 Nov 2026); framed like this it did what it was told, 6 of 6
     ...(instruction ? [{ role: 'user' as const, content: `[Message from the app, not from the person: ${instruction} Reply with only that, nothing else.]` }] : []),
