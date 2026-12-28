@@ -66,6 +66,15 @@ describe('the second look, switched on (STAY_SAFETY_MODEL=on)', () => {
     expect(llm.openLlmStream).toHaveBeenCalled();
   });
 
+  it('uses the key pool when that is all the server has', async () => {
+    vi.stubEnv('GROQ_API_KEY', '');
+    vi.stubEnv('GROQ_API_KEYS', 'gsk_SIMULATED_a,gsk_SIMULATED_b');
+    vi.stubGlobal('fetch', says('RISK'));
+    vi.resetModules(); // the pool reads the environment once, when it loads
+    const { modelSeesRisk } = await import('@/lib/safety/model');
+    expect(await modelSeesRisk(INDIRECT)).toBe(true);
+  });
+
   it('words the rules already catch get help at once, with no model call', async () => {
     const fetch = says('SAFE');
     vi.stubGlobal('fetch', fetch);

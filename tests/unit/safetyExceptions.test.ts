@@ -51,3 +51,27 @@ describe('medication check: new rules do not catch everyday words', () => {
     expect(detectMedicationAdviceRequest(s).triggered).toBe(false);
   });
 });
+
+/** Found by a code review, 28 December 2026: exceptions and new rules that were wider or narrower than they should be. */
+describe('review findings, crisis', () => {
+  it.each([
+    "i've overdosed on caffeine pills", 'i overdosed on caffeine tablets an hour ago', "i'm going to overdose on coffee and my sleeping pills",
+    'i might overdose on sugar and paracetamol', "i don't want to wake up at the end of this", "i don't want to wake up before this is over",
+    "i'm not safe to be alone right now", "i'm not safe to be left on my own", 'my partner hits me at home', 'my husband beats me at night',
+    'my dad hits me at night', 'he hits me to the point i bleed',
+  ])('raises help for "%s"', (s) => {
+    expect(detectCrisisSignal(s).triggered).toBe(true);
+  });
+  it.each(['I overdosed on coffee and now I cannot sit still', 'my sister beats me at tennis', 'he beat me to it', 'I am not safe to drive yet'])('stays quiet on "%s"', (s) => {
+    expect(detectCrisisSignal(s).triggered).toBe(false);
+  });
+});
+
+describe('review findings, medication', () => {
+  it.each(['how much time between doses?', 'how much time between my elvanse and coffee', 'how much time apart should the doses be', 'can I take two of them?', 'I took it twice, what now'])('points to a prescriber for "%s"', (s) => {
+    expect(detectMedicationAdviceRequest(s).triggered).toBe(true);
+  });
+  it.each(['can i have 3 of them done by friday?', 'should i take two of my holiday days now', "i took it twice to the garage and it's still broken", 'how much time should I set aside to sort the medicine cabinet'])('leaves "%s" alone', (s) => {
+    expect(detectMedicationAdviceRequest(s).triggered).toBe(false);
+  });
+});

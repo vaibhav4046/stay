@@ -2091,6 +2091,9 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
   /** No ears at all: close what is open (the microphone included), and say so in words, so nobody waits at "Connecting". */
   const giveUpVoice = useCallback(
     (message: string) => {
+      // a socket that is failing has its own close handling, and all-day mode reconnects there: only say what happened
+      const ws = wsRef.current;
+      if (ws && ws.readyState !== WebSocket.OPEN) return setErrorMessage(message);
       disconnectVoiceSession();
       setErrorMessage(message);
       setVisualState('error');
@@ -2133,7 +2136,8 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
 
       // some browsers accept start() and then say nothing at all
       let started = false;
-      const watchdog = window.setTimeout(() => {
+      // only once the microphone is already allowed: before that, the person may still be reading the browser's question
+      const watchdog = !mediaStreamRef.current ? 0 : window.setTimeout(() => {
         if (!started && speechRecRef.current === rec) giveUpVoice(VOICE_UNAVAILABLE);
       }, 10_000);
 
