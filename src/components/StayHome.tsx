@@ -1032,7 +1032,7 @@ export function StayHome({
 
       {/* Thin focus progress bar at very top during active timer */}
       {running && step === 'timer' && (
-        <div className="fixed left-0 right-0 top-0 z-50 h-1 bg-surface-2" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
+        <div className="fixed left-0 right-0 top-0 z-50 h-1 bg-surface-2" role="progressbar" aria-label="Focus block time used" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
           {/* `scale` (not `transform`) so the global reduced-motion rule, which clears transform, still leaves the bar showing progress */}
           <div className="h-full origin-left bg-accent transition-transform duration-500" style={{ scale: `${progress.toFixed(3)} 1` }} />
         </div>

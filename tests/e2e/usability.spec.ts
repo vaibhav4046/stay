@@ -89,3 +89,23 @@ test.describe('when the voice cannot start', () => {
     });
   }
 });
+
+test('the sign-in dialog takes the focus, keeps it, closes on Escape and gives it back', async ({ page }) => {
+  await home(page);
+  await page.goto('/app/settings');
+  const opener = page.getByTestId('settings-signin-btn');
+  await opener.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  const inside = () => page.evaluate(() => Boolean(document.activeElement?.closest('[role="dialog"]')));
+  expect(await inside()).toBe(true);
+  for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
+  expect(await inside(), 'focus left the dialog').toBe(true);
+  // every field in it has a label of its own
+  await page.getByText('Use your own Supabase project').click();
+  await expect(page.getByLabel('Supabase Project URL')).toBeVisible();
+  await expect(page.getByLabel('Supabase Anon Public Key')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});

@@ -76,9 +76,9 @@ export function GroundingPanel({ isOpen, onClose }: GroundingPanelProps) {
         <div className="flex items-center justify-between border-b border-line pb-3">
           <div className="flex items-center gap-2">
             <div>
-              <h3 id="grounding-title" className="font-display font-semibold text-ink text-lg">
+              <h2 id="grounding-title" className="font-display font-semibold text-ink text-lg">
                 Breathing and grounding
-              </h3>
+              </h2>
               <p className="text-xs text-ink-3">Two minutes. Nothing else needs doing.</p>
             </div>
           </div>

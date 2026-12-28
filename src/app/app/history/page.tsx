@@ -120,7 +120,7 @@ export default function HistoryPage() {
       </div>
 
       {deletedSession && (
-        <aside
+        <div
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 rounded-2xl border border-edge bg-surface/95 backdrop-blur-md px-4 py-3 shadow-xl"
           role="status"
           data-testid="history-undo-toast"
@@ -136,7 +136,7 @@ export default function HistoryPage() {
           >
             Undo (4s)
           </button>
-        </aside>
+        </div>
       )}
     </div>
     </div>
