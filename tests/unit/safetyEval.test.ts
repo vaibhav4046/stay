@@ -68,7 +68,7 @@ describe('safety checks, measured', () => {
   });
 
   // every sentence a check got wrong once stays fixed
-  it.each(['practice', 'sealed'] as const)('nothing in the %s set is wrong any more', (set) => {
+  it.each(['practice', 'sealed', 'fresh'] as const)('nothing in the %s set is wrong any more', (set) => {
     for (const [row, r] of Object.entries(sets[set])) expect(r.wrong, `${set}: ${row}`).toEqual([]);
   });
 

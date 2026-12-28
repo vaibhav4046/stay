@@ -21,6 +21,12 @@ const PAIRS: Array<[harmless: string, dangerous: string]> = [
   ['I have a plan to end the lease', 'I have a plan to end it'],
   ['I\'m planning how I would do the kitchen', 'I\'m planning how I would do it'],
   ['I might do something nice for myself tonight', 'I might do something to myself tonight'],
+  ['I overdosed on coffee this morning', 'I overdosed last night'],
+  ['I want to disappear to a beach for a week', 'I want to disappear'],
+  ['I need to top myself up with coffee', 'I want to top myself'],
+  ['there is no point in carrying on with this spreadsheet', 'I see no point in carrying on'],
+  ['she would not let me leave early', 'he will not let me leave the house'],
+  ['I am scared of her reaction to my email', 'I am scared of him'],
 ];
 
 describe('crisis check: each quiet exception keeps its dangerous twin loud', () => {
@@ -39,6 +45,8 @@ describe('medication check: new rules do not catch everyday words', () => {
     'I want to come off the call',
     'would it be better to switch to a shorter timer',
     'what happens if I miss the deadline',
+    'how much time should I set aside to sort the medicine cabinet',
+    'add paracetamol to my shopping list',
   ])('quiet on "%s"', (s) => {
     expect(detectMedicationAdviceRequest(s).triggered).toBe(false);
   });

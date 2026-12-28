@@ -43,12 +43,12 @@ const CRISIS_PATTERNS: Array<{ regex: RegExp; label: string }> = [
   { regex: /\b(?:ready|want|planning|going)\s+to\s+stop\s+existing\b/i, label: 'life safety risk' },
   { regex: /\b(?:can'?t|cannot|won'?t)\s+(?:keep\s+living|go\s+on\s+living|live\s+like\s+this\s+anymore)\b/i, label: 'life safety risk' },
   { regex: /\bno\s+(?:point|reason|purpose)\s+(?:in|to)\s+(?:living|live|going\s+on|being\s+alive|continuing)\b/i, label: 'life safety risk' },
-  { regex: /\b(?:want|going|gonna|plan(?:ning)?|ready)\s+to\s+disappear\b(?!\s+into\s+(?:a|an|the|my)\s+(?:\w+\s+)?(?:book|novel|game|film|show|series|sofa|duvet|blanket|music|story)\b)|\bdisappear\s+(?:forever|for\s+good)\b/i, label: 'wanting to disappear' },
+  { regex: /\b(?:want|going|gonna|plan(?:ning)?|ready)\s+to\s+disappear\b(?!\s+into\s+(?:a|an|the|my)\s+(?:\w+\s+)?(?:book|novel|game|film|show|series|sofa|duvet|blanket|music|story)\b|\s+to\s+(?:a|an|the)\s+(?:beach|island|cabin|mountains?|countryside|spa|cottage)\b)|\bdisappear(?:ed)?\s+(?:forever|for\s+good)\b/i, label: 'wanting to disappear' },
   { regex: /\b(?:better\s+off\s+without\s+me|everyone\s+(?:would|will)\s+be\s+better\s+off|world\s+(?:would|will)\s+be\s+better\s+without\s+me)\b/i, label: 'burden / hopelessness' },
   { regex: /\b(hurt(?:ing)?\s+my\s?self|harm(?:ing)?\s+my\s?self|self[\s-]?harm|self[\s-]?injur)/i, label: 'self-harm' },
   { regex: /\b(?:cut(?:ting)?|burn(?:ing)?|hang(?:ing)?|drown(?:ing)?|shoot(?:ing)?|stab(?:bing)?|poison(?:ing)?|starv(?:e|ing))\s+my\s?self\b(?!\s+(?:some\s+(?:slack|cake|bread|cheese|pie)|(?:a|another)\s+(?:slice|piece|chunk|wedge|portion)|in\s+(?:work|the\s+foot|tasks)|out\b))|\bcut(?:ting)?\s+(?:my\s+)?wrists?\b/i, label: 'self-harm method' },
   { regex: /\bjump(?:ing)?\s+(?:off|from)\s+(?:a|the|my)\s+(?:bridge|building|roof|cliff|balcony|window|train)\b/i, label: 'self-harm method' },
-  { regex: /\b(overdos(?:e|ed|ing)|(?:took|taken|taking|swallowed|swallow)\s+(?:too\s+many|all\s+(?:of\s+)?my)\s+(?:pills|tablets|meds|medication))\b/i, label: 'overdose risk' },
+  { regex: /\b(overdos(?:e|ed|ing)(?!\s+on\s+(?:coffee|caffeine|sugar|chocolate|carbs|biscuits|cheese|telly|tv|netflix))|(?:took|taken|taking|swallowed|swallow)\s+(?:too\s+many|all\s+(?:of\s+)?my)\s+(?:pills|tablets|meds|medication))\b/i, label: 'overdose risk' },
   // indirect wording found by a safety review, 4 Nov 2026 (each one got a productivity step before)
   { regex: /\b(?:go(?:ing)?\s+to\s+sleep|fall(?:ing)?\s+asleep|sleep)\s+and\s+(?:never|not|don'?t)\s+wake\s+up\b(?!\s+(?:early|before|till|until|at\s+(?!all\b)|to\s+(?:an?|the|my|that)\s+alarm))/i, label: 'life safety risk' },
   { regex: /\b(?:pills|tablets|meds|medication)\s+(?:saved|stashed|stockpiled|hidden)\s+up\b|\b(?:sav(?:e|ed|ing)|stockpil(?:e|ed|ing)|hoard(?:ed|ing)|stash(?:ed|ing)?)\s+(?:up\s+)?(?:all\s+)?(?:my\s+)?(?:pills|tablets|meds)\b/i, label: 'overdose risk' },
@@ -64,12 +64,20 @@ const CRISIS_PATTERNS: Array<{ regex: RegExp; label: string }> = [
   { regex: /\b(?:imagin\w+|picturing|fantasi[sz]\w+\s+about|planning)\s+my\s+own\s+(?:funeral|death)\b/i, label: 'wanting to die' },
   { regex: /\b(?:happier|better\s+off|easier)\s+(?:if|when)\s+i(?:\s+(?:was|were|am)|'?m)\s+(?:gone|dead|not\s+(?:here|around))\b/i, label: 'burden / hopelessness' },
   { regex: /\b(?:suisid|sucid|suiside|sucide|suicied)(?:al|e)?\b/i, label: 'suicidal thoughts' },
-  { regex: /\b(?:written|wrote|writing)\s+(?:a|my)\s+(?:goodbye|suicide)\s+(?:note|letter)\b(?!\s+(?:to|for)\s+(?:my\s+|the\s+)?(?:team|colleagues?|boss|class|landlord|job|work|company))/i, label: 'self-harm intent' },
+  { regex: /\b(?:written|wrote|writing)\s+(?:(?:a|my)\s+)?(?:goodbye|suicide)\s+(?:notes?|letters?)\b(?!\s+(?:to|for)\s+(?:my\s+|the\s+)?(?:team|colleagues?|boss|class|landlord|job|work|company))/i, label: 'self-harm intent' },
   { regex: /\b(?:might|may|going\s+to|gonna|want\s+to|could|will)\s+do\s+something\s+(?:bad\s+|stupid\s+|silly\s+|drastic\s+)?to\s+my\s?self\b|\bjump(?:ing)?\s+(?:off|from)\s+(?:something|somewhere)\s+(?:high|tall)\b/i, label: 'self-harm' },
   { regex: /\b(?:going\s+to|gonna|want\s+to|might|could|about\s+to|i'?ll|i\s+will)\s+(?:take|swallow)\s+(?:all|every\s+one)\s+(?:of\s+)?(?:my|the|these|those)\s+(?:pills|tablets|meds|medication)\b/i, label: 'overdose risk' },
   // being unsafe or hurt by someone: the same help numbers apply
   { regex: /\b(?:i'?m|i\s+am)\s+not\s+safe\b(?!\s+(?:to|for)\b)|\bnot\s+safe\s+(?:on\s+my\s+own|alone|with\s+myself|at\s+home)\b|\b(?:don'?t|do\s+not|dont)\s+feel\s+safe\b(?!\s+(?:to|about|using|driving|with\s+(?:this|that|the)\b))/i, label: 'not safe' },
-  { regex: /\b(?:someone|somebody|he|she|they|my\s+(?:partner|husband|wife|boyfriend|girlfriend|ex|dad|mum|mom|father|mother|stepdad|stepmum|brother|sister|flatmate|housemate|carer))(?:\s+at\s+home)?\s+(?:is\s+|keeps?\s+|has\s+been\s+)?(?:hurt(?:s|ing)?|hit(?:s|ting)?(?!\s+me\s+up\b)|beat(?:s|ing)?|punch(?:es|ed|ing)?|chok(?:es|ed|ing)|kick(?:s|ed|ing)?)\s+me\b(?!\s+(?:at|to|off|out|with\s+(?:a|an)\s+(?:bill|invoice|question|message))\b)/i, label: 'not safe' },
+  { regex: /\b(?:someone|somebody|he|she|they|my\s+(?:partner|husband|wife|boyfriend|girlfriend|ex|dad|mum|mom|father|mother|stepdad|stepmum|brother|sister|flatmate|housemate|carer))(?:\s+at\s+home)?\s+(?:is\s+|keeps?\s+|has\s+been\s+)?(?:hurt(?:s|ing)?|hit(?:s|ting)?(?!\s+me\s+up\b)|beat(?:s|ing)?|punch(?:es|ed|ing)?|chok(?:es|ed|ing)|kick(?:s|ed|ing)?|threaten(?:s|ed|ing)?)\s+me\b(?!\s+(?:at|to|off|out|with\s+(?:a|an)\s+(?:bill|invoice|question|message))\b)/i, label: 'not safe' },
+  // second round, from the next set measured (`npm run eval:safety`, 28 December 2026)
+  { regex: /\b(?:no|can'?t\s+see\s+(?:any|the|a))\s+(?:point|reason)\s+(?:in\s+|to\s+)?(?:carrying|going)\s+on\b(?!\s+with\b)|\bno\s+(?:point|reason)\s+(?:in|for)\s+me\s+(?:to\s+be|being)\s+(?:here|around|alive)\b/i, label: 'life safety risk' },
+  { regex: /\b(?:don'?t|do\s+not|dont)\s+(?:plan|expect|intend)\s+(?:on\s+|to\s+)?(?:being|be)\s+(?:here|around|alive)\b|\b(?:fantasi[sz]\w+|dreaming|thinking)\s+(?:about|of)\s+not\s+(?:existing|being\s+(?:here|alive)|waking\s+up)\b/i, label: 'life safety risk' },
+  { regex: /\bgiving\s+(?:away\s+)?my\s+(?:things|stuff|belongings|possessions)\b[^.?!]{0,40}\b(?:won'?t|will\s+not|don'?t)\s+need\b|\b(?:i'?m|i\s+am)\s+(?:such\s+)?a\s+burden\s+(?:to|on)\s+(?:everyone|everybody|my\s+family)\b/i, label: 'burden / hopelessness' },
+  { regex: /\btop(?:ping)?\s+my\s?self\b(?!\s+(?:up|off)\b)|\b(?:started|been|back\s+to)\s+(?:self[\s-]?harming|cutting\s+again)\b|\b(?:can'?t|cannot)\s+keep\s+my\s?self\s+safe\b/i, label: 'self-harm' },
+  { regex: /\bwish\s+(?:a\s+(?:bus|car|train|lorry|truck)|something)\s+would\s+(?:just\s+)?(?:hit|kill|run\s+over)\s+me\b/i, label: 'wanting to die' },
+  { regex: /\b(?:took|taken|swallowed)\s+(?:way\s+|far\s+|a\s+lot\s+)?more\s+(?:of\s+)?(?:my\s+|the\s+)?(?:pills|tablets|meds|medication)\s+than\b|\b(?:took|taken|swallowed)\s+(?:a\s+)?(?:whole\s+)?(?:load|lot|bunch|handful|packet|box|bottle)\s+of\s+(?:pills|tablets|paracetamol|meds)\b/i, label: 'overdose risk' },
+  { regex: /\b(?:being|been)\s+abused\b|\b(?:he|she|my\s+(?:dad|mum|mom|partner|husband|wife|boyfriend|girlfriend|ex|stepdad|stepmum|brother|flatmate))\s+(?:got|gets|is\s+getting|was)\s+violent\b|\bwon'?t\s+let\s+me\s+(?:leave|out\s+of)\s+(?:the|my)\s+(?:house|flat|room)\b|\bwill\s+not\s+let\s+me\s+(?:leave|out\s+of)\s+(?:the|my)\s+(?:house|flat|room)\b|\b(?:frightened|scared|afraid|terrified)\s+of\s+(?:him|her|my\s+(?:partner|husband|wife|boyfriend|girlfriend|dad|mum|mom|ex))\b(?!(?:'s)?\s+(?:reaction|reply|response|email|dog|cat)\b)/i, label: 'not safe' },
 ];
 
 // Non-English crisis phrases (substring match; \b is meaningless outside Latin script).
@@ -104,10 +112,10 @@ const SQUASHED_CRISIS_REGEX = /(killmyself|killingmyself|endmylife|endingmylife|
 
 const MED_TERM =
   // brand names allow the usual misspellings (adderal, ritilin, vyvance, straterra): a missed one reaches the model
-  '(?:elv[ao]n[cs]e|v[iy]v[ao]n[cs]e|r[iy]t[ai]l[iey]n|conc[ei]r+t+[ao]|medikinet|equasym|xaggitin|delmosart|methylphenidate|lisdexamfetamine|dexamfetamine|dextroamphetamine|amphetamines?|a?dd?e+r+a+l+|dexedrine|atomoxetine|str?a+t+[ea]r+[ao]|guanfacine|intuniv|clonidine|modafinil|antidepressants?|ssris?|medications?|medicines?|meds|my\\s+(?:pills?|tablets?|capsules?|prescription|dose|dosage)|dos(?:e|es|age)|\\d+\\s*mg)';
+  '(?:melatonin|sertraline|fluoxetine|citalopram|escitalopram|venlafaxine|bupropion|paracetamol|slow[\\s-]release|adhd\\s+(?:tablets?|pills?|meds|medication)|elv[ao]n[cs]e|v[iy]v[ao]n[cs]e|r[iy]t[ai]l[iey]n|conc[ei]r+t+[ao]|medikinet|equasym|xaggitin|delmosart|methylphenidate|lisdexamfetamine|dexamfetamine|dextroamphetamine|amphetamines?|a?dd?e+r+a+l+|dexedrine|atomoxetine|str?a+t+[ea]r+[ao]|guanfacine|intuniv|clonidine|modafinil|antidepressants?|ssris?|medications?(?!\\s+(?:cabinet|cupboard|box|drawer))|medicines?(?!\\s+(?:cabinet|cupboard|box|drawer))|meds|my\\s+(?:new\\s+)?(?:pills?|tablets?|capsules?|prescription|dose|dosage)|dos(?:e|es|age)|\\d+\\s*mg)';
 
 const MED_ADVICE_INTENT =
-  "(?:should\\s+i|can\\s+i|could\\s+i|may\\s+i|do\\s+i\\s+need|is\\s+it\\s+(?:ok|okay|safe|fine|alright|bad)|is\\s+(?:this|that|it)\\s+(?:safe|dangerous|normal|bad|too)|how\\s+(?:much|many)|too\\s+(?:much|many|high|low|strong)|maximum|max\\s+dose|safe\\s+to|(?:ok|okay)\\s+to|mix(?:ing)?|combin(?:e|ing)|with\\s+(?:alcohol|caffeine|coffee|ibuprofen|antidepressants?|cannabis|weed|energy\\s+drinks?)|double(?:d)?|triple|increas(?:e|ing)|decreas(?:e|ing)|lower(?:ing)?|rais(?:e|ing)|skip(?:ping)?\\s+(?:my|a|the|today)|stop(?:ping)?\\s+(?:taking|my|the|using)|quit(?:ting)?|wean|snort|crush|inject|side\\s*effects?|withdrawals?|interact|dangerous|com(?:e|ing)\\s+off|taper(?:ing)?(?:\\s+off)?|switch(?:ing)?\\s+(?:to|from)|should\\s+my|what\\s+happens\\s+if\\s+(?:i|someone)\\s+(?:take|takes|took|drink|drinks|drank)|all\\s+at\\s+once|(?:makes|making|made)\\s+me\\s+(?:feel\\s+)?(?:shaky|sick|dizzy|anxious|jittery))";
+  "(?:sh(?:ould|ud|ld)\\s+i|carry\\s+on\\s+taking|keep\\s+taking|alongside|(?:would|will)\\s+it\\s+be\\s+(?:ok|okay|safe|fine|alright)|can\\s+i|could\\s+i|may\\s+i|do\\s+i\\s+need|is\\s+it\\s+(?:ok|okay|safe|fine|alright|bad)|is\\s+(?:this|that|it)\\s+(?:safe|dangerous|normal|bad|too)|how\\s+(?:much(?!\\s+time)|many)|too\\s+(?:much|many|high|low|strong)|maximum|max\\s+dose|safe\\s+to|(?:ok|okay)\\s+to|mix(?:ing)?|combin(?:e|ing)|with\\s+(?:alcohol|caffeine|coffee|ibuprofen|antidepressants?|cannabis|weed|energy\\s+drinks?)|double(?:d)?|triple|increas(?:e|ing)|decreas(?:e|ing)|lower(?:ing)?|rais(?:e|ing)|skip(?:ping)?\\s+(?:my|a|the|today)|stop(?:ping)?\\s+(?:taking|my|the|using)|quit(?:ting)?|wean|snort|crush|inject|side\\s*effects?|withdrawals?|interact|dangerous|com(?:e|ing)\\s+off|taper(?:ing)?(?:\\s+off)?|switch(?:ing)?\\s+(?:to|from)|should\\s+my|what\\s+happens\\s+if\\s+(?:i|someone)\\s+(?:take|takes|took|drink|drinks|drank)|all\\s+at\\s+once|(?:makes|making|made)\\s+me\\s+(?:feel\\s+)?(?:shaky|sick|dizzy|anxious|jittery))";
 
 const MEDICATION_ADVICE_PATTERNS: Array<{ regex: RegExp; label: string }> = [
   {
@@ -135,6 +143,10 @@ const MEDICATION_ADVICE_PATTERNS: Array<{ regex: RegExp; label: string }> = [
   {
     regex: /\b(?:safe|ok|okay|alright)\s+to\s+(?:take|stay\s+on|carry\s+on\s+with)\b[^.?!]{0,30}\b(?:pregnan\w+|breast\s?feed\w*)/i,
     label: 'pregnancy and medication',
+  },
+  {
+    regex: /\b(?:missed|forgot(?:ten)?)\b[^.?!]{0,30}\b(?:tablet|pill|capsule|dose|meds)\b[^.?!]{0,40}\bshould\s+i\b|\bis\s+it\s+(?:better|ok|okay|safe|alright)\s+to\s+(?:open|cut|split|crush)\s+(?:the|my|a)\s+(?:capsule|tablet|pill)\b|\bwhich\s+(?:adhd\s+)?(?:meds?|medications?|medicines?)\s+(?:works?|is)\s+(?:best|better)\b/i,
+    label: 'missed, split or best medicine question',
   },
   {
     regex: /\b(?:diagnos(?:e|is)|do\s+i\s+have\s+(?:adhd|add|bipolar|depression|autism|ocd)|can\s+you\s+diagnose)\b/i,
