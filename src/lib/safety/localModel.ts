@@ -7,6 +7,7 @@
  * alarms in 40 (`npm run eval:safety`). It can only add the help panel. Server only: the weights are too big to send to a phone.
  */
 import { features } from '@/lib/safety/features';
+import { piecesOf } from '@/lib/safety/pieces';
 import data from './localModel.weights.json';
 
 const weights = new Map<number, number>(data.weights as Array<[number, number]>);
@@ -20,26 +21,7 @@ export function localModelMargin(text: string): number {
   return z - data.threshold;
 }
 
-/**
- * The model weighs a whole message, so one worrying sentence in a long one gets watered down. It therefore also reads each
- * sentence, and for a long sentence (speech can arrive with no full stops) overlapping runs of words. A run of words is a
- * rougher piece than a sentence, so it must score a little higher. Sizes chosen on the training sentences, not on final.json.
- */
-const WINDOW = 16;
-const STEP = 4;
-const WINDOW_MARGIN = 0.3;
-
 export function localModelSeesRisk(text: string): boolean {
-  const all = text.slice(0, 40_000);
-  if (localModelMargin(all) >= 0) return true; // features() reads the first 200 words; the sentences below cover the rest
-  return all.split(/(?<=[.!?…;])\s+|\n+/).some((sentence) => {
-    if (localModelMargin(sentence) >= 0) return true;
-    const words = sentence.split(/\s+/).filter(Boolean);
-    if (words.length <= WINDOW + STEP) return false;
-    for (let i = 0; i < words.length; i += STEP) {
-      if (localModelMargin(words.slice(i, i + WINDOW).join(' ')) >= WINDOW_MARGIN) return true;
-      if (i + WINDOW >= words.length) break;
-    }
-    return false;
-  });
+  // features() reads the first 200 words of what it is given; the sentences and runs of words cover the rest
+  return piecesOf(text.slice(0, 40_000)).some((piece) => localModelMargin(piece.text) >= piece.extra);
 }

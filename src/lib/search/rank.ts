@@ -1,7 +1,9 @@
 /**
- * Search over the person's own notes, on their device: by words until the model is loaded, then by meaning.
+ * Search over the person's own notes, on their device: by words until the models are loaded, then by meaning, with a second look
+ * (rerank.ts) at the best candidates.
  *   words:   BM25, the ranking formula of search engines. Finds the note that shares rare words with the question.
  *   meaning: cosine similarity of sentence vectors from a small model. Finds "money the town wants" → "council tax".
+ *   rerank:  a second model reads the question with each candidate. What ships.
  *   both:    reciprocal rank fusion (measured, not used: on the blind set it lost to meaning alone, 68 against 71 of 72).
  * Measured on a blind set: `npm run eval:find`.
  */
@@ -47,4 +49,14 @@ export function fuse(...rankings: number[][]): number[] {
   const score = new Map<number, number>();
   for (const ranking of rankings) ranking.forEach((doc, place) => score.set(doc, (score.get(doc) ?? 0) + 1 / (60 + place + 1)));
   return [...score.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([doc]) => doc);
+}
+
+/** What the second look reads: the closest notes by meaning, and the best by words (a code or a name the meaning model blurs). */
+export function candidates(meaning: number[], words: number[]): number[] {
+  return [...new Set([...meaning.slice(0, 20), ...words.slice(0, 10)])];
+}
+
+/** The candidates, best second-look score first. */
+export function byScore(docs: number[], scores: number[]): number[] {
+  return docs.map((doc, i) => ({ doc, score: scores[i] })).sort((a, b) => b.score - a.score || a.doc - b.doc).map((r) => r.doc);
 }

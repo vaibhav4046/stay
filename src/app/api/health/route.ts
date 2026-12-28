@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { safetyModelOn, safetyStats } from '@/lib/safety/model';
+import { meaningStatus } from '@/lib/safety/meaningModel';
 
 /**
  * For an uptime monitor (and for a person asking "is it up?"): answers from this server alone, never calls a provider, never spends a
@@ -21,7 +22,7 @@ export function GET() {
         fallbackModel: Boolean(process.env.STAY_FALLBACK_LLM_BASE && process.env.STAY_FALLBACK_LLM_KEY && process.env.STAY_FALLBACK_LLM_MODEL),
       },
       // whether the safety model's second look is answering: counts since this copy of the server started, never any words
-      safetyCheck: { rules: 'on', model: safetyModelOn() ? 'on' : 'off', ...safetyStats },
+      safetyCheck: { rules: 'on', wordModel: 'on', meaningModel: meaningStatus.state, providerModel: safetyModelOn() ? 'on' : 'off', model: safetyModelOn() ? 'on' : 'off', ...safetyStats },
     },
     { headers: { 'Cache-Control': 'no-store' } },
   );

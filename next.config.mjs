@@ -29,6 +29,11 @@ const nextConfig = {
   // a self-contained server for the Docker image; `next start` and Vercel are unchanged
   output: process.env.STAY_STANDALONE ? 'standalone' : undefined,
   outputFileTracingRoot: __dirname,
+  // the server's meaning guard: the engine is loaded from node_modules, and it and the model go with the API routes
+  serverExternalPackages: ['onnxruntime-web'],
+  outputFileTracingIncludes: {
+    '/api/**': ['./models/safety/**', './node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{wasm,mjs}', './node_modules/onnxruntime-web/dist/ort.wasm.{mjs,min.mjs,min.js,js}'],
+  },
   async headers() {
     return [
       {

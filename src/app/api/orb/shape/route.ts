@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   const phrase = keywords.join(' ');
 
   // Safety turns stay calm: never turn a crisis or medication moment into a playful picture.
-  if (detectCrisisOnServer(phrase).triggered || detectMedicationAdviceRequest(phrase).triggered) {
+  if ((await detectCrisisOnServer(phrase)).triggered || detectMedicationAdviceRequest(phrase).triggered) {
     return NextResponse.json({ emoji: null, source: 'withheld' });
   }
 

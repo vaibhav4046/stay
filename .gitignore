@@ -74,3 +74,4 @@ docs/verification-screenshots/
 
 # the search model and engine, fetched before a build (scripts/search/fetch-model.mjs)
 public/models/
+models/

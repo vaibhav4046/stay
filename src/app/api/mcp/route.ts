@@ -3,7 +3,7 @@ import { buildDeterministicFirstStep } from '@/lib/coach/strategies';
 import { fallbackTriage } from '@/lib/coach/triage';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
 import { CRISIS_FIXED_MESSAGE, MEDICAL_BOUNDARY_FIXED_MESSAGE, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
-import { detectCrisisOnServer } from '@/lib/safety/server';
+import { firstAtRisk } from '@/lib/safety/server';
 import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { saidIn, stringsIn } from '@/lib/safety/stringsIn';
 
@@ -172,7 +172,7 @@ export async function POST(req: NextRequest) {
       // crisis and medication gates come before anything else, on every string that was sent, whatever its shape
       const said = saidIn(args);
       // the rules and Stay's own model first; what they let through gets the provider's safety model, which can only add the help answer
-      if (said.some((words) => detectCrisisOnServer(words).triggered) || (safetyModelOn() && (await modelSeesRisk(stringsIn(args).join('\n'))))) {
+      if ((await firstAtRisk(said)) !== undefined || (safetyModelOn() && (await modelSeesRisk(stringsIn(args).join('\n'))))) {
         return toolResult(id, JSON.stringify({ safety: 'crisis', message: CRISIS_FIXED_MESSAGE }));
       }
       if (said.some((words) => detectMedicationAdviceRequest(words).triggered)) {

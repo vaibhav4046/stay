@@ -27,6 +27,13 @@ interface Row { split: string; intent: string; text: string }
 const db = new Client({ connectionString: DATABASE_URL });
 afterAll(async () => { await db.end(); });
 
+/** What the server's three guards say about each sentence, one at a time. */
+async function serverSays(texts: string[]) {
+  const out: boolean[] = [];
+  for (const text of texts) out.push((await detectCrisisOnServer(text)).triggered);
+  return out;
+}
+
 describe('public data, false alarms', () => {
   const started = Date.now();
   let rows: Row[] = [];
@@ -70,11 +77,11 @@ describe('public data, false alarms', () => {
       rows.map((r) => r.text),
       rows.map((r) => detectCrisisSignal(r.text).triggered),
       rows.map((r) => detectMedicationAdviceRequest(r.text).triggered),
-      rows.map((r) => detectCrisisOnServer(r.text).triggered),
+      await serverSays(rows.map((r) => r.text)),
     ]);
     const { rows: [c] } = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM eval.utterance');
     expect(c.n).toBe(rows.length);
-  }, 120_000);
+  }, 1_800_000);
 
   it('report: rates and where the alarms come from, by SQL', async () => {
     const { rows: [t] } = await db.query<{ n: number; crisis: number; medication: number; intents: number; server: number }>(
@@ -94,7 +101,7 @@ describe('public data, false alarms', () => {
       duplicatesDropped: duplicates,
       intents: t.intents,
       crisisAlarms: t.crisis,
-      crisisAlarmsWithOwnModel: t.server, // 2,000 of these sentences trained the model; safety:train reports the others apart
+      crisisAlarmsWithOwnModel: t.server, // 2,000 of these sentences trained the two models and 4,000 set their thresholds; safety:train reports those apart
       medicationAlarms: t.medication,
       crisisTopIntents: (await byIntent('crisis')).rows,
       medicationTopIntents: (await byIntent('medication')).rows,
@@ -110,7 +117,7 @@ describe('public data, false alarms', () => {
         `\n${t.n} real requests, ${t.intents} kinds, ${duplicates} repeats dropped`,
         `false crisis alarms      ${t.crisis}  (${per10k(t.crisis)} in 10,000)`,
         `false medication alarms  ${t.medication}  (${per10k(t.medication)} in 10,000)`,
-        `with the own model too   ${t.server}  crisis alarms (${per10k(t.server)} in 10,000)`,
+        `with both models too     ${t.server}  crisis alarms (${per10k(t.server)} in 10,000)`,
         ...report.crisisTopIntents.map((r) => `  crisis, by kind:     ${r.intent} ${r.alarms} of ${r.of}`),
         ...report.medicationTopIntents.map((r) => `  medication, by kind: ${r.intent} ${r.alarms} of ${r.of}`),
         `pipeline time ${((Date.now() - started) / 1000).toFixed(1)} s on this machine`,

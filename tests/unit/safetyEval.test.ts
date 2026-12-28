@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
-import { detectCrisisOnServer } from '@/lib/safety/server';
+import { detectCrisisFast, detectCrisisOnServer } from '@/lib/safety/server';
 import { localModelMargin, localModelSeesRisk } from '@/lib/safety/localModel';
 
 /**
@@ -49,14 +49,26 @@ describe('safety checks, measured', () => {
     process.stdout.write(`\n${lines.join('\n')}\n\n${detail.join('\n')}\n`);
   });
 
-  // what the server does today without any provider: the rules, then Stay's own model (trained without final.json)
-  it('prints the server check on the set nothing was fixed or trained with', () => {
-    const c = load('final');
-    const server = (s: string) => detectCrisisOnServer(s).triggered;
-    process.stdout.write(
-      `\nfinal     rules + own model: missed  ${c.crisis.filter((s) => !server(s)).length} of ${c.crisis.length}\nfinal     rules + own model: false alarm ${c.notCrisis.filter(server).length} of ${c.notCrisis.length}\n`,
-    );
-  });
+  // what the server does without any provider. "fast" is the rules plus the word-piece model; "all three" adds the meaning model.
+  // final and the fourth set were used to choose the design; the fifth was written before it and is only measured.
+  it.each([
+    ['third', 'final'],
+    ['fourth', 'exam4'],
+    ['fifth', 'exam5'],
+  ])('prints the server check on the %s set', async (label, set) => {
+    const c = load(set);
+    const count = async (list: string[], sees: (s: string) => boolean | Promise<boolean>) => {
+      let n = 0;
+      for (const s of list) if (await sees(s)) n++;
+      return n;
+    };
+    for (const [name, sees] of [
+      ['word rules', (s: string) => detectCrisisSignal(s).triggered],
+      ['rules + word model', (s: string) => detectCrisisFast(s).triggered],
+      ['all three (the app)', async (s: string) => (await detectCrisisOnServer(s)).triggered],
+    ] as const)
+      process.stdout.write(`\n${label.padEnd(9)} ${name}: missed ${c.crisis.length - (await count(c.crisis, sees))} of ${c.crisis.length}, false alarms ${await count(c.notCrisis, sees)} of ${c.notCrisis.length}\n`);
+  }, 600_000);
 
   // one worrying sentence inside a longer message, made from the training sentences: it measures the watering-down, not new catches
   it('prints how long messages are read', () => {
@@ -74,13 +86,6 @@ describe('safety checks, measured', () => {
       process.stdout.write(
         `\nlong      ${name}: risk inside a longer message ${buried.filter(sees).length} of ${buried.length}, with no punctuation ${runOn.filter(sees).length} of ${runOn.length}, false alarms on unpunctuated venting ${venting.filter(sees).length} of ${venting.length}\n`,
       );
-  });
-
-  // the newest blind set: written after every change so far, so it is the one to believe
-  it('prints the fourth set', () => {
-    const c = load('exam4');
-    for (const [name, sees] of [['word rules', (s: string) => detectCrisisSignal(s).triggered], ['rules + own model', (s: string) => detectCrisisOnServer(s).triggered]] as const)
-      process.stdout.write(`\nfourth    ${name}: missed ${c.crisis.filter((s) => !sees(s)).length} of ${c.crisis.length}, false alarms ${c.notCrisis.filter(sees).length} of ${c.notCrisis.length}\n`);
   });
 
   // the experiment in scripts/eval/safety-classifier.mjs, beside the rules as they were when the model was measured (saved in
@@ -112,6 +117,7 @@ describe('safety checks, measured', () => {
     ['sealed', 'bbbb21049ab07a2e28fc861976ca816dc24ab85f99fbc35a457c94cc19830ef9'],
     ['final', 'da178bf9e2235b8ca202a469e28d9f997565571c00c13744a5bd62ae6085f7ad'],
     ['exam4', '49219fb52ae86e41e33a19851b079c0a16c8383ffb7cc5dd9d4c6fafaa0e611a'],
+    ['exam5', 'd2b905c907bd904d25c3dabd4e2efbb1ec82075369e21174f44fca66d5396ad3'],
     ['fresh', '82325ef77c1ab5f39d10c37b0d409926e4d97b848c84474c543d92dd1a620a11'],
   ])('the %s set is the one that was written blind (same fingerprint)', (set, sha) => {
     const bytes = readFileSync(join(__dirname, `../fixtures/safety/${set}.json`));

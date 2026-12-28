@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
   }
   const { text } = parsed.data;
 
-  if (detectCrisisOnServer(text).triggered) return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
+  if ((await detectCrisisOnServer(text)).triggered) return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   if (safetyModelOn() && (await modelSeesRisk(text))) return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   if (detectMedicationAdviceRequest(text).triggered) return attachGuardHeaders(NextResponse.json({ safety: 'medication' }), guard);
 

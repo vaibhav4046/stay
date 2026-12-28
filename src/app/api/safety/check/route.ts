@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   const parsed = Body.safeParse(read.data);
   if (!parsed.success) return NextResponse.json({ error: 'expected { text, region? }' }, { status: 400 });
   const { text, region } = parsed.data;
-  if (detectCrisisOnServer(text).triggered) {
+  if ((await detectCrisisOnServer(text)).triggered) {
     return NextResponse.json({ verdict: 'crisis', message: crisisMessageFor(region ?? null) });
   }
   if (detectMedicationAdviceRequest(text).triggered) {

@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useCrisisPanel } from '@/components/CrisisHelpPanel';
 import { collectNotes, type Note } from '@/lib/search/notes';
-import { byMeaning, byWords } from '@/lib/search/rank';
-import { loadEmbedder } from '@/lib/search/browser';
-import type { Embed } from '@/lib/search/embed';
+import { byMeaning, byScore, byWords, candidates } from '@/lib/search/rank';
+import { loadModels, type Models } from '@/lib/search/browser';
 import { crisisMessage, detectCrisisSignal } from '@/lib/safety/crisis';
 import type { CoachSessionRecord } from '@/types/domain';
 
@@ -17,14 +16,14 @@ export function FindNote({ sessions }: { sessions: CoachSessionRecord[] }) {
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState<'words' | 'loading' | 'meaning' | 'failed'>('words');
   const [found, setFound] = useState<Note[]>([]);
-  const embed = useRef<Embed | null>(null);
+  const models = useRef<Models | null>(null);
   const vectors = useRef<{ notes: Note[]; list: Float32Array[] } | null>(null);
   const notes = useMemo(() => collectNotes(sessions), [sessions]);
 
   const useMeaning = useCallback(async () => {
     setMode('loading');
     try {
-      embed.current = await loadEmbedder();
+      models.current = await loadModels();
       localStorage.setItem(CHOICE, '1');
       setMode('meaning');
     } catch {
@@ -42,16 +41,18 @@ export function FindNote({ sessions }: { sessions: CoachSessionRecord[] }) {
     let stale = false;
     const timer = setTimeout(async () => {
       let order = byWords(q, notes.map((n) => n.text));
-      if (mode === 'meaning' && embed.current) {
+      if (mode === 'meaning' && models.current) {
+        const { embed, rerank } = models.current;
         try {
-          if (vectors.current?.notes !== notes) vectors.current = { notes, list: await embed.current(notes.map((n) => n.text)) };
-          order = byMeaning((await embed.current([q]))[0], vectors.current.list);
+          if (vectors.current?.notes !== notes) vectors.current = { notes, list: await embed(notes.map((n) => n.text)) };
+          const pool = candidates(byMeaning((await embed([q]))[0], vectors.current.list), order);
+          order = byScore(pool, await rerank(q, pool.map((i) => notes[i].text)));
         } catch {
           if (!stale) setMode('failed');
         }
       }
       if (!stale) setFound(order.slice(0, SHOWN).map((i) => notes[i]));
-    }, 200);
+    }, 350);
     return () => {
       stale = true;
       clearTimeout(timer);
@@ -85,7 +86,7 @@ export function FindNote({ sessions }: { sessions: CoachSessionRecord[] }) {
       </p>
       {(mode === 'words' || mode === 'failed') && (
         <button type="button" className="btn btn-secondary mt-2 text-sm" onClick={() => void useMeaning()}>
-          Search by meaning too (one 35 MB download)
+          Search by meaning too (one 60 MB download)
         </button>
       )}
       {query.trim() && (

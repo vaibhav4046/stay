@@ -3,10 +3,10 @@
  * write it. It gets the same crisis and medication checks. Nothing here answers the person: flagged pieces are left out, silently.
  */
 import { detectMedicationAdviceRequest, detectMedicationDirective } from '@/lib/safety/crisis';
-import { detectCrisisOnServer } from '@/lib/safety/server';
+import { detectCrisisFast } from '@/lib/safety/server';
 import { saidIn } from '@/lib/safety/stringsIn';
 
-const atRisk = (text: string) => detectCrisisOnServer(text).triggered || detectMedicationAdviceRequest(text).triggered;
+const atRisk = (text: string) => detectCrisisFast(text).triggered || detectMedicationAdviceRequest(text).triggered;
 /** For text that speaks to the person (context, assistant, tool): an order about their medication counts too. */
 const flagged = (text: string) => atRisk(text) || detectMedicationDirective(text);
 
