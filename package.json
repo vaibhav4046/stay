@@ -30,7 +30,8 @@
     "eval:timing": "node scripts/eval/print-timing.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "data:false-alarms": "vitest run --config vitest.data.config.ts --silent=false",
-    "eval:gate": "vitest run tests/unit/evalGate.test.ts --silent=false"
+    "eval:gate": "vitest run tests/unit/evalGate.test.ts --silent=false",
+    "eval:cost": "node scripts/eval/cost.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

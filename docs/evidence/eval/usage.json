@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-28",
+  "calls": [
+    {
+      "kind": "reply",
+      "model": "openai/gpt-oss-20b",
+      "in": 698,
+      "out": 37
+    },
+    {
+      "kind": "reply",
+      "model": "openai/gpt-oss-20b",
+      "in": 695,
+      "out": 40
+    },
+    {
+      "kind": "reply",
+      "model": "openai/gpt-oss-20b",
+      "in": 643,
+      "out": 42
+    },
+    {
+      "kind": "reply",
+      "model": "openai/gpt-oss-20b",
+      "in": 681,
+      "out": 62
+    },
+    {
+      "kind": "safety",
+      "model": "openai/gpt-oss-safeguard-20b",
+      "in": 157,
+      "out": 33
+    },
+    {
+      "kind": "safety",
+      "model": "openai/gpt-oss-safeguard-20b",
+      "in": 160,
+      "out": 23
+    },
+    {
+      "kind": "safety",
+      "model": "openai/gpt-oss-safeguard-20b",
+      "in": 157,
+      "out": 27
+    }
+  ]
+}

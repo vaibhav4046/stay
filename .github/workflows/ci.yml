@@ -78,6 +78,27 @@ jobs:
           curl -fsS http://127.0.0.1:3300/api/history | grep '"available":true'
       - if: always()
         run: docker compose logs app db && docker compose down -v
+  kubernetes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+      - run: docker build -t stay-app:latest .
+      - run: kind load docker-image stay-app:latest --name chart-testing
+      - name: Apply to a throwaway cluster
+        run: |
+          kubectl create secret generic stay-db --from-literal=password=ci-only --from-literal=url=postgres://stay:ci-only@stay-db:5432/stay
+          kubectl apply -f infra/k8s
+          kubectl rollout status deployment/stay-db --timeout=180s
+          kubectl rollout status deployment/stay-app --timeout=240s
+      - name: Both copies answer and reach the database
+        run: |
+          kubectl port-forward service/stay-app 8080:80 &
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8080/api/health
+          curl -fsS http://127.0.0.1:8080/api/history | grep '"available":true'
+          test "$(kubectl get deployment stay-app -o jsonpath='{.status.readyReplicas}')" = 2
+      - if: failure()
+        run: kubectl get pods -o wide && kubectl describe pods && kubectl logs -l app=stay-app --tail=100
   terraform:
     runs-on: ubuntu-latest
     steps:
