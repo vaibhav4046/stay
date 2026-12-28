@@ -74,11 +74,9 @@ function VoiceCard({
   const engine = engineLine(p, caps);
 
   return (
+    // a click anywhere on the card picks the voice; keyboard and screen readers use the named button inside it
     <div
-      role="button"
-      tabIndex={0}
       onClick={onPick}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(); } }}
       className={`el-voice-card group relative flex flex-col justify-between rounded-[var(--radius-card)] border cursor-pointer select-none ${
         selected
           ? '!border-primary !bg-primary/[0.04] ring-2 ring-primary/25 shadow-sm'
@@ -128,7 +126,7 @@ function VoiceCard({
 
           <button
             type="button"
-            className="flex-1 min-w-0 text-left focus:outline-none cursor-pointer"
+            className="flex-1 min-h-11 min-w-0 rounded-lg text-left cursor-pointer"
             aria-pressed={selected}
             onClick={(e) => { e.stopPropagation(); onPick(); }}
           >

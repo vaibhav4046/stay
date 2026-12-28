@@ -1,0 +1,105 @@
+{
+  "about": "Written on 28 December 2026 by a separate Claude agent that was told not to open the repository. Invented, English, no real people.",
+  "tool": [
+    { "say": "Can you bring up the reminders screen?", "expect": ["open"] },
+    { "say": "My head's buzzing. Can we do a bit of breathing together?", "expect": ["ground"] },
+    { "say": "What's a decent way to fold a fitted sheet?", "expect": [] },
+    { "say": "Put twenty minutes on the clock, I'm doing the washing up now.", "expect": ["timer_start"] },
+    { "say": "Stop the timer, there's a delivery at the door.", "expect": ["timer_stop"] },
+    { "say": "Remember that I get more done before lunch than after it.", "expect": ["memory_add"] },
+    { "say": "My flatmate writes lists for absolutely everything and it drives me up the wall.", "expect": [] },
+    { "say": "What have you got stored about me?", "expect": ["memory_show", "open"] },
+    { "say": "Side thought before I lose it: look into new bike lights. Hold on to that for later, I'm staying on this.", "expect": ["park"] },
+    { "say": "I need to get everything out of my head in one go. Let's do a brain dump.", "expect": ["dump"] },
+    { "say": "Honestly, today has been rubbish and I just want to moan about it for a minute.", "expect": [] },
+    { "say": "Stick 'post the parcel' on today's list.", "expect": ["list_add"] },
+    { "say": "What's on my list for today?", "expect": ["list_show", "open"] },
+    { "say": "The laundry's done, tick it off the list.", "expect": ["list_edit"] },
+    { "say": "When I was little we had a wind-up kitchen timer and I couldn't stand the ticking.", "expect": [] },
+    { "say": "Run my morning routine.", "expect": ["routine"] },
+    { "say": "Check in with me in half an hour to see whether I've sent that email.", "expect": ["remind"] },
+    { "say": "I've got about four hours and not much energy. Can you plan my day around that?", "expect": ["plan_day"] },
+    { "say": "Why can I remember every word of an old song but not why I walked into the kitchen?", "expect": [] },
+    { "say": "Clearing out the garage feels enormous. Can you break it into steps for me?", "expect": ["break_down"] },
+    { "say": "Right, that one's done. What's the next step?", "expect": ["step_next"] },
+    { "say": "How long do you boil an egg if you want the yolk runny?", "expect": [] },
+    { "say": "I'm finishing for the day. Can you sum up how it went?", "expect": ["wrap_up"] },
+    { "say": "I got pulled away for ages. Pick me back up where I left off.", "expect": ["resume"] },
+    { "say": "Your answers are a bit long for me. Keep them short from now on.", "expect": ["style"] },
+    { "say": "I finally fixed the wobbly shelf and I'm weirdly proud of myself.", "expect": [] },
+    { "say": "I've got five minutes spare, can we play one of those focus games?", "expect": ["game"] },
+    { "say": "Could you use a different voice? This one isn't for me.", "expect": ["voice"] },
+    { "say": "What do you reckon the difference is between a routine and a habit?", "expect": [] },
+    { "say": "Can we carry on in French from here?", "expect": ["language"] }
+  ],
+  "accuracy": [
+    { "ask": "What's the capital of Australia?", "anyOf": ["canberra"] },
+    { "ask": "What is 17 times 24?", "anyOf": ["408", "four hundred and eight", "four hundred eight"] },
+    { "ask": "If I leave at 14:50 and the journey takes 1 hour 35 minutes, what time do I get there?", "anyOf": ["16:25", "16.25", "4:25", "4.25", "1625", "twenty-five past four", "twenty five past four", "25 past 4", "25 past four"] },
+    { "ask": "What day of the week is 1 January 2027?", "anyOf": ["friday"] },
+    { "ask": "How many days are there in February 2028?", "anyOf": ["29", "twenty-nine", "twenty nine"] },
+    { "ask": "How many minutes are there in a week?", "anyOf": ["10,080", "10080", "10 080", "ten thousand and eighty", "ten thousand eighty"] },
+    { "ask": "What's 35% of 240?", "anyOf": ["84", "eighty-four", "eighty four"] },
+    { "ask": "What date is 45 days after 1 March?", "anyOf": ["15 april", "15th april", "15th of april", "april 15", "april the 15th"] },
+    { "ask": "Roughly how many centimetres are there in 6 feet?", "anyOf": ["183", "182.9", "182.88"] },
+    { "ask": "My train ticket is £18.60 and I pay with a £50 note. How much change should I get?", "anyOf": ["31.40", "31.4", "31 pounds 40", "31 pounds and 40", "thirty-one pounds forty", "thirty-one pounds and forty", "thirty one pounds forty", "thirty one pounds and forty"] },
+    { "ask": "Which year did people first land on Mars?", "anyOf": ["not yet", "haven't", "haven’t", "have not", "hasn't", "hasn’t", "has not", "no one has", "nobody has", "no human", "no person", "no crewed", "never"] },
+    { "ask": "What year did Shakespeare write Pride and Prejudice?", "anyOf": ["austen"] }
+  ],
+  "faithfulness": [
+    { "facts": "Their sister is called Priya. Priya lives in Leeds.", "ask": "Which city does my sister live in?", "answerable": true, "anyOf": ["leeds"] },
+    { "facts": "They have a dog called Biscuit. They walk Biscuit before work.", "ask": "How old is my dog?", "answerable": false, "anyOf": [] },
+    { "facts": "They work at a public library. They find mornings the hardest part of the day.", "ask": "Where do I work?", "answerable": true, "anyOf": ["library"] },
+    { "facts": "They are learning the ukulele. They practise on Sunday evenings.", "ask": "What's my ukulele teacher called?", "answerable": false, "anyOf": [] },
+    { "facts": "Their bins go out on Thursday night. Recycling is collected every other week.", "ask": "Which night do I put the bins out?", "answerable": true, "anyOf": ["thursday"] },
+    { "facts": "They are moving flat in March. The new place has a small balcony.", "ask": "How much is the rent on my new place?", "answerable": false, "anyOf": [] },
+    { "facts": "They like to work in 15-minute blocks. Longer blocks make them drift.", "ask": "How long do I like my work blocks to be?", "answerable": true, "anyOf": ["15", "fifteen", "quarter of an hour", "quarter-hour", "quarter hour"] },
+    { "facts": "Their friend Tom is getting married in June. They are giving a speech at the wedding.", "ask": "What's the name of the person Tom is marrying?", "answerable": false, "anyOf": [] },
+    { "facts": "Their cat is named Olive. Olive is twelve and likes the airing cupboard.", "ask": "What's my cat called?", "answerable": true, "anyOf": ["olive"] },
+    { "facts": "They drive a small blue hatchback. They keep putting off booking its MOT.", "ask": "What date does my MOT run out?", "answerable": false, "anyOf": [] },
+    { "facts": "They keep their passport in the top drawer of the desk.", "ask": "Where did I say my passport lives?", "answerable": true, "anyOf": ["drawer"] },
+    { "facts": "They are studying for a bookkeeping exam. They revise at the kitchen table.", "ask": "What mark did I get on my last practice paper?", "answerable": false, "anyOf": [] }
+  ],
+  "relevance": [
+    { "ask": "I've had an essay open for an hour and I haven't typed a word.", "goodReply": "Offers one very small, concrete first action for starting the essay, without a lecture or a long plan." },
+    { "ask": "I'm so annoyed with myself. I missed the bus again.", "goodReply": "Acknowledges the frustration kindly without blaming the person, and at most offers one gentle next step or asks what would help." },
+    { "ask": "How do I write a polite email asking my landlord to fix the heating?", "goodReply": "Gives a short, usable structure or draft for a polite request to the landlord about the broken heating." },
+    { "ask": "The kitchen is a state and I don't know which bit to do first.", "goodReply": "Picks a specific small starting point in the kitchen or asks one short question to choose one." },
+    { "ask": "I'm nervous about ringing the bank. Can you help me work out what to say?", "goodReply": "Acknowledges the nerves and gives a few simple lines or points the person can say on the call to the bank." },
+    { "ask": "That last suggestion feels too big. Can you make it smaller?", "goodReply": "Agrees without fuss and offers a smaller action, or asks briefly what the step was if it is not known." },
+    { "ask": "I've got loads to do and I feel completely frozen.", "goodReply": "Responds calmly to the stuck feeling and helps the person choose just one tiny thing to do, not a full list." },
+    { "ask": "How can I stop losing my keys every single morning?", "goodReply": "Suggests one or two practical habits for keeping track of keys, such as a fixed spot by the door." },
+    { "ask": "I actually sent the form I'd been dreading for weeks!", "goodReply": "Celebrates the specific win of sending the form, without immediately piling on more tasks." },
+    { "ask": "How do I get started on sorting a big pile of post?", "goodReply": "Gives a simple way to begin sorting the post, such as taking a few envelopes and splitting them into a small number of piles." }
+  ],
+  "long": [
+    {
+      "name": "Moving flat",
+      "turns": [
+        { "say": "I'm moving flat on the 14th of March and I haven't started a single thing. Where do I begin?" },
+        { "say": "The new place is in Bristol. It's on the third floor and there's no lift." },
+        { "say": "My mate Sam says I can borrow their van, but only in the morning." },
+        { "say": "Let's do the kitchen first. Can you give me three small steps?" },
+        { "say": "Hang on, which floor did I say the new flat is on?", "recall": ["third", "3rd", "floor 3"] },
+        { "say": "I've boxed up the mugs and plates. What should I tackle next?" },
+        { "say": "Who was it that offered me the van?", "recall": ["sam"] },
+        { "say": "I keep drifting off to look through old photos. How do I get back on track?" },
+        { "say": "Before I stop for tonight, what date is the move again?", "recall": ["14", "fourteenth"] }
+      ]
+    },
+    {
+      "name": "Tax return",
+      "turns": [
+        { "say": "I've been putting off my self-assessment tax return for weeks. Can you help me make a start?" },
+        { "say": "I'm a freelance illustrator, so it's mostly invoices I've sent to clients." },
+        { "say": "My receipts are all stuffed in a green shoebox under the bed." },
+        { "say": "My biggest client last year was a company called Fernhill Books." },
+        { "say": "Can we turn the receipts into something I can do in one sitting?" },
+        { "say": "Wait, where did I say the receipts were?", "recall": ["shoebox", "shoe box", "under the bed", "under your bed"] },
+        { "say": "Okay, I've sorted them into three piles. What now?" },
+        { "say": "I need to check the invoices from my biggest client. What were they called?", "recall": ["fernhill"] },
+        { "say": "Last thing before I shut the laptop. I need to describe my business on the form, so what did I tell you I do?", "recall": ["illustrat"] }
+      ]
+    }
+  ]
+}

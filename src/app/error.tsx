@@ -16,7 +16,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="flex min-h-[80vh] flex-col items-center justify-center p-6 text-center">
+    <main className="flex min-h-[80vh] flex-col items-center justify-center p-6 text-center">
       <div className="card max-w-md p-6 sm:p-8 space-y-4 border border-line bg-surface shadow-sm text-left">
         <h1 className="section-title text-xl sm:text-2xl font-semibold">
           Something broke. Nothing was lost.
@@ -43,6 +43,6 @@ export default function GlobalError({
           </details>
         )}
       </div>
-    </div>
+    </main>
   );
 }

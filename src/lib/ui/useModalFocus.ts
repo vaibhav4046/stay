@@ -2,7 +2,7 @@
 
 import { useEffect, type RefObject } from 'react';
 
-const TAB_STOPS = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+const TAB_STOPS = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, summary, [tabindex]:not([tabindex="-1"])';
 
 /**
  * For a modal dialog: focus goes into it, Tab stays inside it, and focus goes back to what opened it when it closes.

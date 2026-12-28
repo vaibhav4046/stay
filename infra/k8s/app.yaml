@@ -1,0 +1,48 @@
+# The web app and the history API, two copies. Migrations take a database lock, so both may start at once.
+# The secret is made by whoever deploys; nothing secret is in this file:
+#   kubectl create secret generic stay-db --from-literal=password=... --from-literal=url=postgres://stay:...@stay-db:5432/stay
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stay-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: stay-app }
+  template:
+    metadata:
+      labels: { app: stay-app }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000 # the "node" user of the image
+      containers:
+        - name: app
+          image: stay-app:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: stay-db, key: url } }
+          ports: [{ containerPort: 3000 }]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ['ALL'] }
+          readinessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            periodSeconds: 3
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stay-app
+spec:
+  selector: { app: stay-app }
+  ports: [{ port: 80, targetPort: 3000 }]

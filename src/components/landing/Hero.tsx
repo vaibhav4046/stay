@@ -47,7 +47,7 @@ export function Hero() {
             id="hero-task"
             data-testid="hero-input"
             className="lp-composer-input"
-            placeholder="Or type what you are putting off"
+            placeholder="Or type it here"
             value={text}
             maxLength={120}
             onChange={(e) => setText(e.target.value)}

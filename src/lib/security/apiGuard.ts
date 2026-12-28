@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 
-export type RateBucket = 'token' | 'chat' | 'coach' | 'tts' | 'orb' | 'agent' | 'push';
+export type RateBucket = 'token' | 'chat' | 'coach' | 'tts' | 'orb' | 'agent' | 'push' | 'history' | 'feedback';
 
 const BUCKET_LIMITS: Record<RateBucket, { perSession: number; perIp: number; windowMs: number }> = {
   token: { perSession: 10, perIp: 20, windowMs: 60_000 },
@@ -11,6 +11,8 @@ const BUCKET_LIMITS: Record<RateBucket, { perSession: number; perIp: number; win
   orb: { perSession: 30, perIp: 60, windowMs: 60_000 },
   agent: { perSession: 20, perIp: 30, windowMs: 60_000 },
   push: { perSession: 6, perIp: 12, windowMs: 60_000 },
+  history: { perSession: 60, perIp: 120, windowMs: 60_000 },
+  feedback: { perSession: 5, perIp: 10, windowMs: 60_000 },
 };
 
 const MAX_CONCURRENT_VOICE_SESSIONS = 3;
@@ -125,6 +127,10 @@ export function verifySameOrigin(req: NextRequest): NextResponse | null {
     'localhost:3000';
   const expectedHost = rawHost.split(',')[0].trim().toLowerCase();
 
+  // behind a proxy that rewrites Host, the server is told its public address instead
+  const publicOrigin = process.env.STAY_PUBLIC_ORIGIN;
+  if (publicOrigin && origin === new URL(publicOrigin).origin) return null;
+
   if (originHost !== expectedHost) {
     return NextResponse.json(
       { error: 'Cross-origin request forbidden.' },
@@ -145,7 +151,11 @@ export interface GuardResult {
 export function getClientIp(req: NextRequest): string {
   const fwd = req.headers.get('x-forwarded-for');
   if (fwd) {
-    return fwd.split(',')[0].trim() || '127.0.0.1';
+    // A load balancer appends the real address at the end; what comes before it is whatever the caller wrote. Set this to the number
+    // of proxies in front of the server. Unset (Vercel rewrites the header itself) keeps the first entry.
+    const hops = Number(process.env.STAY_TRUSTED_PROXY_HOPS) || 0;
+    const parts = fwd.split(',');
+    return parts[hops > 0 ? Math.max(0, parts.length - hops) : 0].trim() || '127.0.0.1';
   }
   return req.headers.get('x-real-ip')?.trim() || '127.0.0.1';
 }

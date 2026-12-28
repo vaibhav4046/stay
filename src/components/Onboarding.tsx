@@ -74,7 +74,7 @@ export function Onboarding({ onDone }: { onDone: (patch: Partial<UserProfile>) =
             <button
               key={o.key}
               type="button"
-              className="chip w-full justify-start py-3"
+              className="chip w-full justify-start !rounded-[var(--radius-card)] py-3"
               aria-pressed={care === o.key}
               onClick={() => {
                 setCare(o.key);

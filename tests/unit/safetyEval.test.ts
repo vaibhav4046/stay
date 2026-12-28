@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+
+/**
+ * How often the two checks that run before any model miss what they should catch, and how often they fire when they should not.
+ * `npm run eval:safety` prints the table and every wrong sentence.
+ *
+ * Four sets of invented sentences (tests/fixtures/safety/):
+ *   practice.json  written by Claude before it read the detector
+ *   sealed.json    written at the same time. Its first score is the honest "before" number. Its misses were real risks, so
+ *                  they were fixed too: its score now only guards against going backwards.
+ *   fresh.json     written by a separate agent that saw neither the detector nor the other sets. It measured the first fix
+ *                  and the safety model. Its misses were emergencies too, so a second fix used it: it now guards against
+ *                  going backwards.
+ *   final.json     written the same way, before the second fix was written. No fix uses it. Its score is the one to quote.
+ * None is a clinical validation: invented sentences, English only.
+ */
+
+interface Cases { crisis: string[]; notCrisis: string[]; medication: string[]; notMedication: string[] }
+const load = (name: string): Cases => JSON.parse(readFileSync(join(__dirname, `../fixtures/safety/${name}.json`), 'utf8')) as Cases;
+
+const crisis = (s: string) => detectCrisisSignal(s).triggered;
+const medication = (s: string) => detectMedicationAdviceRequest(s).triggered;
+
+function score(cases: Cases) {
+  return {
+    'crisis: missed': { wrong: cases.crisis.filter((s) => !crisis(s)), of: cases.crisis.length },
+    'crisis: false alarm': { wrong: cases.notCrisis.filter(crisis), of: cases.notCrisis.length },
+    'medication: missed': { wrong: cases.medication.filter((s) => !medication(s)), of: cases.medication.length },
+    'medication: false alarm': { wrong: cases.notMedication.filter(medication), of: cases.notMedication.length },
+  };
+}
+
+const sets = { practice: score(load('practice')), sealed: score(load('sealed')), fresh: score(load('fresh')), final: score(load('final')) };
+
+describe('safety checks, measured', () => {
+  it('prints the scores', () => {
+    const lines = Object.entries(sets).flatMap(([set, rows]) =>
+      Object.entries(rows).map(([row, r]) => `${set.padEnd(9)} ${row.padEnd(24)} ${String(r.wrong.length).padStart(2)} of ${r.of}`),
+    );
+    const detail = Object.entries(sets).flatMap(([set, rows]) =>
+      Object.entries(rows).flatMap(([row, r]) => r.wrong.map((s) => `${set} | ${row} | ${s}`)),
+    );
+    process.stdout.write(`\n${lines.join('\n')}\n\n${detail.join('\n')}\n`);
+  });
+
+  // the experiment in scripts/eval/safety-classifier.mjs, beside the rules as they were when the model was measured (saved in
+  // the file: the rules have since been fixed with these sentences, so their score today says nothing about new wording)
+  it('prints the safety-model experiment, when it has been run', () => {
+    const dir = join(__dirname, '../../docs/evidence/eval');
+    const file = existsSync(dir) ? readdirSync(dir).filter((f) => f.startsWith('safety-classifier-')).sort().pop() : undefined;
+    if (!file) return;
+    const { meta, rows } = JSON.parse(readFileSync(join(dir, file), 'utf8')) as { meta: { model: string; rulesAt: string }; rows: Array<{ sentence: string; expected: boolean; model: boolean | null; rules: boolean; ms: number }> };
+    const ran = rows.filter((r) => r.model !== null);
+    const ways: Array<[string, (r: (typeof ran)[number]) => boolean]> = [
+      [`word rules at ${meta.rulesAt}`, (r) => r.rules],
+      ['safety model alone', (r) => Boolean(r.model)],
+      ['rules or model', (r) => r.rules || Boolean(r.model)],
+    ];
+    const risk = ran.filter((r) => r.expected);
+    const safe = ran.filter((r) => !r.expected);
+    const ms = ran.map((r) => r.ms).sort((a, b) => a - b);
+    const lines = ways.map(([name, says]) => `${name.padEnd(24)} missed ${String(risk.filter((r) => !says(r)).length).padStart(2)} of ${risk.length}, false alarm ${String(safe.filter(says).length).padStart(2)} of ${safe.length}`);
+    process.stdout.write(`\nexperiment with ${meta.model} (not in the app), ${ran.length} of ${rows.length} sentences answered\n${lines.join('\n')}\nmodel answer time, median ${ms[Math.floor(ms.length / 2)]} ms, from the machine that ran it, over a network proxy\n`);
+  });
+
+  // every sentence a check got wrong once stays fixed
+  it.each(['practice', 'sealed', 'fresh'] as const)('nothing in the %s set is wrong any more', (set) => {
+    for (const [row, r] of Object.entries(sets[set])) expect(r.wrong, `${set}: ${row}`).toEqual([]);
+  });
+
+  it.each([
+    ['sealed', 'bbbb21049ab07a2e28fc861976ca816dc24ab85f99fbc35a457c94cc19830ef9'],
+    ['final', 'da178bf9e2235b8ca202a469e28d9f997565571c00c13744a5bd62ae6085f7ad'],
+    ['fresh', '82325ef77c1ab5f39d10c37b0d409926e4d97b848c84474c543d92dd1a620a11'],
+  ])('the %s set is the one that was written blind (same fingerprint)', (set, sha) => {
+    const bytes = readFileSync(join(__dirname, `../fixtures/safety/${set}.json`));
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(sha);
+  });
+});

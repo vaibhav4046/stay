@@ -1,0 +1,39 @@
+# A throwaway database for trying the app on a cluster: no volume, so its data goes with the pod.
+# A real deployment would use a managed database (see infra/aws).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stay-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: stay-db }
+  template:
+    metadata:
+      labels: { app: stay-db }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          # terse errors and no statement text: a failed write must not put a person's words in the database log
+          args: ['-c', 'log_error_verbosity=terse', '-c', 'log_min_error_statement=panic']
+          env:
+            - { name: POSTGRES_USER, value: stay }
+            - { name: POSTGRES_DB, value: stay }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: stay-db, key: password } }
+          ports: [{ containerPort: 5432 }]
+          readinessProbe:
+            exec: { command: ['pg_isready', '-h', '127.0.0.1', '-U', 'stay', '-d', 'stay'] }
+            periodSeconds: 2
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stay-db
+spec:
+  selector: { app: stay-db }
+  ports: [{ port: 5432 }]

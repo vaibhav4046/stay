@@ -29,7 +29,7 @@ export function SiteHeader({ anchors = false }: { anchors?: boolean }) {
         ))}
       <Link href="/privacy" className="btn btn-ghost nav-sm">Privacy</Link>
       <UrgentHelpButton />
-      <AppLink href="/app/today" className="btn btn-primary !px-3 sm:!px-5">Open Stay</AppLink>
+      <AppLink href="/app/today" className="btn btn-primary whitespace-nowrap !px-3 max-[359px]:!px-2 sm:!px-5">Open Stay</AppLink>
     </nav>
   );
 

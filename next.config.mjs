@@ -25,6 +25,8 @@ const csp = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // a self-contained server for the Docker image; `next start` and Vercel are unchanged
+  output: process.env.STAY_STANDALONE ? 'standalone' : undefined,
   outputFileTracingRoot: __dirname,
   async headers() {
     return [

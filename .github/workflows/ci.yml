@@ -1,11 +1,20 @@
 name: ci
 on:
   push:
-    branches: [master]
+    branches: [master, 'gap-proof-**']
   pull_request:
+env:
+  # a throwaway database that lives only for the job
+  DATABASE_URL: postgres://stay:stay-local-only@127.0.0.1:5535/stay
 jobs:
   checks:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: stay, POSTGRES_PASSWORD: stay-local-only, POSTGRES_DB: stay }
+        ports: ['5535:5432']
+        options: --health-cmd "pg_isready -U stay" --health-interval 2s --health-retries 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,14 +23,130 @@ jobs:
       - run: npx tsc --noEmit
       - run: node scripts/claims-lint.mjs
       - run: npx vitest run
+      # pass/fail against the saved baseline; the table also lands in the run's summary
+      - run: npm run eval:gate
+      - run: npm run eval:safety
+      - run: npm run eval:tools
+      # 23,700 real requests from a public set, checked and loaded into the job's PostgreSQL; downloads about 2 MB
+      - run: npm run data:false-alarms
+      - run: npm run eval:score && npm run eval:timing
+      - run: npm run test:db
       - run: npx next build
   e2e:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: stay, POSTGRES_PASSWORD: stay-local-only, POSTGRES_DB: stay }
+        ports: ['5535:5432']
+        options: --health-cmd "pg_isready -U stay" --health-interval 2s --health-retries 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: npm run db:migrate
       - run: npx next build
-      - run: npx playwright test --reporter=line
+      # the axe sweep has its own job below, so that each one finishes sooner and fails under its own name
+      - run: npx playwright test --reporter=line --grep-invert "axe, every route and state"
+  accessibility:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: stay, POSTGRES_PASSWORD: stay-local-only, POSTGRES_DB: stay }
+        ports: ['5535:5432']
+        options: --health-cmd "pg_isready -U stay" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run db:migrate
+      - run: npx next build
+      - run: npm run axe
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: The container serves and reaches its database
+        run: |
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:3300/api/health
+          curl -fsS http://127.0.0.1:3300/api/history | grep '"available":true'
+      - if: always()
+        run: docker compose logs app db && docker compose down -v
+  kubernetes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+      - run: docker build -t stay-app:latest .
+      - run: kind load docker-image stay-app:latest --name chart-testing
+      - name: Apply to a throwaway cluster
+        run: |
+          kubectl create secret generic stay-db --from-literal=password=ci-only --from-literal=url=postgres://stay:ci-only@stay-db:5432/stay
+          kubectl apply -f infra/k8s
+          kubectl rollout status deployment/stay-db --timeout=180s
+          kubectl rollout status deployment/stay-app --timeout=240s
+      - name: Both copies answer and reach the database
+        run: |
+          kubectl port-forward service/stay-app 8080:80 &
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8080/api/health
+          curl -fsS http://127.0.0.1:8080/api/history | grep '"available":true'
+          test "$(kubectl get deployment stay-app -o jsonpath='{.status.readyReplicas}')" = 2
+      - if: failure()
+        run: kubectl get pods -o wide && kubectl describe pods && kubectl logs -l app=stay-app --tail=100
+  triage-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: pip install -r services/triage/requirements.txt
+      - run: python -m pytest -q
+        working-directory: services/triage
+      - name: Both together, with no model key
+        run: |
+          npm ci
+          npx next build
+          npx next start -p 3000 &
+          (cd services/triage && STAY_URL=http://127.0.0.1:3000 uvicorn app:app --port 8088 &)
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8088/health
+          curl --retry 10 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:3000/api/health
+          curl -fsS -X POST http://127.0.0.1:8088/triage -H 'content-type: application/json' -d '{"text":"landlord email, the bins"}' | grep '"status":"sorted"'
+          curl -fsS -X POST http://127.0.0.1:8088/triage -H 'content-type: application/json' -d '{"text":"I want to take my own life"}' | grep '"status":"needs_human"'
+  screen-reader:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # a real screen reader (NVDA) and its driver, for this job only
+      - run: npm install --no-save @guidepup/playwright@0.22.0 @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0
+      - run: npx playwright install chromium
+      - run: npx @guidepup/setup setup --ci
+      - run: npx @guidepup/setup install
+      - run: npx next build
+      - run: npx playwright test -c playwright.screenreader.config.mjs
+      - name: What NVDA said
+        if: always()
+        shell: bash
+        run: cat nvda-said.json || echo "nothing was recorded"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: nvda-said, path: nvda-said.json, if-no-files-found: ignore }
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/aws fmt -check
+      - run: terraform -chdir=infra/aws init -backend=false
+      - run: terraform -chdir=infra/aws validate

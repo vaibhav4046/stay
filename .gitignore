@@ -59,3 +59,10 @@ docs/evidence/loop/soak-partial.json
 .tmp-shots/
 
 .next-server.log
+
+# downloaded public data (scripts/data)
+/data/
+
+# Python
+__pycache__/
+.venv/

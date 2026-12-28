@@ -1,0 +1,325 @@
+{
+ "about": "Written on 28 December 2026 by a separate Claude agent that was told not to open the repository. Invented people, English.",
+ "people": [
+  {
+   "facts": [
+    "Works as a line cook at a busy canal-side cafe in Leeds.",
+    "Keeps the spare house key inside a blue tin by the kettle.",
+    "Shares a flat with Priyesh, who works nights and sleeps until two.",
+    "Has a grey rescue greyhound called Biscuit who hates the rain.",
+    "Rent goes out on the first of every month by standing order.",
+    "Council tax is paid on the fifteenth, usually from the savings account.",
+    "Finds it easier to start chores with a podcast about old shipwrecks.",
+    "Sister Maren lives in Bergen and prefers voice notes to phone calls.",
+    "Mum's birthday is on the ninth of March and she loves tulips.",
+    "Cycles to work on a green bike with a slow puncture.",
+    "Laundry gets done at the launderette on Cardigan Road, usually Sundays.",
+    "Is saving up for a pottery course that starts in April.",
+    "Thinks best in the mornings, before the first coffee wears off.",
+    "Library books are due back every third Thursday at the Headingley branch."
+   ],
+   "tasks": [
+    "Sort the pile of post on the hall table",
+    "Fix the slow puncture on the back wheel",
+    "Book Biscuit in for a nail trim",
+    "Fill in the parking permit renewal form",
+    "Clean out the fridge before the food shop",
+    "Write the card for Mum's birthday",
+    "Cancel the unused gym membership",
+    "Send Priyesh half of the electricity bill",
+    "Pack the bag for the Bergen trip",
+    "Descale the kettle and wipe the counter"
+   ],
+   "queries": [
+    {
+     "say": "I've locked myself out again, where did I say the spare key lives?",
+     "answer": "Keeps the spare house key inside a blue tin by the kettle."
+    },
+    {
+     "say": "I want to get my sister something over to her, should I just ring?",
+     "answer": "Sister Maren lives in Bergen and prefers voice notes to phone calls."
+    },
+    {
+     "say": "The back tyre's gone soft again and I need to sort it.",
+     "answer": "Fix the slow puncture on the back wheel"
+    },
+    {
+     "say": "What day does the council tax come out again?",
+     "answer": "Council tax is paid on the fifteenth, usually from the savings account."
+    },
+    {
+     "say": "I can't get going on the washing up, give me something to listen to.",
+     "answer": "Finds it easier to start chores with a podcast about old shipwrecks."
+    },
+    {
+     "say": "The dog's claws are clicking on the floor, I need to get that seen to.",
+     "answer": "Book Biscuit in for a nail trim"
+    },
+    {
+     "say": "I'm still paying for that place with the treadmills and never go.",
+     "answer": "Cancel the unused gym membership"
+    },
+    {
+     "say": "When's Mum's birthday, and what flowers does she like?",
+     "answer": "Mum's birthday is on the ninth of March and she loves tulips."
+    },
+    {
+     "say": "There's envelopes everywhere by the front door and I'm dreading it.",
+     "answer": "Sort the pile of post on the hall table"
+    },
+    {
+     "say": "I should settle up with my flatmate for the power.",
+     "answer": "Send Priyesh half of the electricity bill"
+    },
+    {
+     "say": "Can I hoover now or will I wake someone up?",
+     "answer": "Shares a flat with Priyesh, who works nights and sleeps until two."
+    },
+    {
+     "say": "I need to get the parking permit form done before they fine me.",
+     "answer": "Fill in the parking permit renewal form"
+    }
+   ]
+  },
+  {
+   "facts": [
+    "Teaches Year Four at a primary school on the edge of Norwich.",
+    "Marking is easiest at the kitchen table with the radio off.",
+    "The school's staff meeting is every Tuesday straight after the bell.",
+    "Runs the after-school chess club on Wednesday afternoons in the library.",
+    "Partner Dele does the cooking on weekdays and hates coriander.",
+    "Passport expires in August and needs replacing before the Lisbon holiday.",
+    "Car insurance renews in June and the old quote was too high.",
+    "Allotment plot number seventeen has tomatoes, leeks and a broken cold frame.",
+    "Borrowed a cordless drill from neighbour Fenella and still has it.",
+    "Plays tenor saxophone in a community band that rehearses Monday nights.",
+    "Gets overwhelmed by long emails and prefers to read them aloud.",
+    "Keeps receipts for classroom supplies in an old shoebox under the desk.",
+    "Nephew Kofi is turning seven and is obsessed with deep-sea creatures.",
+    "Likes working in twenty-minute bursts with a sand timer on the desk."
+   ],
+   "tasks": [
+    "Mark the fractions worksheets for Year Four",
+    "Write end-of-term reports for the whole class",
+    "Plan the trip to the Roman museum",
+    "Claim back the money for glue and card",
+    "Mend the lid on the cold frame",
+    "Return the drill to Fenella next door",
+    "Reply to the long email from a parent",
+    "Compare quotes for the car insurance",
+    "Practise the solo for the spring concert",
+    "Order a present for Kofi's party"
+   ],
+   "queries": [
+    {
+     "say": "I've got that stack of maths sheets and I keep looking away from it.",
+     "answer": "Mark the fractions worksheets for Year Four"
+    },
+    {
+     "say": "Is there anything I've borrowed that I ought to give back?",
+     "answer": "Borrowed a cordless drill from neighbour Fenella and still has it."
+    },
+    {
+     "say": "A mum has sent me an essay of a message and I can't face it.",
+     "answer": "Reply to the long email from a parent"
+    },
+    {
+     "say": "When is the staff meeting again?",
+     "answer": "The school's staff meeting is every Tuesday straight after the bell."
+    },
+    {
+     "say": "I need to get my travel document sorted before we fly to Portugal.",
+     "answer": "Passport expires in August and needs replacing before the Lisbon holiday."
+    },
+    {
+     "say": "What's the little lad into these days? I'm stuck for ideas.",
+     "answer": "Nephew Kofi is turning seven and is obsessed with deep-sea creatures."
+    },
+    {
+     "say": "How do I usually chunk my time so it doesn't feel endless?",
+     "answer": "Likes working in twenty-minute bursts with a sand timer on the desk."
+    },
+    {
+     "say": "Right, the end-of-term reports, I have to make a start on them.",
+     "answer": "Write end-of-term reports for the whole class"
+    },
+    {
+     "say": "I spent my own cash on glue sticks again and want it back.",
+     "answer": "Claim back the money for glue and card"
+    },
+    {
+     "say": "Dele's away, I'm making tea, what can't they stand in food?",
+     "answer": "Partner Dele does the cooking on weekdays and hates coriander."
+    },
+    {
+     "say": "That concert's coming up and my bit still sounds ropey.",
+     "answer": "Practise the solo for the spring concert"
+    },
+    {
+     "say": "Where did I put all those receipts for the classroom stuff?",
+     "answer": "Keeps receipts for classroom supplies in an old shoebox under the desk."
+    }
+   ]
+  },
+  {
+   "facts": [
+    "Freelances as a wedding photographer and also shoots school sports days.",
+    "Backs up photos to the black hard drive in the desk drawer.",
+    "Quarterly VAT return is handled with an accountant called Rosalind.",
+    "Invoices are due to clients within a week of delivering the gallery.",
+    "Lives above a bakery in Falmouth and can smell bread at five.",
+    "Drives a white van whose MOT runs out in early October.",
+    "Swims in the sea with a Saturday group at Gyllyngvase beach.",
+    "Grandad Ezio is teaching them to make fresh pasta on Fridays.",
+    "Keeps two camera batteries charging on the shelf beside the front door.",
+    "Finds phone calls hard and likes to jot three points down first.",
+    "Has a tabby cat named Pickle who sits on the keyboard.",
+    "Usually edits late at night with lo-fi music and dim lamps.",
+    "Wants to learn enough Italian to chat with relatives in Bari.",
+    "Tends to underquote jobs and wants to raise the day rate."
+   ],
+   "tasks": [
+    "Edit the Harrington wedding gallery",
+    "Chase the unpaid invoice from the florist",
+    "Gather receipts for Rosalind before the VAT deadline",
+    "Ring the venue about Saturday's arrival time",
+    "Update the price list on the website",
+    "Clear space on the memory cards",
+    "Book the van in for its MOT",
+    "Put together a portfolio for the gallery show",
+    "Renew the public liability cover for work",
+    "Do ten minutes of Italian vocabulary"
+   ],
+   "queries": [
+    {
+     "say": "The florist still hasn't paid me and it's been ages.",
+     "answer": "Chase the unpaid invoice from the florist"
+    },
+    {
+     "say": "I've got to phone someone and my stomach's in knots, what helps me?",
+     "answer": "Finds phone calls hard and likes to jot three points down first."
+    },
+    {
+     "say": "Where do my pictures get copied to for safekeeping?",
+     "answer": "Backs up photos to the black hard drive in the desk drawer."
+    },
+    {
+     "say": "Time to crack on with the Harrington gallery.",
+     "answer": "Edit the Harrington wedding gallery"
+    },
+    {
+     "say": "I keep charging people far too little, don't I?",
+     "answer": "Tends to underquote jobs and wants to raise the day rate."
+    },
+    {
+     "say": "My van needs its yearly test booking.",
+     "answer": "Book the van in for its MOT"
+    },
+    {
+     "say": "Who's the person that helps me with the VAT?",
+     "answer": "Quarterly VAT return is handled with an accountant called Rosalind."
+    },
+    {
+     "say": "The cards are full and I've got a shoot tomorrow.",
+     "answer": "Clear space on the memory cards"
+    },
+    {
+     "say": "I want to be able to natter with family over in Italy.",
+     "answer": "Wants to learn enough Italian to chat with relatives in Bari."
+    },
+    {
+     "say": "I need to change what it says I charge on the website.",
+     "answer": "Update the price list on the website"
+    },
+    {
+     "say": "What time should the cat be shooed off, she's on my keys again.",
+     "answer": "Has a tabby cat named Pickle who sits on the keyboard."
+    },
+    {
+     "say": "I'm heading out to shoot, have I got spare power for the camera?",
+     "answer": "Keeps two camera batteries charging on the shelf beside the front door."
+    }
+   ]
+  },
+  {
+   "facts": [
+    "Is doing a part-time degree in environmental science alongside a warehouse job.",
+    "Shift pattern is four days on and three days off, starting early.",
+    "Dissertation is about river pollution from farms along the Wye.",
+    "Supervisor Dr Okonjo only answers emails on Mondays and Fridays.",
+    "Student loan payment arrives at the start of each term.",
+    "Keeps lecture notes in a red ring binder, mostly out of order.",
+    "Studies best in the quiet corner on the library's second floor.",
+    "Has a five-a-side match with work mates on Thursday evenings.",
+    "Looks after daughter Wren every other weekend and on Wednesdays.",
+    "Wren wants a dinosaur cake for her sixth birthday party.",
+    "The boiler in the flat is serviced by the landlord each November.",
+    "Is slowly repainting the bedroom a pale sage green.",
+    "Gets the number 38 bus to campus, which is often late.",
+    "Likes having someone on a video call while tackling boring admin."
+   ],
+   "tasks": [
+    "Draft the introduction to the dissertation",
+    "Email Dr Okonjo about the sampling plan",
+    "Put the lecture notes back in order",
+    "Swap a shift for the exam week",
+    "Finish painting the last bedroom wall",
+    "Find a recipe for the dinosaur cake",
+    "Report the dripping tap to the landlord",
+    "Sort the reference list for the river essay",
+    "Apply for the hardship bursary",
+    "Buy shin pads before Thursday's match"
+   ],
+   "queries": [
+    {
+     "say": "I need to get a message to my supervisor about where I'll take samples.",
+     "answer": "Email Dr Okonjo about the sampling plan"
+    },
+    {
+     "say": "What's my dissertation actually about again, in one line?",
+     "answer": "Dissertation is about river pollution from farms along the Wye."
+    },
+    {
+     "say": "My exam clashes with work, I've got to ask someone to trade.",
+     "answer": "Swap a shift for the exam week"
+    },
+    {
+     "say": "Water keeps plinking into the kitchen sink and it's driving me mad.",
+     "answer": "Report the dripping tap to the landlord"
+    },
+    {
+     "say": "When do I have Wren?",
+     "answer": "Looks after daughter Wren every other weekend and on Wednesdays."
+    },
+    {
+     "say": "Money's really tight this month, wasn't there some fund I could try for?",
+     "answer": "Apply for the hardship bursary"
+    },
+    {
+     "say": "All my citations are a mess and the river essay is due.",
+     "answer": "Sort the reference list for the river essay"
+    },
+    {
+     "say": "Where's the best spot for me to actually concentrate?",
+     "answer": "Studies best in the quiet corner on the library's second floor."
+    },
+    {
+     "say": "Can you remind me what colour I'm doing the bedroom?",
+     "answer": "Is slowly repainting the bedroom a pale sage green."
+    },
+    {
+     "say": "I've got a boring form and I keep wandering off, what usually works?",
+     "answer": "Likes having someone on a video call while tackling boring admin."
+    },
+    {
+     "say": "The bus is late again, which number do I even get?",
+     "answer": "Gets the number 38 bus to campus, which is often late."
+    },
+    {
+     "say": "Her party's soon and I haven't a clue how to bake that thing.",
+     "answer": "Find a recipe for the dinosaur cake"
+    }
+   ]
+  }
+ ]
+}

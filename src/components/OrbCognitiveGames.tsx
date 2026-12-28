@@ -340,7 +340,7 @@ export function OrbCognitiveGames({
                 aria-pressed={diff === d}
                 className={`rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold capitalize transition-all ${
                   diff === d
-                    ? 'bg-[#8FD3FF] text-white shadow-2xs'
+                    ? 'bg-accent text-canvas shadow-2xs'
                     : 'text-ink-2 hover:text-ink'
                 }`}
               >
@@ -534,7 +534,7 @@ export function OrbCognitiveGames({
                 key={`${item.word}-${idx}`}
                 className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                   item.speaker === 'stay'
-                    ? 'bg-[#8FD3FF] text-white'
+                    ? 'bg-accent text-canvas'
                     : 'bg-surface text-ink border border-line'
                 }`}
               >

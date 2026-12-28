@@ -22,7 +22,7 @@ const ASK: Record<string, RegExp> = {
   plan_day: /\bplan (?:my |the )?(?:day|today|tomorrow|week|afternoon|evening|morning)\b|\bwhat should i (?:do|work on|focus on) (?:today|first|next)\b|\bprioriti[sz]e\b/i,
   break_down: /\b(?:break|split|cut|divide|chop)\b[^.?!]{0,25}\b(?:down|up|steps?|smaller|pieces|chunks)\b|\b(?:in|into)\b[^.?!]{0,12}\bsteps\b|\b(?:make|give|build|write)\b[^.?!]{0,15}\b(?:a |the )?(?:plan|steps|checklist)\b|\bwhat are the steps\b|\bstep[- ]by[- ]step\b/i,
   step_next: /\b(?:next (?:step|one)|what'?s next|what now|i(?:'m| am) done|i (?:did|finished) (?:it|that|the)|done with (?:that|it|this)|move on|keep going|ready for the next)\b/i,
-  resume: /\b(?:pick (?:it |that |things )?up|resume|continue (?:with|where|from)|where (?:was|were) (?:i|we)|go back to|back to (?:it|that|what))\b/i,
+  resume: /\b(?:pick (?:it |that |things )?up|(?<!\b(?:my|a|the|your) )resume|continue (?:with|where|from)|where (?:was|were) (?:i|we)|go back to|back to (?:it|that|what))\b/i,
   wrap_up: /\b(?:wrap (?:it |things )?up|end of (?:the )?day|call it a day|what did (?:i|we) (?:actually )?(?:get done|do|finish)|how (?:did|was) (?:today|my day)|summar(?:y|ise|ize) (?:my|the|today))\b/i,
   // Same run: "I just avoid it. Every time I open the text my stomach drops." opened a panel on screen. Anything that opens, shows, plays or
   // changes something needs words that ask for it.
@@ -56,6 +56,18 @@ const ALSO: Record<string, RegExp> = {
   open: /\bi want to see\b|\bwhere (?:is|are) my\b/i,
 };
 
+/** Everyday wording the report card and `npm run eval:tools` showed was missing (28 December 2026). Kept apart so it can be read. */
+const PLAIN: Record<string, RegExp> = {
+  list_edit: /\b(?:tick|cross|check|strike)\b[^.?!]{0,20}\boff\b|\btake\b[^.?!]{0,40}\boff (?:the |my )?(?:list|today)\b|\b(?:move|push|bump|shift)\b[^.?!]{0,40}\b(?:to|until|till) (?:later|tomorrow|today)\b|\bdrop\b[^.?!]{0,40}\bfrom (?:the |my )?list\b/i,
+  memory_show: /\bwhat (?:have|do) you (?:got )?(?:stored|saved|noted|written down|kept|remembered|on me)\b|\bwhat(?:'s| is) in your (?:memory|notes)\b|\bwhat do you have (?:on|about) me\b/i,
+  wrap_up: /\b(?:finishing|stopping|logging off|clocking off|signing off) for (?:the day|today|tonight)\b|\bsum (?:my day|today|the day) up\b|\bsum up (?:my day|today|the day|how (?:it|today) went)\b|\brecap\b[^.?!]{0,20}\b(?:day|today)\b/i,
+  resume: /\bpick (?:me )?back up\b|\bwhere (?:i|we) left off\b|\bwhat was i (?:doing|working on)\b/i,
+  style: /\bkeep (?:it|them|your (?:answers|replies))\b[^.?!]{0,10}\b(?:short|brief|simple)\b|\byour (?:answers|replies) (?:are )?(?:a bit |a little |too |way too )?long\b|\b(?:less wordy|too wordy)\b|\b(?:talk|speak|reply|answer)(?: to me)?\b[^.?!]{0,15}\b(?:more )?(?:briefly|gently|simply|slowly|directly)\b/i,
+  plan_day: /\b(?:map out|sort out|structure)\b[^.?!]{0,15}\b(?:my )?(?:day|morning|afternoon|evening)\b/i,
+  remind: /\bgive me a (?:nudge|poke|shout) (?:in|at|after)\b|\bcome back to me in\b/i,
+  park: /\bhold (?:that|this) thought\b/i,
+};
+
 /** A bare yes, ok or please: it asks for whatever Stay's own last line offered. */
 const ASSENT = /^\W*(?:yes|yeah|yep|yup|sure|ok|okay|please|do it|go ahead|sounds good)\b[\W\w]{0,12}$/i;
 /** Never started by a bare yes: these change or remove what the person keeps. */
@@ -66,7 +78,7 @@ export function mayDoAction(action: string, text: string, lastAssistant = ''): b
   const re = ASK[action];
   if (!re) return true;
   const t = text.replace(/[’‘]/g, "'");
-  if (re.test(t) || ALSO[action]?.test(t)) return true;
+  if (re.test(t) || ALSO[action]?.test(t) || PLAIN[action]?.test(t)) return true;
   if (NEVER_BY_YES.has(action) || !ASSENT.test(t.trim())) return false;
   const offer = lastAssistant.replace(/[’‘]/g, "'");
   return offer.includes('?') && (re.test(offer) || Boolean(ALSO[action]?.test(offer)));

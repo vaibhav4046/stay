@@ -16,7 +16,7 @@ function Rating({ label, value, onChange, id }: { label: string; value: number |
   return (
     <fieldset>
       <legend className="label">{label}</legend>
-      <div className="mt-2 flex gap-2">
+      <div className="mt-2 flex flex-wrap gap-2">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
             key={n}
@@ -110,7 +110,7 @@ export function TreatmentCheckinForm({
         {needTaken && <p className="meta mt-2" role="status" data-testid="checkin-need-taken">Pick one for treatment today first.</p>}
       </fieldset>}
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+      <div className="mt-5 grid gap-5 grid-cols-[repeat(auto-fit,minmax(min(16rem,100%),1fr))]">
         <Rating id="focus" label="Focus today" value={focus} onChange={setFocus} />
         <Rating id="sleep" label="Sleep last night" value={sleep} onChange={setSleep} />
       </div>

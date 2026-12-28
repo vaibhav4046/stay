@@ -195,6 +195,7 @@ export const NATIVE_VOICE_FOR_LANG: Record<string, string> = NATIVE_PERSONA_FOR_
 export const AGENT_VERIFIED_LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'hi', 'ja', 'zh', 'ko', 'nl', 'ru', 'tr', 'ar', 'sv', 'no', 'da', 'fi', 'ro', 'vi', 'id', 'ms', 'he'] as const;
 /** Languages the fast path hears but the voice cannot speak: replies are written in Roman letters and spoken by the English voice. */
 const FAST_HEARS_ONLY = new Set(['hi']);
+const VOICE_UNAVAILABLE = 'Voice is not available right now. You can type below.';
 
 /** Commands a typed message may run on the device, without the model: panels and screens, corrections, pause and resume, language and voice. */
 const LOCAL_SAFE_COMMANDS = new Set<string>([
@@ -2087,6 +2088,19 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
     [disconnectVoiceSession, stopPlaybackQueue, speakDeterministicBoundary, playEarcon, chatByText]
   );
 
+  /** No ears at all: close what is open (the microphone included), and say so in words, so nobody waits at "Connecting". */
+  const giveUpVoice = useCallback(
+    (message: string) => {
+      // a socket that is failing has its own close handling, and all-day mode reconnects there: only say what happened
+      const ws = wsRef.current;
+      if (ws && ws.readyState !== WebSocket.OPEN) return setErrorMessage(message);
+      disconnectVoiceSession();
+      setErrorMessage(message);
+      setVisualState('error');
+    },
+    [disconnectVoiceSession],
+  );
+
   const startNativeSpeechRecognition = useCallback(() => {
     if (typeof window === 'undefined') return;
     const SpeechRecognition =
@@ -2096,10 +2110,7 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
         .webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      setErrorMessage(
-        'Live speech recognition is unavailable in this browser. You can type in the box below.'
-      );
-      setVisualState('error');
+      giveUpVoice('Live speech recognition is unavailable in this browser. You can type in the box below.');
       return;
     }
 
@@ -2123,7 +2134,16 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
           ? navigator.language
           : 'en-US';
 
+      // some browsers accept start() and then say nothing at all
+      let started = false;
+      // only once the microphone is already allowed: before that, the person may still be reading the browser's question
+      const watchdog = !mediaStreamRef.current ? 0 : window.setTimeout(() => {
+        if (!started && speechRecRef.current === rec) giveUpVoice(VOICE_UNAVAILABLE);
+      }, 10_000);
+
       rec.onstart = () => {
+        started = true;
+        window.clearTimeout(watchdog);
         sessionReadyRef.current = true;
         setIsConnected(true);
         setVisualState('listening');
@@ -2231,10 +2251,14 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
       rec.onerror = (e: any) => {
         if (e.error === 'no-speech') return;
         if (e.error === 'not-allowed') {
-          setErrorMessage('Microphone access was denied. Please allow microphone permissions.');
-          setVisualState('error');
-          setIsConnected(false);
+          window.clearTimeout(watchdog);
+          giveUpVoice('Microphone access was denied. Please allow microphone permissions, or type below.');
           return;
+        }
+        // these do not get better by trying again; a network fault does, once listening has started
+        if (['service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error) || (e.error === 'network' && !started)) {
+          window.clearTimeout(watchdog);
+          giveUpVoice(VOICE_UNAVAILABLE);
         }
       };
 
@@ -2250,10 +2274,9 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
 
       rec.start();
     } catch {
-      setErrorMessage('Browser speech recognition unavailable. You can type in the box below.');
-      setVisualState('error');
+      giveUpVoice('Browser speech recognition unavailable. You can type in the box below.');
     }
-  }, [playEarcon, sendUserTextMessage]);
+  }, [playEarcon, sendUserTextMessage, giveUpVoice]);
 
   const startVoiceSessionInner = useCallback(async () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -2916,7 +2939,7 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
         }
 
         if (type === 'safety.blocked') {
-          // the server stopped a reply to a picture because of crisis wording in it: same screen as when the person's own words trigger it
+          // the server saw a crisis the app did not (in a picture, or with its second look): same screen as when the words trigger it here
           disconnectVoiceSession();
           optionsRef.current.onCrisisDetected?.(crisisMessage());
           return;

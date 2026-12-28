@@ -10,11 +10,8 @@ import {
   chooseBestStrategy,
   inferBarrierFromTask,
 } from '@/lib/coach/strategies';
-import {
-  detectCrisisSignal,
-  detectMedicationAdviceRequest,
-  CRISIS_RESOURCES,
-} from '@/lib/safety/crisis';
+import { detectCrisisSignal, detectMedicationAdviceRequest, CRISIS_RESOURCES, crisisMessage } from '@/lib/safety/crisis';
+import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { compressPromptForTokenEfficiency } from '@/lib/voice/tokenOptimizer';
 import { callLlm, llmHeaders } from '@/lib/llm/provider';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
@@ -45,9 +42,11 @@ export async function POST(req: NextRequest) {
 
   // 1. Pre-LLM deterministic safety checks (Crisis & Medication Dosing)
   const crisisCheck = detectCrisisSignal(input.taskText);
-  if (crisisCheck.triggered) {
+  // the rules first; what they let through gets the safety model's second look, unless they already see a medication question
+  const atRisk = crisisCheck.triggered || (safetyModelOn() && !detectMedicationAdviceRequest(input.taskText).triggered && (await modelSeesRisk(input.taskText)));
+  if (atRisk) {
     const crisisPlan: CoachPlanProposal = {
-      spokenResponse: crisisCheck.message,
+      spokenResponse: crisisCheck.message || crisisMessage(),
       taskText: input.taskText,
       barrierType: 'other',
       strategyKey: 'task_shrinking',

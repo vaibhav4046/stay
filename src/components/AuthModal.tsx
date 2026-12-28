@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useModalFocus } from '@/lib/ui/useModalFocus';
 import { useAuth } from '@/lib/auth/useAuth';
 import {
   saveCustomSupabaseConfig,
@@ -22,6 +23,15 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
   const [customAnonKey, setCustomAnonKey] = useState(() => getEffectiveSupabaseConfig()?.anonKey || '');
   const [testStatus, setTestStatus] = useState<string | null>(null);
   const [testOk, setTestOk] = useState(false);
+
+  const box = useRef<HTMLDivElement>(null);
+  useModalFocus(box, isOpen);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -87,7 +97,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
       aria-modal="true"
       aria-labelledby="auth-modal-title"
     >
-      <div className="card w-full max-w-md p-6 bg-surface border border-line shadow-xl">
+      <div ref={box} tabIndex={-1} className="card w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 bg-surface border border-line shadow-xl outline-none">
         <div className="flex items-center justify-between border-b border-line pb-3">
           <div className="flex items-center gap-2">
             <h3 id="auth-modal-title" className="font-display font-semibold text-ink text-base">
@@ -97,7 +107,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="text-ink-3 hover:text-ink text-xl font-medium px-2 py-1"
+            className="btn btn-ghost !px-0 text-xl"
             aria-label="Close dialog"
           >
             ✕
@@ -159,7 +169,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
               className="btn btn-secondary w-full gap-3 text-sm"
               data-testid="google-signin-btn"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -183,30 +193,33 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
             {/* Supabase Custom Credentials Form */}
             <div className="pt-2 border-t border-line">
               <details className="group text-xs text-ink-2">
-                <summary className="cursor-pointer font-medium text-accent hover:underline flex items-center justify-between">
+                <summary className="min-h-11 cursor-pointer font-medium text-accent hover:underline flex items-center justify-between">
                   <span>Use your own Supabase project</span>
                   <span className="text-xs group-open:rotate-180 transition-transform">▼</span>
                 </summary>
                 <div className="mt-3 space-y-2 bg-recessed p-3 rounded-lg border border-line">
                   <div>
-                    <label className="text-[0.72rem] font-semibold text-ink-2 block">
+                    <label htmlFor="sb-url" className="text-[0.72rem] font-semibold text-ink-2 block">
                       Supabase Project URL
                     </label>
                     <input
-                      type="text"
-                      className="input w-full text-xs py-1.5 px-2 mt-1"
+                      id="sb-url"
+                      type="url"
+                      className="field mt-1"
                       placeholder="https://xyzproject.supabase.co"
                       value={customUrl}
                       onChange={(e) => setCustomUrl(e.target.value)}
                     />
                   </div>
                   <div>
-                    <label className="text-[0.72rem] font-semibold text-ink-2 block">
+                    <label htmlFor="sb-key" className="text-[0.72rem] font-semibold text-ink-2 block">
                       Supabase Anon Public Key
                     </label>
                     <input
+                      id="sb-key"
                       type="password"
-                      className="input w-full text-xs py-1.5 px-2 mt-1"
+                      autoComplete="off"
+                      className="field mt-1"
                       placeholder="eyJhbGciOiJIUzI1NiIsIn..."
                       value={customAnonKey}
                       onChange={(e) => setCustomAnonKey(e.target.value)}

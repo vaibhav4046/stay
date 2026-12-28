@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
-import { APP_TOOL, buildServerVoiceSystemPrompt } from '@/lib/voice/agentTool';
+import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
+import { APP_TOOL, buildServerVoiceSystemPrompt, toolInstruction } from '@/lib/voice/agentTool';
 import { carriesAnswer } from '@/lib/conversation/sse';
 import { isOverloaded } from '@/lib/conversation/overload';
 import { isPersistentLowMood } from '@/lib/conversation/lowMood';
@@ -108,7 +109,8 @@ function createResilientStream(
 
   /** Nothing usable came from the first answer: try the next model once, else say so. */
   async function recover(controller: ReadableStreamDefaultController<Uint8Array>, kind: 'unavailable' | 'timeout', why: string, failed?: string) {
-    console.warn('[stay] ' + why + (failed ? ' ' + failed.replace(/\s+/g, ' ').slice(0, 200) : ''));
+    // never log `failed`: the model writes the person's own words into it
+    console.warn('[stay] ' + why);
     // the model wrote a tool call the provider refused: if what it meant is clear, make that call
     const args = failed && repair ? repair(failed) : null;
     if (args) {
@@ -236,6 +238,10 @@ export async function POST(req: NextRequest) {
   if (detectMedicationAdviceRequest(lastUser).triggered) {
     return attachGuardHeaders(NextResponse.json({ safety: 'medication' }), guard);
   }
+  // the word rules miss a lot of indirect wording; a small model gets a second look before anything is written (model.ts)
+  if (safetyModelOn() && (await modelSeesRisk(lastUser))) {
+    return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
+  }
 
   // a question about Stay itself gets its straight answer at once (no model, no delay, nothing invented)
   const about = image || instruction ? null : answerAboutStay(lastUser);
@@ -271,7 +277,7 @@ ${VISION_SYSTEM}` : serverSystemPrompt },
             type: 'function',
             function: {
               name: APP_TOOL.name,
-              description: APP_TOOL.description,
+              description: toolInstruction().description,
               // a timer is offered to the model only when the person asked for one or said yes to Stay's offer of one; the orb's shape
               // and colour only when the words ask for a different look
               parameters: withoutActions(APP_TOOL.parameters, [...(mayStartTimer(lastUser, recent) ? [] : ['timer_start']), ...(mayChangeLook(lastUser) ? [] : ['shape', 'color']), ...GATED_ACTIONS.filter((a) => !mayDoAction(a, lastUser, recent.at(-1) ?? ''))]),

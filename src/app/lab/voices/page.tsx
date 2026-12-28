@@ -130,7 +130,7 @@ export default function ListeningTest() {
         <div className="mt-5 flex flex-wrap items-end gap-3">
           <label className="block">
             <span className="label">Listener (a first name or number)</span>
-            <input className="input mt-1" value={listener} onChange={(e) => setListener(e.target.value)} data-testid="lab-listener" />
+            <input className="field mt-1" value={listener} onChange={(e) => setListener(e.target.value)} data-testid="lab-listener" />
           </label>
           <button type="button" className="btn btn-primary" onClick={begin} data-testid="lab-begin">Start</button>
         </div>
@@ -146,9 +146,9 @@ export default function ListeningTest() {
                   {playing === item.label ? 'Stop' : 'Play'}
                 </button>
               </div>
-              <div className="mt-3 flex gap-2" role="radiogroup" aria-label={`Rate ${item.label} from 1 to 5`}>
+              <div className="mt-3 flex gap-2" role="group" aria-label={`Rate ${item.label} from 1 to 5`}>
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <button key={n} type="button" role="radio" aria-checked={rated(item) === n} className="chip" aria-pressed={rated(item) === n} onClick={() => rate(item, n)} data-testid={`lab-rate-${item.label.slice(-1)}-${n}`}>
+                  <button key={n} type="button" className="chip justify-center" aria-pressed={rated(item) === n} onClick={() => rate(item, n)} data-testid={`lab-rate-${item.label.slice(-1)}-${n}`}>
                     {n}
                   </button>
                 ))}

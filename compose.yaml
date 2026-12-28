@@ -1,0 +1,36 @@
+# Local run: `npm run up` (app and database), or `npm run db:up` (database only, for the tests and `next dev`).
+# The password is a throwaway for a database that listens on this computer only.
+name: stay
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: stay-db
+    environment:
+      POSTGRES_USER: stay
+      POSTGRES_PASSWORD: stay-local-only
+      POSTGRES_DB: stay
+    # terse errors and no statement text: a failed write must not put a person's words in the database log
+    command: ['postgres', '-c', 'log_error_verbosity=terse', '-c', 'log_min_error_statement=panic']
+    ports: ['127.0.0.1:5535:5432']
+    mem_limit: 256m
+    volumes: ['stay-db:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U stay -d stay']
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    image: stay-app
+    container_name: stay-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://stay:stay-local-only@db:5432/stay
+    ports: ['127.0.0.1:3300:3000']
+    mem_limit: 512m
+
+volumes:
+  stay-db:

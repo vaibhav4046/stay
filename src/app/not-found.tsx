@@ -3,7 +3,7 @@ import { StayWordmark } from '@/components/StayMark';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[85vh] flex-col items-center justify-center p-6 text-center">
+    <main className="flex min-h-[85vh] flex-col items-center justify-center p-6 text-center">
       <div className="card max-w-md w-full p-6 sm:p-8 space-y-4 border border-line bg-surface shadow-sm">
         <div className="flex justify-center pb-2">
           <StayWordmark />
@@ -23,6 +23,6 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

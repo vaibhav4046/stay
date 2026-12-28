@@ -41,9 +41,10 @@ export function TodayCard({ items, onToggle, onStart, onOpenDump, onMove, onClos
               >
                 <span className="h-4 w-4 rounded-full border-2 border-line-strong" />
               </button>
-              <button type="button" onClick={() => onStart(i)} className="min-h-[44px] flex-1 py-2 text-left" aria-label={`Start: ${i.text}`}>
+              <button type="button" onClick={() => onStart(i)} className="min-h-[44px] flex-1 py-2 text-left">
+                <span className="sr-only">Start: </span>
                 <span className={i.bucket === 'now' ? 'font-semibold' : ''}>{i.text}</span>
-                {i.bucket === 'now' && <span className="meta ml-2">start here</span>}
+                {i.bucket === 'now' && <> <span className="meta ml-1">start here</span></>}
               </button>
             </li>
           ))}
