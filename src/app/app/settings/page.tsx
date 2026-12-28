@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStayData } from '@/lib/storage/useStayData';
 import { CARE_OPTIONS } from '@/components/Onboarding';
-import { deleteAllUserData, exportAllUserDataJson, getLocalAuditEvents, getLocalSessions } from '@/lib/storage/repository';
+import { appendAuditEvent, deleteAllUserData, exportAllUserDataJson, getLocalAuditEvents, getLocalSessions, restoreFromExport } from '@/lib/storage/repository';
+import { readExport, RESTORE_MAX_BYTES } from '@/lib/storage/restore';
 import { buildEmailSummary, buildVault, mailtoLink, type VaultInput } from '@/lib/export/vault';
 import { buildZip } from '@/lib/export/zip';
 import { loadUserMemory } from '@/lib/coach/userMemory';
@@ -34,6 +35,8 @@ export default function SettingsPage() {
   const [deleted, setDeleted] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [playfulOrb, setPlayfulOrb] = useState(true);
+  const [restored, setRestored] = useState<{ ok: boolean; text: string } | null>(null);
+  const restoreInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setAudits(getLocalAuditEvents());
@@ -51,6 +54,19 @@ export default function SettingsPage() {
     a.download = `stay-data-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  const restore = async (file: File | undefined) => {
+    if (!file) return;
+    // the size is checked before the file is read into memory
+    const read = file.size > RESTORE_MAX_BYTES ? { ok: false as const, error: 'That file is too big to be a Stay data file.' } : readExport(await file.text());
+    if (!read.ok) return setRestored({ ok: false, text: read.error });
+    const added = restoreFromExport(read.sessions, read.checkins);
+    const left = read.skipped ? ` ${count(read.skipped, 'record', 'records')} could not be read and ${read.skipped === 1 ? 'was' : 'were'} left out.` : '';
+    setRestored({ ok: true, text: `Added ${count(added.sessions, 'block', 'blocks')} and ${count(added.checkins, 'check-in', 'check-ins')}.${left}` });
+    await appendAuditEvent('data_restored', 'Brought history back from a file');
+    setAudits(getLocalAuditEvents());
   };
 
   // everything below is built on this device from this device's data; nothing is uploaded
@@ -178,10 +194,29 @@ export default function SettingsPage() {
         <p className="text-ink-2 mt-2 text-[0.95rem]">
           <strong>Export to Obsidian</strong> gives you a folder of linked notes (memory, what Stay learned and why, every block, your list). <strong>Email this to me</strong> opens your own mail app with a short summary; Stay sends nothing.
         </p>
+        <p className="text-ink-2 mt-2 text-[0.95rem]">
+          <strong>Bring back from a file</strong> reads a file you downloaded here and adds the history and check-ins this device does not have. It changes nothing else.
+        </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <button type="button" className="btn btn-secondary" onClick={download} data-testid="export-json">
             Download all my data
           </button>
+          <button type="button" className="btn btn-secondary" onClick={() => restoreInput.current?.click()} data-testid="restore-open">
+            Bring back from a file
+          </button>
+          <input
+            ref={restoreInput}
+            type="file"
+            accept="application/json,.json"
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
+            data-testid="restore-input"
+            onChange={(e) => {
+              void restore(e.target.files?.[0]);
+              e.target.value = '';
+            }}
+          />
           <button type="button" className="btn btn-secondary" onClick={exportVault} data-testid="export-vault">
             Export to Obsidian
           </button>
@@ -227,6 +262,11 @@ export default function SettingsPage() {
             </div>
           )}
         </div>
+        {restored && (
+          <p className="meta mt-3" style={restored.ok ? undefined : { color: 'var(--color-danger)' }} role={restored.ok ? 'status' : 'alert'} data-testid="restore-result">
+            {restored.text}
+          </p>
+        )}
         {deleted && <p className="meta mt-3" role="status">All data deleted.</p>}
         {deleteError && <p className="meta mt-3" style={{ color: "var(--color-danger)" }} role="alert">{deleteError}</p>}
       </section>

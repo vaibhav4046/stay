@@ -329,6 +329,12 @@ const STATES: Array<[string, (page: Page) => Promise<unknown>]> = [
 
   // settings
   ['settings', async (p) => { await onboarded(p); await p.goto('/app/settings'); await expect(p.getByTestId('delete-start')).toBeVisible(); }],
+  ['settings, file refused', async (p) => {
+    await onboarded(p);
+    await p.goto('/app/settings');
+    await p.getByTestId('restore-input').setInputFiles({ name: 'other.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
+    await expect(p.getByTestId('restore-result')).toBeVisible();
+  }],
   ['settings, delete confirm', async (p) => { await onboarded(p); await p.goto('/app/settings'); await p.getByTestId('delete-start').click(); await expect(p.getByTestId('delete-confirm')).toBeVisible(); }],
   ['settings, advanced keys open', async (p) => { await onboarded(p); await p.goto('/app/settings'); await p.getByTestId('keys-section').locator('summary').click(); await p.getByTestId('provider-custom').click(); }],
   ['settings, sign in', async (p) => {

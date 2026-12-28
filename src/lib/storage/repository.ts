@@ -7,6 +7,7 @@ import type {
 import { getSupabaseBrowserClient } from '@/lib/supabase/client';
 import { BACKUP_KEY, backupState, deleteServerHistory, removeFromServer, saveToServer } from '@/lib/history/client';
 import type { ServerSession } from '@/lib/history/schema';
+import { mergeExport } from '@/lib/storage/restore';
 
 const STORAGE_KEYS = {
   profile: 'stay_v1_profile',
@@ -275,6 +276,15 @@ export function mergeSessions(fromServer: ServerSession[]): number {
     .map((s) => ({ ...s, userId: 'local-user', careContext: 'prefer_not_to_say', crisisTriggered: false }));
   safeWriteJson(STORAGE_KEYS.sessions, [...current, ...missing].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
   return missing.length;
+}
+
+/** Adds the history and check-ins of a downloaded file that this device does not have. Returns how many of each. */
+export function restoreFromExport(sessions: CoachSessionRecord[], checkins: TreatmentCheckinRecord[]): { sessions: number; checkins: number } {
+  const s = mergeExport(getLocalSessions(), sessions);
+  const c = mergeExport(getLocalCheckins(), checkins);
+  safeWriteJson(STORAGE_KEYS.sessions, s.all);
+  safeWriteJson(STORAGE_KEYS.checkins, c.all);
+  return { sessions: s.added, checkins: c.added };
 }
 
 export async function deleteCoachSession(id: string): Promise<void> {

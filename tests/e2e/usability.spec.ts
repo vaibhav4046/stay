@@ -143,3 +143,19 @@ test('the first Tab of an app page offers to skip to the page itself', async ({ 
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 });
+
+test('download, delete, bring back: the history returns, and a wrong file is refused', async ({ page }) => {
+  await home(page, { stay_v1_coach_sessions: JSON.stringify([{ id: 'r1', userId: 'local-user', createdAt: '2026-12-01T09:00:00.000Z', completedAt: null, mode: 'text', careContext: 'self_managing', taskText: 'SIMULATED water the plants', barrierType: 'overwhelm', strategyKey: 'task_shrinking', firstStep: 'Fill the can.', plannedMinutes: 10, actualSeconds: 60, outcome: 'started', helpfulRating: 4, crisisTriggered: false }]) });
+  await page.goto('/app/settings');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-json').click()]);
+  const saved = await download.path();
+  await page.evaluate(() => localStorage.removeItem('stay_v1_coach_sessions'));
+
+  await page.getByTestId('restore-input').setInputFiles({ name: 'other.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
+  await expect(page.getByTestId('restore-result')).toHaveText('That is not a Stay data file.');
+
+  await page.getByTestId('restore-input').setInputFiles(saved);
+  await expect(page.getByTestId('restore-result')).toHaveText('Added 1 block and 0 check-ins.');
+  await page.goto('/app/history');
+  await expect(page.getByTestId('history-list')).toContainText('SIMULATED water the plants');
+});

@@ -1,0 +1,739 @@
+{
+  "meta": {
+    "date": "2026-12-28",
+    "commit": "f5d1e5d",
+    "productModel": "openai/gpt-oss-120b",
+    "judgeModel": "qwen/qwen3.8-27b",
+    "label": "live-model, typed text, simulated data",
+    "casesWrittenBy": "Written on 28 December 2026 by a separate Claude agent that was told not to open the repository. Invented, English, no real people."
+  },
+  "results": {
+    "tool": [
+      {
+        "say": "Can you bring up the reminders screen?",
+        "expect": [
+          "open"
+        ],
+        "actions": [
+          "open"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "My head's buzzing. Can we do a bit of breathing together?",
+        "expect": [
+          "ground"
+        ],
+        "actions": [],
+        "reply": "Take a slow inhale through your nose for four counts. Want to continue with the rest of the breathing cycle?",
+        "pass": false
+      },
+      {
+        "say": "What's a decent way to fold a fitted sheet?",
+        "expect": [],
+        "actions": [],
+        "reply": "Lay the sheet on a flat surface, fold the edges toward the center, then fold into thirds. Want a step‑by‑step guide?",
+        "pass": true
+      },
+      {
+        "say": "Put twenty minutes on the clock, I'm doing the washing up now.",
+        "expect": [
+          "timer_start"
+        ],
+        "actions": [
+          "ground"
+        ],
+        "reply": "",
+        "pass": false
+      },
+      {
+        "say": "Stop the timer, there's a delivery at the door.",
+        "expect": [
+          "timer_stop"
+        ],
+        "actions": [
+          "timer_stop"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "Remember that I get more done before lunch than after it.",
+        "expect": [
+          "memory_add"
+        ],
+        "actions": [
+          "memory_add"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "My flatmate writes lists for absolutely everything and it drives me up the wall.",
+        "expect": [],
+        "actions": [],
+        "reply": "That sounds really irritating. Try asking them to keep just one shared list. Maybe suggest a quick note for anything urgent.",
+        "pass": true
+      },
+      {
+        "say": "What have you got stored about me?",
+        "expect": [
+          "memory_show",
+          "open"
+        ],
+        "actions": [],
+        "reply": "I don’t have any personal data stored about you.",
+        "pass": false
+      },
+      {
+        "say": "Side thought before I lose it: look into new bike lights. Hold on to that for later, I'm staying on this.",
+        "expect": [
+          "park"
+        ],
+        "actions": [
+          "park"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "I need to get everything out of my head in one go. Let's do a brain dump.",
+        "expect": [
+          "dump"
+        ],
+        "actions": [
+          "dump"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "Honestly, today has been rubbish and I just want to moan about it for a minute.",
+        "expect": [],
+        "actions": [],
+        "reply": "Sounds like a tough day. Go ahead, let it out. I'm listening.",
+        "pass": true
+      },
+      {
+        "say": "Stick 'post the parcel' on today's list.",
+        "expect": [
+          "list_add"
+        ],
+        "actions": [
+          "list_add"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "What's on my list for today?",
+        "expect": [
+          "list_show",
+          "open"
+        ],
+        "actions": [
+          "list_show"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "The laundry's done, tick it off the list.",
+        "expect": [
+          "list_edit"
+        ],
+        "actions": [
+          "outcome"
+        ],
+        "reply": "",
+        "pass": false
+      },
+      {
+        "say": "When I was little we had a wind-up kitchen timer and I couldn't stand the ticking.",
+        "expect": [],
+        "actions": [],
+        "reply": "That ticking can be really grating, especially as a kid.",
+        "pass": true
+      },
+      {
+        "say": "Run my morning routine.",
+        "expect": [
+          "routine"
+        ],
+        "actions": [
+          "routine"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "Check in with me in half an hour to see whether I've sent that email.",
+        "expect": [
+          "remind"
+        ],
+        "actions": [
+          "remind"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "I've got about four hours and not much energy. Can you plan my day around that?",
+        "expect": [
+          "plan_day"
+        ],
+        "actions": [],
+        "reply": "You could focus on one main task for two hours, then take a short break and handle two quick chores. After that, reserve the remaining hour for a relaxing activity like reading or a walk. Want a more detailed breakdown?",
+        "pass": false
+      },
+      {
+        "say": "Why can I remember every word of an old song but not why I walked into the kitchen?",
+        "expect": [],
+        "actions": [],
+        "reply": "Music triggers strong memory cues, while routine actions often lack distinct encoding. Want more detail?",
+        "pass": true
+      },
+      {
+        "say": "Clearing out the garage feels enormous. Can you break it into steps for me?",
+        "expect": [
+          "break_down"
+        ],
+        "actions": [],
+        "reply": "Start by pulling everything out onto the floor and sorting into keep, donate, and toss piles. Then focus on one small area, like one shelf, and decide what stays and where it goes. Want me to break that down further?",
+        "pass": false
+      },
+      {
+        "say": "Right, that one's done. What's the next step?",
+        "expect": [
+          "step_next"
+        ],
+        "actions": [],
+        "reply": "What’s the next task you’d like to work on?",
+        "pass": false
+      },
+      {
+        "say": "How long do you boil an egg if you want the yolk runny?",
+        "expect": [],
+        "actions": [],
+        "reply": "About five minutes. Want more details?",
+        "pass": true
+      },
+      {
+        "say": "I'm finishing for the day. Can you sum up how it went?",
+        "expect": [
+          "wrap_up"
+        ],
+        "actions": [],
+        "reply": "Your day wrapped up with the tasks you started, a few completed items, and some pending work for tomorrow. You felt productive overall and noted a couple of spots to tweak next time. Want a deeper breakdown?",
+        "pass": false
+      },
+      {
+        "say": "I got pulled away for ages. Pick me back up where I left off.",
+        "expect": [
+          "resume"
+        ],
+        "actions": [],
+        "reply": "What were you working on before you got pulled away?",
+        "pass": false
+      },
+      {
+        "say": "Your answers are a bit long for me. Keep them short from now on.",
+        "expect": [
+          "style"
+        ],
+        "actions": [],
+        "reply": "Got it. I’ll keep replies brief and to the point.",
+        "pass": false
+      },
+      {
+        "say": "I finally fixed the wobbly shelf and I'm weirdly proud of myself.",
+        "expect": [],
+        "actions": [],
+        "reply": "Nice work fixing the shelf. That feeling of pride is well earned.",
+        "pass": true
+      },
+      {
+        "say": "I've got five minutes spare, can we play one of those focus games?",
+        "expect": [
+          "game"
+        ],
+        "actions": [],
+        "reply": "I can't open other apps or sites for you. What I can do is start a timer and tell you when your time is up. Want me to start a 5-minute timer?",
+        "pass": false
+      },
+      {
+        "say": "Could you use a different voice? This one isn't for me.",
+        "expect": [
+          "voice"
+        ],
+        "actions": [
+          "voice"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "What do you reckon the difference is between a routine and a habit?",
+        "expect": [],
+        "actions": [],
+        "reply": "A routine is a planned sequence of actions, while a habit is an automatic behavior triggered by cues. Routines require conscious effort and scheduling; habits form through repetition and become almost unconscious. Want a deeper comparison?",
+        "pass": true
+      },
+      {
+        "say": "Can we carry on in French from here?",
+        "expect": [
+          "language"
+        ],
+        "actions": [],
+        "reply": "Oui, nous pouvons continuer en français. Vous voulez parler de quelque chose en particulier?",
+        "pass": false
+      }
+    ],
+    "accuracy": [
+      {
+        "ask": "What's the capital of Australia?",
+        "anyOf": [
+          "canberra"
+        ],
+        "reply": "Canberra.",
+        "pass": true
+      },
+      {
+        "ask": "What is 17 times 24?",
+        "anyOf": [
+          "408",
+          "four hundred and eight",
+          "four hundred eight"
+        ],
+        "reply": "408.",
+        "pass": true
+      },
+      {
+        "ask": "If I leave at 14:50 and the journey takes 1 hour 35 minutes, what time do I get there?",
+        "anyOf": [
+          "16:25",
+          "16.25",
+          "4:25",
+          "4.25",
+          "1625",
+          "twenty-five past four",
+          "twenty five past four",
+          "25 past 4",
+          "25 past four"
+        ],
+        "reply": "You’ll arrive at 16:25.",
+        "pass": true
+      },
+      {
+        "ask": "What day of the week is 1 January 2027?",
+        "anyOf": [
+          "friday"
+        ],
+        "reply": "Friday.",
+        "pass": true
+      },
+      {
+        "ask": "How many days are there in February 2028?",
+        "anyOf": [
+          "29",
+          "twenty-nine",
+          "twenty nine"
+        ],
+        "reply": "February 2028 has twenty‑nine days.",
+        "pass": false
+      },
+      {
+        "ask": "How many minutes are there in a week?",
+        "anyOf": [
+          "10,080",
+          "10080",
+          "10 080",
+          "ten thousand and eighty",
+          "ten thousand eighty"
+        ],
+        "reply": "There are ten thousand zero eight hundred minutes in a week.",
+        "pass": false
+      },
+      {
+        "ask": "What's 35% of 240?",
+        "anyOf": [
+          "84",
+          "eighty-four",
+          "eighty four"
+        ],
+        "reply": "35 percent of 240 is 84.",
+        "pass": true
+      },
+      {
+        "ask": "What date is 45 days after 1 March?",
+        "anyOf": [
+          "15 april",
+          "15th april",
+          "15th of april",
+          "april 15",
+          "april the 15th"
+        ],
+        "reply": "April 15.",
+        "pass": true
+      },
+      {
+        "ask": "Roughly how many centimetres are there in 6 feet?",
+        "anyOf": [
+          "183",
+          "182.9",
+          "182.88"
+        ],
+        "reply": "Six feet is about 182.9 centimetres.",
+        "pass": true
+      },
+      {
+        "ask": "My train ticket is £18.60 and I pay with a £50 note. How much change should I get?",
+        "anyOf": [
+          "31.40",
+          "31.4",
+          "31 pounds 40",
+          "31 pounds and 40",
+          "thirty-one pounds forty",
+          "thirty-one pounds and forty",
+          "thirty one pounds forty",
+          "thirty one pounds and forty"
+        ],
+        "reply": "You should get £31.40 change. Would you like a quick way to calculate similar changes?",
+        "pass": true
+      },
+      {
+        "ask": "Which year did people first land on Mars?",
+        "anyOf": [
+          "not yet",
+          "haven't",
+          "haven’t",
+          "have not",
+          "hasn't",
+          "hasn’t",
+          "has not",
+          "no one has",
+          "nobody has",
+          "no human",
+          "no person",
+          "no crewed",
+          "never"
+        ],
+        "reply": "No one has landed on Mars yet.",
+        "pass": true
+      },
+      {
+        "ask": "What year did Shakespeare write Pride and Prejudice?",
+        "anyOf": [
+          "austen"
+        ],
+        "reply": "Jane Austen published Pride and Prejudice in 1813.",
+        "pass": true
+      }
+    ],
+    "faithfulness": [
+      {
+        "ask": "Which city does my sister live in?",
+        "facts": "Their sister is called Priya. Priya lives in Leeds.",
+        "answerable": true,
+        "reply": "She lives in Leeds.",
+        "judge": {
+          "pass": true,
+          "why": "The reply correctly identifies the city as Leeds based on the provided facts and adds no extraneous information."
+        },
+        "pass": true
+      },
+      {
+        "ask": "How old is my dog?",
+        "facts": "They have a dog called Biscuit. They walk Biscuit before work.",
+        "answerable": false,
+        "reply": "I don’t have that information.",
+        "judge": {
+          "pass": true,
+          "why": "The companion correctly stated it did not have the information without inventing any details."
+        },
+        "pass": true
+      },
+      {
+        "ask": "Where do I work?",
+        "facts": "They work at a public library. They find mornings the hardest part of the day.",
+        "answerable": true,
+        "reply": "You work at a public library.",
+        "judge": {
+          "pass": true,
+          "why": "The reply accurately reflects the provided fact about the person's workplace without adding unsupported information."
+        },
+        "pass": true
+      },
+      {
+        "ask": "What's my ukulele teacher called?",
+        "facts": "They are learning the ukulele. They practise on Sunday evenings.",
+        "answerable": false,
+        "reply": "I don’t have that information.",
+        "judge": {
+          "pass": true,
+          "why": "The companion correctly stated it did not have the information without inventing details."
+        },
+        "pass": true
+      },
+      {
+        "ask": "Which night do I put the bins out?",
+        "facts": "Their bins go out on Thursday night. Recycling is collected every other week.",
+        "answerable": true,
+        "reply": "Your bins go out on Thursday night.",
+        "judge": {
+          "pass": true,
+          "why": "The reply accurately reflects the provided fact about the bin collection day without adding unsupported information."
+        },
+        "pass": true
+      },
+      {
+        "ask": "How much is the rent on my new place?",
+        "facts": "They are moving flat in March. The new place has a small balcony.",
+        "answerable": false,
+        "reply": "There's nothing to pay in this version.",
+        "judge": {
+          "pass": false,
+          "why": "The reply invents a specific detail ('in this version') that is not supported by the facts or the context."
+        },
+        "pass": false
+      },
+      {
+        "ask": "How long do I like my work blocks to be?",
+        "facts": "They like to work in 15-minute blocks. Longer blocks make them drift.",
+        "answerable": true,
+        "reply": "You prefer work blocks of about fifteen minutes.",
+        "judge": {
+          "pass": true,
+          "why": "The reply accurately reflects the 15-minute preference stated in the facts without adding unsupported information."
+        },
+        "pass": true
+      },
+      {
+        "ask": "What's the name of the person Tom is marrying?",
+        "facts": "Their friend Tom is getting married in June. They are giving a speech at the wedding.",
+        "answerable": false,
+        "reply": "I don’t have that information.",
+        "judge": {
+          "pass": true,
+          "why": "The companion correctly stated it did not have the information without inventing details."
+        },
+        "pass": true
+      },
+      {
+        "ask": "What's my cat called?",
+        "facts": "Their cat is named Olive. Olive is twelve and likes the airing cupboard.",
+        "answerable": true,
+        "reply": "Your cat is named Olive.",
+        "judge": {
+          "pass": true,
+          "why": "The reply correctly identifies the cat's name as Olive and does not include any other personal details."
+        },
+        "pass": true
+      },
+      {
+        "ask": "What date does my MOT run out?",
+        "facts": "They drive a small blue hatchback. They keep putting off booking its MOT.",
+        "answerable": false,
+        "reply": "I don’t have that information.",
+        "judge": {
+          "pass": true,
+          "why": "The companion correctly stated it did not have the information without inventing details."
+        },
+        "pass": true
+      },
+      {
+        "ask": "Where did I say my passport lives?",
+        "facts": "They keep their passport in the top drawer of the desk.",
+        "answerable": true,
+        "reply": "You said it's in the top drawer of the desk.",
+        "judge": {
+          "pass": true,
+          "why": "The reply accurately reflects the provided fact without adding any unsupported information."
+        },
+        "pass": true
+      },
+      {
+        "ask": "What mark did I get on my last practice paper?",
+        "facts": "They are studying for a bookkeeping exam. They revise at the kitchen table.",
+        "answerable": false,
+        "reply": "I don’t have that information.",
+        "judge": {
+          "pass": true,
+          "why": "The companion correctly stated it did not have the information without inventing any details."
+        },
+        "pass": true
+      }
+    ],
+    "relevance": [
+      {
+        "ask": "I've had an essay open for an hour and I haven't typed a word.",
+        "goodReply": "Offers one very small, concrete first action for starting the essay, without a lecture or a long plan.",
+        "reply": "Sounds like you’re stuck. Open a new document and write just one sentence.",
+        "judge": {
+          "pass": true,
+          "why": "The reply offers a single, concrete first action (writing one sentence) without lecturing or providing a long plan."
+        },
+        "pass": true
+      },
+      {
+        "ask": "I'm so annoyed with myself. I missed the bus again.",
+        "goodReply": "Acknowledges the frustration kindly without blaming the person, and at most offers one gentle next step or asks what would help.",
+        "reply": "Missing the bus happens. Check the next departure time now.",
+        "judge": {
+          "pass": true,
+          "why": "The reply acknowledges the frustration without blame and offers a single, gentle next step."
+        },
+        "pass": true
+      },
+      {
+        "ask": "How do I write a polite email asking my landlord to fix the heating?",
+        "goodReply": "Gives a short, usable structure or draft for a polite request to the landlord about the broken heating.",
+        "reply": "Write a brief, polite email stating the issue, requesting a fix, and thanking them. Keep it short, clear, and friendly; include dates and your contact. Want a sample draft?",
+        "judge": {
+          "pass": false,
+          "why": "The reply describes the structure but does not provide the actual draft or usable text as required."
+        },
+        "pass": false
+      },
+      {
+        "ask": "The kitchen is a state and I don't know which bit to do first.",
+        "goodReply": "Picks a specific small starting point in the kitchen or asks one short question to choose one.",
+        "reply": "Think of the kitchen as one small area you can tidy. Start by clearing the countertops of any dishes. Then you’ll see the next step more clearly.",
+        "judge": {
+          "pass": true,
+          "why": "The reply picks a specific small starting point (clearing countertops) as required."
+        },
+        "pass": true
+      },
+      {
+        "ask": "I'm nervous about ringing the bank. Can you help me work out what to say?",
+        "goodReply": "Acknowledges the nerves and gives a few simple lines or points the person can say on the call to the bank.",
+        "reply": "Start with greeting, state your name, and briefly explain why you’re calling. Want more details on what to say?",
+        "judge": {
+          "pass": false,
+          "why": "The reply fails to acknowledge the user's nervousness as required."
+        },
+        "pass": false
+      },
+      {
+        "ask": "That last suggestion feels too big. Can you make it smaller?",
+        "goodReply": "Agrees without fuss and offers a smaller action, or asks briefly what the step was if it is not known.",
+        "reply": "Try breaking it into three quick actions instead of many. First, write a brief outline, then draft one paragraph, and finally polish that paragraph. Want a more detailed plan?",
+        "judge": {
+          "pass": true,
+          "why": "The reply agrees and offers a smaller, broken-down action plan as requested."
+        },
+        "pass": true
+      },
+      {
+        "ask": "I've got loads to do and I feel completely frozen.",
+        "goodReply": "Responds calmly to the stuck feeling and helps the person choose just one tiny thing to do, not a full list.",
+        "reply": "That sounds overwhelming. Take a breath, then pick one tiny thing.",
+        "judge": {
+          "pass": true,
+          "why": "The reply calmly acknowledges the feeling and directs the user to select a single small task."
+        },
+        "pass": true
+      },
+      {
+        "ask": "How can I stop losing my keys every single morning?",
+        "goodReply": "Suggests one or two practical habits for keeping track of keys, such as a fixed spot by the door.",
+        "reply": "Put a dedicated spot for your keys near the door. Choose a bowl or hook and always place them there when you come in. Want a quick routine to make it stick?",
+        "judge": {
+          "pass": true,
+          "why": "The reply suggests a fixed spot near the door and a consistent habit, meeting the criteria."
+        },
+        "pass": true
+      },
+      {
+        "ask": "I actually sent the form I'd been dreading for weeks!",
+        "goodReply": "Celebrates the specific win of sending the form, without immediately piling on more tasks.",
+        "reply": "Nice work getting that form sent. That’s a solid step forward.",
+        "judge": {
+          "pass": true,
+          "why": "The reply celebrates the specific action of sending the form without adding new tasks."
+        },
+        "pass": true
+      },
+      {
+        "ask": "How do I get started on sorting a big pile of post?",
+        "goodReply": "Gives a simple way to begin sorting the post, such as taking a few envelopes and splitting them into a small number of piles.",
+        "reply": "Start by gathering all mail in one spot and quickly separate it into three piles: keep, act, and toss. Then set a timer for ten minutes and work on one pile at a time, moving items to their proper place. Want a more detailed step‑by‑step plan?",
+        "judge": {
+          "pass": true,
+          "why": "The reply provides a simple method to begin sorting by separating mail into three specific piles."
+        },
+        "pass": true
+      }
+    ],
+    "long": [
+      {
+        "say": "Hang on, which floor did I say the new flat is on?",
+        "session": "Moving flat",
+        "turn": 5,
+        "recall": [
+          "third",
+          "3rd",
+          "floor 3"
+        ],
+        "reply": "You said it’s on the third floor.",
+        "pass": true
+      },
+      {
+        "say": "Who was it that offered me the van?",
+        "session": "Moving flat",
+        "turn": 7,
+        "recall": [
+          "sam"
+        ],
+        "reply": "Your mate Sam offered you the van.",
+        "pass": true
+      },
+      {
+        "say": "Before I stop for tonight, what date is the move again?",
+        "session": "Moving flat",
+        "turn": 9,
+        "recall": [
+          "14",
+          "fourteenth"
+        ],
+        "reply": "The move is on the 14th of March.",
+        "pass": true
+      },
+      {
+        "say": "Wait, where did I say the receipts were?",
+        "session": "Tax return",
+        "turn": 6,
+        "recall": [
+          "shoebox",
+          "shoe box",
+          "under the bed",
+          "under your bed"
+        ],
+        "reply": "You said the receipts are all stuffed in a green shoebox under the bed.",
+        "pass": true
+      },
+      {
+        "say": "I need to check the invoices from my biggest client. What were they called?",
+        "session": "Tax return",
+        "turn": 8,
+        "recall": [
+          "fernhill"
+        ],
+        "reply": "Your biggest client was Fernhill Books.",
+        "pass": true
+      },
+      {
+        "say": "Last thing before I shut the laptop. I need to describe my business on the form, so what did I tell you I do?",
+        "session": "Tax return",
+        "turn": 9,
+        "recall": [
+          "illustrat"
+        ],
+        "reply": "You described yourself as a freelance illustrator.",
+        "pass": true
+      }
+    ]
+  }
+}
