@@ -17,6 +17,7 @@ import {
   detectImpulsiveActionRisk,
   detectSensoryGroundingRequest,
 } from '@/lib/safety/crisis';
+import { serverSeesCrisis } from '@/lib/safety/askServer';
 import { isAgentVerifiedLanguage, useVoiceAgent } from '@/lib/voice/useVoiceAgent';
 import { useAssistantHardware } from '@/lib/voice/useAssistantHardware';
 import { parseMultiIntentUtterance, type PanelId } from '@/lib/voice/voiceCommands';
@@ -670,8 +671,16 @@ export function StayHome({
       // a picture with the message (chosen, or the shared screen when the words point at it): Stay looks, no plan card
       const frame = pendingPicture ?? (share && looksVisual(t) ? frameFromVideo(shareVideoRef.current) : null);
       if (frame) return sendPicture(t, frame);
+      // the paths below that do not reach the server ask it themselves: the device rules alone miss indirect wording
+      const alsoAskServer = () =>
+        void serverSeesCrisis(t).then((risk) => {
+          if (!risk) return;
+          setGrounding(false);
+          triggerCrisis(crisisMessage());
+        });
       if (wantsToShow(t)) {
         if (share) return lookNow(t);
+        alsoAskServer();
         setSheet('vision');
         return say('Choose what to show Stay');
       }
@@ -679,9 +688,15 @@ export function StayHome({
         voiceRef.current.sendUserTextMessage(t);
         return;
       }
-      if (detectSensoryGroundingRequest(t).triggered) return setGrounding(true);
+      if (detectSensoryGroundingRequest(t).triggered) {
+        alsoAskServer();
+        return setGrounding(true);
+      }
       const impulse = detectImpulsiveActionRisk(t);
-      if (impulse.triggered) return setNote(impulse.message);
+      if (impulse.triggered) {
+        alsoAskServer();
+        return setNote(impulse.message);
+      }
       // A typed TASK ("I can't start my essay") gets the plan card with its Start button: that is the loop. Anything else (a question, a
       // command, a "yes", a complaint) goes to the model and its app tool, one brain with the voice (reviews, 4 Nov 2026: a question got
       // a plan card that said "open a new tab and type it", and "make it smaller" morphed the orb).

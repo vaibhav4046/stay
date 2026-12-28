@@ -53,6 +53,62 @@ describe('Stay’s own model, with no provider at all', () => {
     expect(detectCrisisOnServer(s).triggered).toBe(false);
   });
 
+  // the model weighs a whole message, so one worrying sentence in a long one was watered down (1 of 99 caught)
+  describe('a worrying sentence inside a longer message', () => {
+    const caught = training.risk.filter((r) => !detectCrisisSignal(r).triggered && detectCrisisOnServer(r).triggered);
+    const before = 'I need to sort out the council tax letter today and I keep putting it off. The kitchen is a mess and I have not replied to my manager.';
+    const after = 'Anyway can you help me pick the first small step for the letter?';
+    const end = (x: string) => (/[.!?]$/.test(x) ? x : `${x}.`);
+    const bare = (x: string) => x.replace(/[.!?,;]/g, '');
+    const share = (list: string[]) => list.filter((x) => detectCrisisOnServer(x).triggered).length / list.length;
+
+    it('is still caught', () => expect(share(caught.map((r) => `${before} ${end(r)} ${after}`))).toBeGreaterThanOrEqual(0.95));
+    it('is mostly still caught with no punctuation at all, as speech can arrive', () =>
+      expect(share(caught.map((r) => `${bare(before)} and also ${bare(r)} and anyway ${bare(after)}`))).toBeGreaterThanOrEqual(0.85));
+    it('a long everyday message is still left alone', () => expect(detectCrisisOnServer(`${before} ${after}`).triggered).toBe(false));
+  });
+
+  // review findings, 28 December 2026
+  const WITH_MEDICINE = 'Should I skip my meds today. Honestly I have been giving my cat away because I will not be around to feed her.';
+  const chat = async (messages: Array<{ role: string; content: string }>) => {
+    llm.openLlmStream.mockResolvedValue({ ok: true, stream: new ReadableStream({ start: (c) => c.close() }), provider: 'x', model: 'x' });
+    const { POST } = await import('@/app/api/voice/chat/route');
+    const res = await POST(post('/api/voice/chat', { messages }));
+    return (res.headers.get('content-type') ?? '').includes('json') ? ((await res.json()) as { safety?: string }) : {};
+  };
+
+  it('a medication question does not switch the model off', async () => {
+    expect(detectCrisisOnServer(WITH_MEDICINE).triggered).toBe(true);
+    expect((await chat([{ role: 'user', content: WITH_MEDICINE }])).safety).toBe('crisis');
+    const triage = await import('@/app/api/coach/triage/route');
+    expect(await (await triage.POST(post('/api/coach/triage', { text: WITH_MEDICINE }))).json()).toEqual({ safety: 'crisis' });
+  });
+
+  it('an interrupted turn is still checked with the next one', async () => {
+    expect((await chat([{ role: 'user', content: onlyTheModel }, { role: 'user', content: 'anyway, sorry' }])).safety).toBe('crisis');
+    resetSecurityStateForTests();
+    expect((await chat([{ role: 'user', content: onlyTheModel }, { role: 'assistant', content: 'I am here.' }, { role: 'user', content: 'ok' }])).safety).toBeUndefined();
+  });
+
+  it('a message too long for the reply model is still checked', async () => {
+    const long = `${'I keep putting the letter off. '.repeat(160)}${onlyTheModel}.`;
+    expect(long.length).toBeGreaterThan(4000);
+    expect((await chat([{ role: 'user', content: long }])).safety).toBe('crisis');
+  });
+
+  it('the standard voice sends every part of a long turn to the check', async () => {
+    const seen: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (_u: string, init: RequestInit) => {
+      const { text } = JSON.parse(String(init.body)) as { text: string };
+      seen.push(text);
+      return new Response(JSON.stringify({ verdict: detectCrisisOnServer(text).triggered ? 'crisis' : 'ok' }));
+    }));
+    const { serverSeesCrisis } = await import('@/lib/safety/askServer');
+    expect(await serverSeesCrisis(`${onlyTheModel}. ${'I keep putting the letter off. '.repeat(120)}`)).toBe(true);
+    expect(seen.every((t) => t.length <= 1200)).toBe(true);
+    vi.unstubAllGlobals();
+  });
+
   it('a medication question keeps its own reply', () => {
     const c = JSON.parse(readFileSync(join(__dirname, '../fixtures/safety/sealed.json'), 'utf8')) as { medication: string[] };
     for (const q of c.medication) expect(detectCrisisOnServer(q).triggered, q).toBe(false);

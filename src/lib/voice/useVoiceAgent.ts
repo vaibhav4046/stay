@@ -55,6 +55,7 @@ import {
   detectCrisisSignal,
   detectMedicationAdviceRequest,
 } from '@/lib/safety/crisis';
+import { serverSeesCrisis } from '@/lib/safety/askServer';
 import {
   ProposeCoachingPlanToolArgsSchema,
   RecordSessionOutcomeToolArgsSchema,
@@ -1235,6 +1236,18 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
     dispatchVoiceEvent({ type: 'disconnect' });
   }, [stopPlaybackQueue, dispatchVoiceEvent]);
 
+  // Words the device rules let through are also read by the server's check (askServer.ts); it can only add the help panel
+  const askServerAboutRisk = useCallback(
+    (text: string) => {
+      void serverSeesCrisis(text).then((risk) => {
+        if (!risk) return;
+        disconnectVoiceSession();
+        optionsRef.current.onCrisisDetected?.(crisisMessage());
+      });
+    },
+    [disconnectVoiceSession],
+  );
+
   /** Runs one action requested by the agent's single app tool. Never deletes data: delete_data only opens the confirm screen. */
   const runAppAction = useCallback(
     (args: AppActionArgs): Record<string, unknown> => {
@@ -1554,7 +1567,10 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
       setVisualState('thinking');
       try {
         const first = await ask(true);
-        if (first.safety === 'crisis') return optionsRef.current.onCrisisDetected?.(crisisMessage());
+        if (first.safety === 'crisis') {
+          textHistoryRef.current = textHistoryRef.current.slice(0, -1); // the flagged words never travel to a reply model later
+          return optionsRef.current.onCrisisDetected?.(crisisMessage());
+        }
         let said = first.text;
         if (first.call && first.call.name === 'app') {
           let args: Record<string, unknown> = {};
@@ -1675,6 +1691,8 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
         optionsRef.current.onCrisisDetected?.(detectCrisisSignal(clean).message);
         return true;
       }
+
+      askServerAboutRisk(clean); // commands, timers and a live voice below do not pass through the chat route
 
       // 0b. Paused: a typed "resume" or "hey stay" wakes listening (a bare "resume" means this only while paused)
       if (handsFreePausedRef.current && isResumePhrase(clean)) {
@@ -2172,6 +2190,8 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
           const isExplicitBargeIn = /\b(?:stop|pause|wait|quiet|shh|hold\s+on|shut\s+up|stay|chup|ruko)\b/i.test(
             cleanInterim || cleanFinal
           );
+          const heard = cleanInterim || cleanFinal;
+          if (detectCrisisSignal(heard).triggered) return void sendUserTextMessage(heard); // never dropped as echo
           if (!isExplicitBargeIn) {
             // Echo bleed from Stay's own voice: silently drop to prevent self-interruption!
             return;
@@ -2641,9 +2661,18 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
             }, 1400);
           }
 
+          // safety first: "I want to end my life, stop listening" must not only stop listening
+          const crisis = detectCrisisSignal(text);
+          if (crisis.triggered) {
+            disconnectVoiceSession();
+            optionsRef.current.onCrisisDetected?.(crisis.message);
+            return;
+          }
+
           // Hands-free voice command interception in streaming delta
           const cmd = detectVoiceCommand(text);
           if (cmd) {
+            askServerAboutRisk(text); // a command returns early, so the server reads these words now
             optionsRef.current.onVoiceCommandDetected?.(cmd);
             if (cmd.type === 'pause_listening' && !handsFreePausedRef.current) {
               handsFreePausedRef.current = true;
@@ -2660,13 +2689,6 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
               playEarcon('resume');
               return;
             }
-          }
-
-          const crisis = detectCrisisSignal(text);
-          if (crisis.triggered) {
-            disconnectVoiceSession();
-            optionsRef.current.onCrisisDetected?.(crisis.message);
-            return;
           }
 
           const medBoundary = detectMedicationAdviceRequest(text);
@@ -2720,6 +2742,16 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
               setTopicShape(topic);
             }
 
+            // Safety first, before any command can return: the device rules, then the server's check
+            const crisis = detectCrisisSignal(text);
+            if (crisis.triggered) {
+              disconnectVoiceSession();
+              optionsRef.current.onCrisisDetected?.(crisis.message);
+              return;
+            }
+
+            askServerAboutRisk(text);
+
             // Only pause/resume are local and instant. Everything else is done by the agent with its single app tool,
             // so there is exactly one executor and one voice per turn.
             const localCmd = detectVoiceCommand(text);
@@ -2749,13 +2781,6 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
                 ws.send(JSON.stringify({ type: 'conversation.message', role: 'system', content: replyLanguageInstruction(spokenCode, label) }));
               }
             }
-            const crisis = detectCrisisSignal(text);
-            if (crisis.triggered) {
-              disconnectVoiceSession();
-              optionsRef.current.onCrisisDetected?.(crisis.message);
-              return;
-            }
-
             const medBoundary = detectMedicationAdviceRequest(text);
             if (medBoundary.triggered) {
               // Explicit safety gate: suppress any agent speech/audio from model for this turn

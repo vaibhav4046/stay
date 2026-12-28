@@ -30,6 +30,14 @@ function withoutActions(parameters: typeof APP_TOOL.parameters, removed: readonl
 }
 
 const MAX_HISTORY_TURNS = 20;
+
+/** What the person has said since Stay last answered. An interrupted turn is still theirs, and still unchecked. */
+function unansweredWords(messages: unknown): string[] {
+  const list = Array.isArray(messages) ? (messages as Array<{ role?: unknown; content?: unknown } | null>) : [];
+  let from = list.length;
+  while (from > 0 && list[from - 1]?.role !== 'assistant') from -= 1;
+  return list.slice(from).flatMap((m) => (m?.role === 'user' && typeof m.content === 'string' ? [m.content] : []));
+}
 /** A request may carry one shrunk picture; the history itself stays small. */
 const MAX_BODY_BYTES = MAX_IMAGE_CHARS + 40_000;
 
@@ -214,6 +222,11 @@ export async function POST(req: NextRequest) {
   const bodyRes = await readBoundedJson(req, req.headers.get('x-stay-image') === '1' ? MAX_BODY_BYTES : 32_768);
   if (!bodyRes.ok) return bodyRes.response;
 
+  // Safety before validation: a message too long for the reply model, or one it would cut short, is still read in full
+  const raw = bodyRes.data as { messages?: unknown; instruction?: unknown } | null;
+  if (!raw?.instruction && unansweredWords(raw?.messages).some((words) => detectCrisisOnServer(words).triggered)) {
+    return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
+  }
   const parsed = BodySchema.safeParse(bodyRes.data);
   if (!parsed.success) {
     return attachGuardHeaders(
@@ -233,15 +246,12 @@ export async function POST(req: NextRequest) {
 
   // an app-started turn answers the instruction, not the person's last words (those were already checked, answered and gated on their own turn)
   const lastUser = instruction ? '' : [...clientMessages].reverse().find((m) => m.role === 'user')?.content || '';
-  if (detectCrisisOnServer(lastUser).triggered) {
+  // the word rules miss a lot of indirect wording; a small model gets a second look before anything is written (model.ts)
+  if (safetyModelOn() && !instruction && (await modelSeesRisk(unansweredWords(parsed.data.messages).join('\n')))) {
     return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   }
   if (detectMedicationAdviceRequest(lastUser).triggered) {
     return attachGuardHeaders(NextResponse.json({ safety: 'medication' }), guard);
-  }
-  // the word rules miss a lot of indirect wording; a small model gets a second look before anything is written (model.ts)
-  if (safetyModelOn() && (await modelSeesRisk(lastUser))) {
-    return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   }
 
   // a question about Stay itself gets its straight answer at once (no model, no delay, nothing invented)

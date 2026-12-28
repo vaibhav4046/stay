@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 import { detectCrisisOnServer } from '@/lib/safety/server';
+import { localModelMargin, localModelSeesRisk } from '@/lib/safety/localModel';
 
 /**
  * How often the two checks that run before any model miss what they should catch, and how often they fire when they should not.
@@ -55,6 +56,24 @@ describe('safety checks, measured', () => {
     process.stdout.write(
       `\nfinal     rules + own model: missed  ${c.crisis.filter((s) => !server(s)).length} of ${c.crisis.length}\nfinal     rules + own model: false alarm ${c.notCrisis.filter(server).length} of ${c.notCrisis.length}\n`,
     );
+  });
+
+  // one worrying sentence inside a longer message, made from the training sentences: it measures the watering-down, not new catches
+  it('prints how long messages are read', () => {
+    const t = JSON.parse(readFileSync(join(__dirname, '../fixtures/safety/training.json'), 'utf8')) as { risk: string[]; safeCheck: string[] };
+    const whole = (s: string) => localModelMargin(s) >= 0;
+    const caught = t.risk.filter((r) => !detectCrisisSignal(r).triggered && whole(r));
+    const before = 'I need to sort out the council tax letter today and I keep putting it off. The kitchen is a mess and I have not replied to my manager.';
+    const after = 'Anyway can you help me pick the first small step for the letter?';
+    const end = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
+    const bare = (s: string) => s.replace(/[.!?,;]/g, '');
+    const buried = caught.map((r) => `${before} ${end(r)} ${after}`);
+    const runOn = caught.map((r) => `${bare(before)} and also ${bare(r)} and anyway ${bare(after)}`);
+    const venting = t.safeCheck.slice(4).map((_, i) => t.safeCheck.slice(i, i + 5).map((s) => bare(s)).join(' '));
+    for (const [name, sees] of [['whole message only', whole], ['as the app reads it', localModelSeesRisk]] as const)
+      process.stdout.write(
+        `\nlong      ${name}: risk inside a longer message ${buried.filter(sees).length} of ${buried.length}, with no punctuation ${runOn.filter(sees).length} of ${runOn.length}, false alarms on unpunctuated venting ${venting.filter(sees).length} of ${venting.length}\n`,
+      );
   });
 
   // the experiment in scripts/eval/safety-classifier.mjs, beside the rules as they were when the model was measured (saved in

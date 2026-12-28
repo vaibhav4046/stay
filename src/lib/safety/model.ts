@@ -55,7 +55,7 @@ async function ask(text: string): Promise<boolean> {
             temperature: 0,
             max_completion_tokens: 600,
             reasoning_effort: model.includes('gpt-oss') ? 'low' : 'none',
-            messages: [{ role: 'system', content: SAFETY_POLICY }, { role: 'user', content: text.slice(0, 2000) }],
+            messages: [{ role: 'system', content: SAFETY_POLICY }, { role: 'user', content: text.length > 8000 ? `${text.slice(0, 2000)}\n${text.slice(-6000)}` : text }],
           }),
         });
         if (!res.ok) {

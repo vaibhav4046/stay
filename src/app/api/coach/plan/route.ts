@@ -43,8 +43,8 @@ export async function POST(req: NextRequest) {
 
   // 1. Pre-LLM deterministic safety checks (Crisis & Medication Dosing)
   const crisisCheck = detectCrisisOnServer(input.taskText);
-  // the rules first; what they let through gets the safety model's second look, unless they already see a medication question
-  const atRisk = crisisCheck.triggered || (safetyModelOn() && !detectMedicationAdviceRequest(input.taskText).triggered && (await modelSeesRisk(input.taskText)));
+  // the rules and Stay's own model first; what they let through (medication wording too) gets the safety model's second look
+  const atRisk = crisisCheck.triggered || (safetyModelOn() && (await modelSeesRisk(input.taskText)));
   if (atRisk) {
     const crisisPlan: CoachPlanProposal = {
       spokenResponse: crisisCheck.message || crisisMessage(),
