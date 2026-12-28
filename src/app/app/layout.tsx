@@ -32,6 +32,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const unread = inbox.length > 0;
   return (
     <div className="min-h-[100dvh]">
+      {/* first stop for a keyboard: past the six header links, straight to the page */}
+      <a href="#content" className="btn btn-primary sr-only !fixed left-3 top-3 z-50 focus:not-sr-only">
+        Skip to content
+      </a>
       <header className="glass-bar sticky top-0 z-30">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
           <Link href="/" aria-label="Stay home">
@@ -45,8 +49,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   key={n.href}
                   href={n.href}
                   aria-current={active ? 'page' : undefined}
-                  className="whitespace-nowrap rounded-lg px-3 py-2 text-[0.92rem]"
-                  style={{ color: active ? '#E4F6FF' : '#A9BBCF', fontWeight: active ? 600 : 500, background: active ? 'rgba(143, 211, 255,0.16)' : 'transparent' }}
+                  className={`whitespace-nowrap rounded-lg px-3 py-2 text-[0.92rem] transition-colors ${active ? 'bg-accent/15 font-semibold text-ink' : 'font-medium text-muted hover:bg-surface-2 hover:text-ink'}`}
                 >
                   {n.label}
                   {unread && n.href === '/app/today' && <UnreadDot className="ml-1.5 align-middle" />}
@@ -58,7 +61,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-4 sm:px-8 sm:py-8 sm:pb-12">
+      <main id="content" tabIndex={-1} className="mx-auto max-w-6xl px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-4 sm:px-8 sm:py-8 sm:pb-12">
         <InstallPrompt />
         <CheckinInbox items={inbox} onDismiss={dismiss} />
         {children}

@@ -90,8 +90,8 @@ export default function HistoryPage() {
                   <p className="text-ink-2 text-[0.92rem] mt-1">{s.firstStep}</p>
                   <p className="meta mt-1.5 tnum flex flex-wrap gap-x-4 gap-y-0.5">
                     <span>{new Date(s.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
-                    <span>{BARRIER_DEFINITIONS[s.barrierType].label}</span>
-                    <span>{STRATEGY_DEFINITIONS[s.strategyKey].label}</span>
+                    <span>In the way: {BARRIER_DEFINITIONS[s.barrierType].label}</span>
+                    <span>Approach: {STRATEGY_DEFINITIONS[s.strategyKey].label}</span>
                     <span>{s.plannedMinutes} min, {s.mode === 'voice' ? 'by voice' : 'typed'}</span>
                   </p>
                 </li>

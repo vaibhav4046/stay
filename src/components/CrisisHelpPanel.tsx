@@ -44,15 +44,14 @@ export function CrisisHelpProvider({ children }: { children: React.ReactNode }) 
 }
 
 function CrisisHelpPanel({ reason, onClose }: { reason?: string; onClose: () => void }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   // the services for where the person is come first; the rest stay listed because the guess can be wrong
   const [resources] = useState(() => crisisResourcesFor(detectRegion()));
 
-  // declared first so it records what opened the panel before the Close button takes focus
+  // focus goes to the card itself, so it opens at its beginning: focusing the Close button at the end scrolled a phone past
+  // the title and the person's own numbers (28 December 2026)
   useModalFocus(boxRef);
   useEffect(() => {
-    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -70,7 +69,7 @@ function CrisisHelpPanel({ reason, onClose }: { reason?: string; onClose: () => 
       data-testid="crisis-panel"
     >
       {/* the whole card scrolls inside the screen: on a phone it is taller than the screen, and the title and the person's own numbers must be reachable */}
-      <div ref={boxRef} tabIndex={-1} className="card w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain p-6 outline-none sm:p-7">
+      <div ref={boxRef} tabIndex={-1} className="card w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain p-5 outline-none sm:p-7">
         <h2 id="crisis-title" className="section-title">
           If you might be in danger, talk to a person now
         </h2>
@@ -83,13 +82,14 @@ function CrisisHelpPanel({ reason, onClose }: { reason?: string; onClose: () => 
           Stay is not a crisis service and can&apos;t help in an emergency. These services can, and the ones for your country are listed first.
         </p>
         <ul className="mt-5 space-y-3">
+          {/* on a narrow screen the number goes under the words, never beside a strip of them */}
           {resources.map((r) => (
-            <li key={r.name} className="flex items-start justify-between gap-4 border-t border-line pt-3">
-              <div>
+            <li key={r.name} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-t border-line pt-3">
+              <div className="min-w-[12rem] flex-1" data-testid="crisis-words">
                 <p className="font-medium">{r.name}</p>
                 <p className="meta mt-0.5">{r.detail}</p>
               </div>
-              <a href={r.href} className="btn btn-primary shrink-0 tnum">
+              <a href={r.href} className="btn btn-primary max-w-full shrink-0 py-2 text-center tnum">
                 {r.contact}
               </a>
             </li>
@@ -99,7 +99,7 @@ function CrisisHelpPanel({ reason, onClose }: { reason?: string; onClose: () => 
           Not sure which applies to you? Call your local emergency number, or visit findahelpline.com.
         </p>
         <div className="mt-5 flex justify-end">
-          <button ref={closeRef} type="button" className="btn btn-ghost" onClick={onClose}>
+          <button type="button" className="btn btn-ghost" onClick={onClose}>
             Close
           </button>
         </div>

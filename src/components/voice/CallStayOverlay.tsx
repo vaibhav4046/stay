@@ -140,10 +140,11 @@ export function CallStayOverlay({ voice, connected, name, paused = false, onEnd 
       className="fixed inset-0 z-40 flex flex-col items-center justify-between px-6"
       style={{ background: 'radial-gradient(900px 520px at 50% 22%, rgb(62 143 214 / 0.30), transparent 65%), radial-gradient(600px 400px at 100% 100%, rgb(255 255 255 / 0.05), transparent 60%), linear-gradient(180deg, #0A1018 0%, #05080C 60%, #03060A 100%)', color: 'var(--ink)', paddingTop: 'max(2.5rem, env(safe-area-inset-top))', paddingBottom: 'max(2rem, env(safe-area-inset-bottom))' }}
     >
-      <div className="absolute right-4" style={{ top: 'max(1rem, env(safe-area-inset-top))' }}>
-        <TransportBadge transport={voice.transportInfo} isConnected={connected} replyTimes={voice.replyTimes} />
-      </div>
       <div className="text-center">
+        {/* above the name on a phone, where a corner badge covered it; in the corner from 640px */}
+        <div className="mb-3 flex justify-center sm:absolute sm:right-4 sm:mb-0" style={{ top: 'max(1rem, env(safe-area-inset-top))' }}>
+          <TransportBadge transport={voice.transportInfo} isConnected={connected} replyTimes={voice.replyTimes} />
+        </div>
         <p className="text-2xl font-semibold" data-testid="call-name">{name}</p>
         <p className="mt-1 text-base tabular-nums" style={{ color: 'var(--ink-2)' }} data-testid="call-clock">
           {clock}
@@ -165,13 +166,13 @@ export function CallStayOverlay({ voice, connected, name, paused = false, onEnd 
       </div>
 
       <div className="flex flex-col items-center gap-4">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {connected && (
             <>
-              <button type="button" className="btn btn-secondary px-5 py-3" onClick={voice.toggleHandsFreeMute} data-testid="call-mute">
+              <button type="button" className="btn btn-secondary whitespace-nowrap max-sm:!px-3" onClick={voice.toggleHandsFreeMute} data-testid="call-mute">
                 {voice.isHandsFreePaused ? 'Unmute' : 'Mute'}
               </button>
-              <button type="button" className="btn btn-secondary px-5 py-3" aria-pressed={captions} onClick={() => setCaptions((c) => !c)} data-testid="call-captions-toggle">
+              <button type="button" className="btn btn-secondary whitespace-nowrap max-sm:!px-3" aria-pressed={captions} onClick={() => setCaptions((c) => !c)} data-testid="call-captions-toggle">
                 {captions ? 'Hide captions' : 'Show captions'}
               </button>
             </>
@@ -179,7 +180,7 @@ export function CallStayOverlay({ voice, connected, name, paused = false, onEnd 
           <button
             ref={endRef}
             type="button"
-            className="btn px-5 py-3 text-white"
+            className="btn whitespace-nowrap text-white max-sm:!px-3"
             style={{ background: 'var(--danger-fill)' }}
             onClick={onEnd}
             data-testid="call-end"

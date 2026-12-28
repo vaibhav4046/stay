@@ -94,7 +94,7 @@ export function ReportBuilder({
           <legend className="label">Period</legend>
           <div className="mt-2 flex gap-2">
             {([7, 14, 30] as const).map((d) => (
-              <button key={d} type="button" className="chip tnum" aria-pressed={config.periodDays === d} onClick={() => set('periodDays', d)}>
+              <button key={d} type="button" className="chip tnum whitespace-nowrap !px-3" aria-pressed={config.periodDays === d} onClick={() => set('periodDays', d)}>
                 {d} days
               </button>
             ))}

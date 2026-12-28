@@ -9,7 +9,7 @@ export function UrgentHelpButton() {
     <button
       type="button"
       onClick={() => openCrisisPanel()}
-      className="btn btn-secondary text-[0.85rem]"
+      className="btn btn-secondary whitespace-nowrap text-[0.85rem]"
       style={{ minHeight: 44, padding: '0 0.7rem', color: '#FF8A80', borderColor: 'rgba(255,138,128,0.35)' }}
       data-testid="crisis-help-trigger"
     >

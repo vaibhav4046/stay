@@ -109,3 +109,37 @@ test('the sign-in dialog takes the focus, keeps it, closes on Escape and gives i
   await expect(dialog).toBeHidden();
   await expect(opener).toBeFocused();
 });
+
+/** Urgent help is the screen that matters most: it has to be readable and start at its beginning on the smallest phone. */
+test.describe('urgent help on a 320 px phone', () => {
+  test.use({ viewport: { width: 320, height: 640 }, timezoneId: 'Europe/London' });
+
+  test('opens at the top, the first number beside readable words, every contact still there', async ({ page }) => {
+    await home(page);
+    const opener = page.getByTestId('crisis-help-trigger');
+    await opener.click();
+    const panel = page.getByTestId('crisis-panel');
+    await expect(panel.getByRole('heading', { name: 'If you might be in danger, talk to a person now' })).toBeInViewport({ ratio: 1 });
+    await expect(panel.locator('a[href="tel:999"]')).toBeInViewport({ ratio: 1 });
+    // the words beside each number are wide enough to read, not one word to a line
+    for (const words of await panel.getByTestId('crisis-words').all()) expect((await words.boundingBox())!.width).toBeGreaterThanOrEqual(180);
+    for (const href of ['tel:999', 'tel:111', 'tel:116123']) await expect(panel.locator(`a[href="${href}"]`), href).toHaveCount(1);
+    expect(await panel.locator('li a').count()).toBeGreaterThanOrEqual(6);
+    // the keyboard is inside it, and Escape gives the page back
+    expect(await page.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="crisis-panel"]')))).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+});
+
+test('the first Tab of an app page offers to skip to the page itself', async ({ page }) => {
+  await home(page);
+  await page.goto('/app/settings');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+});
