@@ -5,7 +5,7 @@
  */
 
 const EXTERNAL =
-  '(?:netflix|youtube|spotify|instagram|tiktok|facebook|twitter|reddit|whatsapp|snapchat|twitch|prime video|disney|hulu|gmail|chrome|safari|firefox|edge|browser|tabs?|windows?|websites?|sites?|another app|other apps?|games?|discord|slack|zoom|steam|the app|that app)';
+  '(?:netflix|youtube|spotify|instagram|tiktok|facebook|twitter|reddit|whatsapp|snapchat|twitch|prime video|disney|hulu|gmail|chrome|safari|firefox|edge|browser|tabs?|windows?|websites?|sites?|another app|other apps?|discord|slack|zoom|steam|the app|that app)'; // not "game": Stay has its own games
 const OPEN_VERB = '(?:open|launch|pull up|bring up|go to|take me to|play|put on|turn on|switch to|start up)';
 const CLOSE_VERB = '(?:close|shut|quit|exit|kill|turn off|block|lock)';
 
@@ -44,7 +44,7 @@ export function unsupportedActionAnswer(text: string, recent: string[] = []): st
   return null;
 }
 
-const TIMER_WORD = /\b(?:timers?|countdown|stopwatch|pomodoro|focus (?:block|session)|time me|(?:start|set|run|begin) (?:the |a |my )?clock|temporizador|minuteur|minuterie|zeitmesser|cron[oó]metro)\b/i;
+const TIMER_WORD = /\b(?:timers?|countdown|stopwatch|pomodoro|focus (?:block|session)|time me|(?:start|set|run|begin) (?:the |a |my )?clock|put\b[^.?!]{0,30}\bon the clock|temporizador|minuteur|minuterie|zeitmesser|cron[oó]metro)\b/i;
 const START_VERB = /\b(?:start|set|begin|run|give me|gimme|let's|let us|for|do|ponme|pon|mets|stell|laga)\b/i;
 const YES = /^(?:yes|yeah|yep|sure|okay|ok|do it|go ahead|please)\b/i;
 

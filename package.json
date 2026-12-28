@@ -2,7 +2,7 @@
   "name": "stay",
   "version": "1.0.0",
   "private": true,
-  "description": "Stay \u2014 Voice-first task-initiation and treatment-adherence companion for adults with ADHD",
+  "description": "Stay — Voice-first task-initiation and treatment-adherence companion for adults with ADHD",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -25,7 +25,8 @@
     "axe": "playwright test axeEveryState --reporter=line",
     "eval:safety": "vitest run tests/unit/safetyEval.test.ts --silent=false",
     "eval:model": "node scripts/eval/scorecard.mjs",
-    "eval:score": "node scripts/eval/print-scores.mjs"
+    "eval:score": "node scripts/eval/print-scores.mjs",
+    "eval:tools": "vitest run tests/unit/gateEval.test.ts --silent=false"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
