@@ -25,7 +25,7 @@ Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-
 | Baseline against AI | Word rules against a safety model, on the same sentences | [The hard problem](#the-hard-problem-notice-danger-before-any-model-writes-a-reply) |
 | Data pipeline and SQL | 23,700 real requests: fingerprint, quality checks, PostgreSQL, report by SQL | `npm run data:false-alarms` |
 | Cost and latency | Measured token counts priced from the public list | `npm run eval:cost`, `eval:timing` |
-| Agents and MCP | A typed app tool (zod), an MCP route (`src/app/api/mcp`), a phone agent (mocks only) | `npx vitest run` |
+| Agents and MCP | A typed app tool (zod), an MCP server over HTTP with a bearer token (`src/app/api/mcp`), a phone agent (mocks only) | `npx vitest run agentRoutes` |
 | Containers and cloud | Docker Compose, Kubernetes on a throwaway cluster in CI, Terraform (validated only) | [CI](.github/workflows/ci.yml) |
 | Accessibility | axe on every route and state at two widths, and a real screen reader (NVDA) on the main screens | `npm run axe`, the `screen-reader` job |
 | FastAPI and LangGraph | [A triage service](services/triage/README.md) with typed answers and a pause for human review | `python -m pytest` in `services/triage` |
@@ -191,7 +191,7 @@ One command, with Docker, no provider key:
 npm ci && npm run up
 ```
 
-Open http://localhost:3300/app/today. The screens, the built-in first step, the timer, history, the report and the server copy work. Voice and model replies need keys.
+Needs Node 22.12 or newer. Open http://localhost:3300/app/today. The screens, the built-in first step, the timer, history, the report and the server copy work. Voice and model replies need keys.
 
 With keys, without Docker:
 
@@ -214,6 +214,9 @@ npm run dev
 | axe on every route and state, desktop and 320 px | `npm run axe` |
 | Safety, gate, report card, timing | `npm run eval:safety`, `eval:tools`, `eval:score`, `eval:timing` |
 | Claims in the copy point at evidence | `node scripts/claims-lint.mjs` |
+| Dependency alerts in what ships | `npm audit --omit=dev --audit-level=high` |
+| Phone agent logic (mocks, no call) | `pip install -r agent/requirements.txt pytest && pytest agent/test_agent.py` |
+| Load test of the agent tool route, local server only, needs [k6](https://grafana.com/docs/k6) | the steps at the top of [`scripts/load/mcp.k6.js`](scripts/load/mcp.k6.js) |
 
 Reviewing with an AI coding agent? [`REVIEWERS.md`](REVIEWERS.md) has the file map.
 
@@ -364,6 +367,9 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 - The phone line is not deployed. The phone agent was tested with mocks only.
 - Per-language error rates are not shown any more: the raw files were not saved.
 - AssemblyAI limits new voice sessions to 5 a minute per account, shared by everyone who uses the site.
+- The MCP server speaks the handshake revisions of the protocol (2025-11-25 and 2025-06-18), tools only. It does not implement the stateless 2026-07-28 revision. It was checked with the official TypeScript client (1.x) against a local build, not with other clients.
+- The provider's safety model does not read MCP or A2A requests; those have the rules and Stay's own model.
+- The agent tool route has a load script and no published load result: nothing here says it is fast under load.
 
 ## Design decisions
 

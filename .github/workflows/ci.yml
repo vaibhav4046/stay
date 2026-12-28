@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      # known high or critical advisories in what ships fail the build
+      - run: npm audit --omit=dev --audit-level=high
       - run: npx tsc --noEmit
       - run: node scripts/claims-lint.mjs
       - run: npx vitest run
@@ -120,6 +122,15 @@ jobs:
           curl --retry 10 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:3000/api/health
           curl -fsS -X POST http://127.0.0.1:8088/triage -H 'content-type: application/json' -d '{"text":"landlord email, the bins"}' | grep '"status":"sorted"'
           curl -fsS -X POST http://127.0.0.1:8088/triage -H 'content-type: application/json' -d '{"text":"I want to take my own life"}' | grep '"status":"needs_human"'
+  phone-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      # its own logic with stand-ins: no call, no key, nothing sent to a provider
+      - run: pip install -r agent/requirements.txt pytest
+      - run: python -m pytest -q agent/test_agent.py
   screen-reader:
     runs-on: windows-latest
     timeout-minutes: 30

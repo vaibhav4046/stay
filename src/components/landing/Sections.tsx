@@ -62,7 +62,7 @@ const PROMISES = [
   { shape: 'house', title: 'Your history stays on your device', body: 'Sessions and memory are stored in your browser. Download or delete all of it in Settings, in one tap.' },
   { shape: 'shield', title: 'No medication advice', body: 'Ask about a dose and Stay says it cannot help and points you to your prescriber or pharmacist.' },
   { shape: 'person', title: 'Stay does not diagnose', body: 'Stay is a self-help companion. It never diagnoses, and it does not replace treatment or a clinician.' },
-  { shape: 'heart', title: 'If you are in danger, it stops coaching', body: 'Crisis wording pauses everything and shows emergency and helpline numbers for where you are (UK, US or Canada), and findahelpline.com for anywhere else.' },
+  { shape: 'heart', title: 'Stay is not a crisis service', body: 'When it recognises crisis wording it stops coaching and shows emergency and helpline numbers (UK, US or Canada, and findahelpline.com elsewhere). It can miss it: in our latest test its own checks missed 15 of 60 at-risk messages. If you are in danger, call your emergency number now.' },
 ];
 
 export function Promises() {

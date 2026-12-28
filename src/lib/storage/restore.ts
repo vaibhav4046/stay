@@ -3,7 +3,7 @@
  * so each record is checked on its own: a bad one is left out and counted, and never reaches a page that would fail on it.
  * Nothing on the device is overwritten, and nothing is sent anywhere.
  */
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { CoachSessionRecord, TreatmentCheckinRecord } from '@/types/domain';
 
 export const RESTORE_MAX_BYTES = 2_000_000;

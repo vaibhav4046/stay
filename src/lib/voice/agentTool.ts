@@ -3,7 +3,7 @@
  * so actions live in an enum instead of separate tool definitions. The system prompt is kept under ~200 tokens for the
  * same reason (long prompts made replies run 9 s instead of 4 s).
  */
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { UserMemoryProfile } from '@/lib/coach/userMemory';
 import { type VoicePersona } from './personas';
 import { OVERLOAD_INSTRUCTION } from '@/lib/conversation/overload';

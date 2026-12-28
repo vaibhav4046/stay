@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import type { CoachSessionRecord } from '@/types/domain';
 
 /** Stored with each yes, to show which text the person saw. Change it with the text; a new yes is then needed for new consents. */

@@ -5,7 +5,7 @@
  *
  * Units: x right, y up, nominal range [-1, 1]. Output is auto-fitted to a 0.92 half-extent.
  */
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 
 type V2 = [number, number];
 const num = z.number().finite();

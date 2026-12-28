@@ -1571,9 +1571,10 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
       setVisualState('thinking');
       try {
         const first = await ask(true);
-        if (first.safety === 'crisis') {
-          textHistoryRef.current = textHistoryRef.current.slice(0, -1); // the flagged words never travel to a reply model later
-          return optionsRef.current.onCrisisDetected?.(crisisMessage());
+        if (first.safety === 'crisis' || first.safety === 'medication') {
+          // the flagged words never travel to a reply model later; the server reads every unanswered message, so all of them go
+          while (textHistoryRef.current.at(-1)?.role === 'user') textHistoryRef.current = textHistoryRef.current.slice(0, -1);
+          return first.safety === 'crisis' ? optionsRef.current.onCrisisDetected?.(crisisMessage()) : add(MEDICAL_BOUNDARY_FIXED_MESSAGE);
         }
         let said = first.text;
         if (first.call && first.call.name === 'app') {

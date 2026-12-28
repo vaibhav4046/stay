@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { CONSENT_VERSION } from '@/lib/history/schema';
 import { db, guarded, hashKey, historyConfigured, newKey, ownerOf, purgeExpired, setKeyCookie } from '@/lib/history/server';
 import { readBoundedJson } from '@/lib/security/apiGuard';

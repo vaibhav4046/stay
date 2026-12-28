@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import agentCard from '@/../public/.well-known/agent.json';
 import { tracer } from '@/lib/telemetry/openInference';
@@ -5,18 +7,22 @@ import { runRegressionEvalSuite, CANONICAL_50_REGRESSION_SUITE } from '@/lib/eva
 import { EnterpriseMemoryManager } from '@/lib/coach/enterpriseMemory';
 
 describe('Linux Foundation Agent-to-Agent (A2A) Protocol v1.0', () => {
-  it('public/.well-known/agent.json complies with A2A Protocol v1.0 Agent Card spec', () => {
+  it('public/.well-known/agent.json has the Agent Card fields', () => {
     expect(agentCard.protocol_version).toBe('1.0');
     expect(agentCard.agent_id).toBe('urn:stay:companion:voice-initiator-v1');
     expect(agentCard.name).toContain('Stay');
     expect(agentCard.endpoints.rpc).toContain('/api/a2a/rpc');
-    expect(agentCard.endpoints.events).toContain('/api/a2a/events');
     expect(agentCard.capabilities.delegation.supports_task_delegation).toBe(true);
     expect(agentCard.capabilities.audio.input_format).toBe('audio/pcm;rate=24000;bits=16;encoding=little-endian');
-    expect(agentCard.security.auth_type).toBe('OAuth2-mTLS');
-    expect(agentCard.signature.algorithm).toBe('Ed25519');
-    expect(agentCard.signature.public_key).toBeDefined();
-    expect(agentCard.signature.signature_value).toBeDefined();
+    expect(agentCard.security).toEqual({ auth_type: 'bearer' });
+  });
+
+  it('the Agent Card names only what exists: every endpoint has a route, and there is no placeholder signature', () => {
+    for (const url of Object.values(agentCard.endpoints)) {
+      const path = new URL(url).pathname;
+      expect(existsSync(join(process.cwd(), 'src/app', path, 'route.ts')), path).toBe(true);
+    }
+    expect(agentCard).not.toHaveProperty('signature');
   });
 
   it('OpenInference tracer generates valid spans and exports standard OTLP JSON', () => {
