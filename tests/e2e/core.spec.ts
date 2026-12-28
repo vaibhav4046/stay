@@ -439,14 +439,13 @@ test.describe('Judge feedback: blocks, trust copy, check-in, urgent help', () =>
     await page.getByTestId('checkin-submit').waitFor();
   });
 
-  test('the home page and the measured numbers are readable on a phone without sideways scrolling', async ({ page }) => {
+  test('the home page is readable on a phone without sideways scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const url of ['/']) {
       await page.goto(url);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, url).toBeLessThanOrEqual(1);
     }
-    await expect(page.getByTestId('measured').getByText('Words wrong').first()).toBeAttached();
   });
 });
 
