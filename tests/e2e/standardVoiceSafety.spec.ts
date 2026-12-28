@@ -77,7 +77,12 @@ test('a message the server flagged is not sent on with the next one', async ({ p
   await expect(page.getByTestId('crisis-panel')).toBeVisible({ timeout: 8000 });
   await page.getByTestId('crisis-panel').getByRole('button', { name: /close/i }).first().click();
   await expect(page.getByTestId('crisis-panel')).toHaveCount(0);
-  await say(box, 'what is the capital of France');
+  await box.fill('what is the capital of France');
+  // the app ignores a second send within 350 ms (double tap), and this test is faster than a person: press until it goes
+  await expect(async () => {
+    await box.press('Enter');
+    await expect(box).toHaveValue('', { timeout: 200 });
+  }).toPass({ timeout: 5000 });
   await expect.poll(() => sent.length).toBe(2);
   expect(sent[1]).toContain('capital of France');
   expect(sent[1]).not.toContain('purple elephant');
