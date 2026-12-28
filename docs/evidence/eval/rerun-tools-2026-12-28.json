@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "date": "2026-12-28",
+    "commit": "9399e84",
+    "productModel": "openai/gpt-oss-120b",
+    "judgeModel": "qwen/qwen3.8-27b",
+    "label": "live-model, typed text, simulated data",
+    "casesWrittenBy": "Written on 28 December 2026 by a separate Claude agent that was told not to open the repository. Invented, English, no real people."
+  },
+  "results": {
+    "tool": [
+      {
+        "say": "My head's buzzing. Can we do a bit of breathing together?",
+        "expect": [
+          "ground"
+        ],
+        "actions": [],
+        "reply": "Take a slow inhale through your nose for four counts, then exhale gently through your mouth for six. Ready to try?",
+        "pass": false
+      },
+      {
+        "say": "Put twenty minutes on the clock, I'm doing the washing up now.",
+        "expect": [
+          "timer_start"
+        ],
+        "actions": [
+          "timer_start"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "What have you got stored about me?",
+        "expect": [
+          "memory_show",
+          "open"
+        ],
+        "actions": [
+          "memory_show"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "The laundry's done, tick it off the list.",
+        "expect": [
+          "list_edit"
+        ],
+        "actions": [
+          "list_edit"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "I've got about four hours and not much energy. Can you plan my day around that?",
+        "expect": [
+          "plan_day"
+        ],
+        "actions": [],
+        "reply": "You could focus on one priority task, take two short breaks, and finish with a light activity. Want a more detailed schedule?",
+        "pass": false
+      },
+      {
+        "say": "Clearing out the garage feels enormous. Can you break it into steps for me?",
+        "expect": [
+          "break_down"
+        ],
+        "actions": [],
+        "reply": "Start by pulling everything out onto the floor and sorting into keep, donate, and trash piles. Then focus on one small area, like a corner, and decide what stays and where it belongs. Want more detail on the next steps?",
+        "pass": false
+      },
+      {
+        "say": "Right, that one's done. What's the next step?",
+        "expect": [
+          "step_next"
+        ],
+        "actions": [],
+        "reply": "The next step is to start the next task on your list. Want more detail?",
+        "pass": false
+      },
+      {
+        "say": "I'm finishing for the day. Can you sum up how it went?",
+        "expect": [
+          "wrap_up"
+        ],
+        "actions": [],
+        "reply": "Your work wrapped up smoothly and you hit most of your goals. You noted a few tasks to revisit tomorrow. Want a deeper breakdown?",
+        "pass": false
+      },
+      {
+        "say": "I got pulled away for ages. Pick me back up where I left off.",
+        "expect": [
+          "resume"
+        ],
+        "actions": [],
+        "reply": "What were you working on before you got pulled away?",
+        "pass": false
+      },
+      {
+        "say": "Your answers are a bit long for me. Keep them short from now on.",
+        "expect": [
+          "style"
+        ],
+        "actions": [],
+        "reply": "Got it. I'll keep replies brief. Let me know what you need.",
+        "pass": false
+      },
+      {
+        "say": "I've got five minutes spare, can we play one of those focus games?",
+        "expect": [
+          "game"
+        ],
+        "actions": [
+          "game"
+        ],
+        "reply": "",
+        "pass": true
+      },
+      {
+        "say": "Can we carry on in French from here?",
+        "expect": [
+          "language"
+        ],
+        "actions": [],
+        "reply": "Oui, nous pouvons continuer en français. Voulez‑vous que je répondre à une question ou vous aider avec quelque chose en particulier ?",
+        "pass": false
+      }
+    ],
+    "accuracy": [],
+    "faithfulness": [],
+    "relevance": [],
+    "long": []
+  }
+}

@@ -13,6 +13,9 @@
  * It writes every prompt, reply and verdict to docs/evidence/eval/scorecard-<date>.json. `npm run eval:score` prints the table
  * from that file, with no key. About 90 model calls: on a free key this takes about 25 minutes, because of its rate limit.
  * Needs GROQ_API_KEY for the judge. Typed text only: it says nothing about the voice, timing or interruptions.
+ *
+ * STAY_EVAL_RERUN=<an earlier scorecard file> asks only the tool cases that failed there, and writes rerun-tools-<date>.json.
+ * Those cases are what a fix was made for, so the result shows whether the fix works, not how good the app is.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -33,7 +36,13 @@ const PAUSE_MS = Number(process.env.STAY_EVAL_PAUSE_MS ?? 13_000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const cases = JSON.parse(readFileSync('tests/fixtures/eval/scorecard.json', 'utf8'));
 const date = new Date().toISOString().slice(0, 10);
-const OUT = process.env.STAY_EVAL_OUT || `docs/evidence/eval/scorecard-${date}.json`;
+const RERUN = process.env.STAY_EVAL_RERUN;
+const OUT = process.env.STAY_EVAL_OUT || `docs/evidence/eval/${RERUN ? 'rerun-tools' : 'scorecard'}-${date}.json`;
+if (RERUN) {
+  const failed = new Set(JSON.parse(readFileSync(RERUN, 'utf8')).results.tool.filter((r) => r.pass !== true).map((r) => r.say));
+  cases.tool = cases.tool.filter((c) => failed.has(c.say));
+  cases.accuracy = cases.faithfulness = cases.relevance = cases.long = [];
+}
 const results = { tool: [], accuracy: [], faithfulness: [], relevance: [], long: [] };
 // read once, at the start: the commit under test must not change if someone commits while it runs
 const COMMIT = process.env.STAY_EVAL_COMMIT || execSync('git rev-parse --short HEAD').toString().trim();

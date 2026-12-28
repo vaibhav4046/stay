@@ -27,3 +27,11 @@ if (card) {
   line('  tool wanted: right action', wanted.filter((r) => r.pass).length, wanted.length);
   line('  no tool wanted: none called', none.filter((r) => r.pass).length, none.length);
 }
+
+const rerun = newest('rerun-tools-');
+if (rerun) {
+  const { meta, results } = read(`${DIR}/${rerun}`);
+  const ran = results.tool.filter((r) => r.pass !== null);
+  console.log(`\nRerun of the tool cases that had failed, after the fix (commit ${meta.commit}). Seen cases, not an independent score.`);
+  line('now right', ran.filter((r) => r.pass).length, ran.length);
+}
