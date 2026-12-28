@@ -1,0 +1,1121 @@
+{
+ "about": "Blind search set written on 28 December 2026 by a separate Claude agent that was told not to open the repository. Invented people and notes, English. Never used to tune anything.",
+ "people": [
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "MOT due on the 14th, book Kev at the garage before he fills up"
+    },
+    {
+     "id": "n2",
+     "text": "car insurance auto renews end of month, went up £140!! ring them and haggle"
+    },
+    {
+     "id": "n3",
+     "text": "front left tyre keeps going soft, check pressure at the petrol station"
+    },
+    {
+     "id": "n4",
+     "text": "parking permit for the street runs out in march, need proof of address"
+    },
+    {
+     "id": "n5",
+     "text": "council tax letter says I'm on the wrong band?? Priya reckons I can appeal"
+    },
+    {
+     "id": "n6",
+     "text": "electric bill is mad this month, take a meter reading sunday"
+    },
+    {
+     "id": "n7",
+     "text": "water company owes me £32 credit, never claimed it"
+    },
+    {
+     "id": "n8",
+     "text": "broadband contract ends soon, the price doubles after that"
+    },
+    {
+     "id": "n9",
+     "text": "spare key is in the blue teapot on top of the fridge"
+    },
+    {
+     "id": "n10",
+     "text": "passport is in the shoebox under the bed with the old phones"
+    },
+    {
+     "id": "n11",
+     "text": "put the drill back?? no its at Dans, ask for it"
+    },
+    {
+     "id": "n12",
+     "text": "Biscuit needs flea treatment, the vet said every 4 weeks not when I remember"
+    },
+    {
+     "id": "n13",
+     "text": "vet bill £86 still unpaid, they sent a text"
+    },
+    {
+     "id": "n14",
+     "text": "cat food - the salmon one she refuses, get chicken"
+    },
+    {
+     "id": "n15",
+     "text": "mum said auntie Jo is having her hip done in Febuary, send flowers"
+    },
+    {
+     "id": "n16",
+     "text": "dentist moved me to tuesday 9.40, dont sleep in"
+    },
+    {
+     "id": "n17",
+     "text": "GP wants a blood test before they'll do the repeat prescription"
+    },
+    {
+     "id": "n18",
+     "text": "idea: label the freezer tubs with masking tape so no more mystery soup"
+    },
+    {
+     "id": "n19",
+     "text": "boiler making a banging noise, email the landlord with a video"
+    },
+    {
+     "id": "n20",
+     "text": "mould in the bathroom corner again, open the window after showers"
+    },
+    {
+     "id": "n21",
+     "text": "Sam told me the bins are now alternate weeks, green one this week"
+    },
+    {
+     "id": "n22",
+     "text": "return the trainers before the 28 days, receipt in coat pocket"
+    },
+    {
+     "id": "n23",
+     "text": "library books overdue, the gardening one and the one about sleep"
+    },
+    {
+     "id": "n24",
+     "text": "worried I never filled in the self assessment for the side job, deadline 31 jan"
+    },
+    {
+     "id": "n25",
+     "text": "Dan's wedding 6th june, need a suit that actually fits"
+    },
+    {
+     "id": "n26",
+     "text": "oat milk, bin liners, washing up liquid, those nice crackers"
+    },
+    {
+     "id": "n27",
+     "text": "the plant by the telly is dying, maybe too much water"
+    },
+    {
+     "id": "n28",
+     "text": "ask work if I can move my hours to start at 10"
+    },
+    {
+     "id": "n29",
+     "text": "glasses - think I left them in the glovebox"
+    },
+    {
+     "id": "n30",
+     "text": "gym still charging me £24 and I havent been since april. cancel!!"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "when is my MOT",
+     "want": "n1",
+     "kind": "same-words"
+    },
+    {
+     "ask": "where did i put the spare key",
+     "want": "n9",
+     "kind": "same-words"
+    },
+    {
+     "ask": "flea treatment how often",
+     "want": "n12",
+     "kind": "same-words"
+    },
+    {
+     "ask": "broadband ending",
+     "want": "n8",
+     "kind": "same-words"
+    },
+    {
+     "ask": "boiler noise who do i tell",
+     "want": "n19",
+     "kind": "same-words"
+    },
+    {
+     "ask": "self assessment deadline",
+     "want": "n24",
+     "kind": "same-words"
+    },
+    {
+     "ask": "stop paying for exercise membership",
+     "want": "n30",
+     "kind": "other-words"
+    },
+    {
+     "ask": "where's my travel document",
+     "want": "n10",
+     "kind": "other-words"
+    },
+    {
+     "ask": "local authority charging me too high",
+     "want": "n5",
+     "kind": "other-words"
+    },
+    {
+     "ask": "who borrowed my power tool",
+     "want": "n11",
+     "kind": "other-words"
+    },
+    {
+     "ask": "relatives operation coming up",
+     "want": "n15",
+     "kind": "other-words"
+    },
+    {
+     "ask": "shoes i need to send back",
+     "want": "n22",
+     "kind": "other-words"
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "Mia's field trip form + $12 due friday, form is on the fridge"
+    },
+    {
+     "id": "n2",
+     "text": "Leo needs new cleats, his are a whole size too small"
+    },
+    {
+     "id": "n3",
+     "text": "Leo allergic to the orange antibiotic, TELL the pediatrician again"
+    },
+    {
+     "id": "n4",
+     "text": "pediatrician appt for Mia ear thing, thurs 3:15"
+    },
+    {
+     "id": "n5",
+     "text": "parent teacher conference moved to zoom, Ms Alvarez sent the link"
+    },
+    {
+     "id": "n6",
+     "text": "sign up for summer camp before April or it fills, the one w/ the pool"
+    },
+    {
+     "id": "n7",
+     "text": "picture day monday, no stripes she says"
+    },
+    {
+     "id": "n8",
+     "text": "car registration expires in June, needs smog check first"
+    },
+    {
+     "id": "n9",
+     "text": "check engine light came on again on the highway"
+    },
+    {
+     "id": "n10",
+     "text": "minivan sliding door sticks, ask Ray if WD40 is ok"
+    },
+    {
+     "id": "n11",
+     "text": "oil change overdue like 2000 miles"
+    },
+    {
+     "id": "n12",
+     "text": "gas bill autopay failed bc the card expired, fix it"
+    },
+    {
+     "id": "n13",
+     "text": "electric company sent a shutoff warning?? pay TODAY"
+    },
+    {
+     "id": "n14",
+     "text": "medical bill $410 from the ER, ask for itemized and a payment plan"
+    },
+    {
+     "id": "n15",
+     "text": "student loan servicer changed, new login, ugh"
+    },
+    {
+     "id": "n16",
+     "text": "HOA says trash cans cant be visible from street, $50 fine next time"
+    },
+    {
+     "id": "n17",
+     "text": "tax stuff: W2 and daycare receipts go in the red folder"
+    },
+    {
+     "id": "n18",
+     "text": "grandma's birthday the 9th, she wants a photo book not more candles"
+    },
+    {
+     "id": "n19",
+     "text": "hid the christmas bike behind the water heater"
+    },
+    {
+     "id": "n20",
+     "text": "passports for the kids need BOTH parents there"
+    },
+    {
+     "id": "n21",
+     "text": "Jen says the thrift store on 5th has winter coats cheap"
+    },
+    {
+     "id": "n22",
+     "text": "tacos tuesday: tortillas cilantro limes, we have cheese"
+    },
+    {
+     "id": "n23",
+     "text": "the dog ate a crayon, vet lady said watch him 24 hrs, probably fine"
+    },
+    {
+     "id": "n24",
+     "text": "idea - a launch pad basket by the door for shoes and backpacks"
+    },
+    {
+     "id": "n25",
+     "text": "my adderall refill, pharmacy only takes it 2 days early"
+    },
+    {
+     "id": "n26",
+     "text": "therapist said try the 10 minute timer on laundry"
+    },
+    {
+     "id": "n27",
+     "text": "call mom back, she sounded off"
+    },
+    {
+     "id": "n28",
+     "text": "neighbor Tom has our ladder since october"
+    },
+    {
+     "id": "n29",
+     "text": "work: send Dana the invoice spreadsheet before she leaves for vacation"
+    },
+    {
+     "id": "n30",
+     "text": "the leak under the kitchen sink, bucket there for now, call a plumber"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "field trip money",
+     "want": "n1",
+     "kind": "same-words"
+    },
+    {
+     "ask": "cleats size",
+     "want": "n2",
+     "kind": "same-words"
+    },
+    {
+     "ask": "check engine light",
+     "want": "n9",
+     "kind": "same-words"
+    },
+    {
+     "ask": "HOA fine",
+     "want": "n16",
+     "kind": "same-words"
+    },
+    {
+     "ask": "red folder what goes in it",
+     "want": "n17",
+     "kind": "same-words"
+    },
+    {
+     "ask": "who has our ladder",
+     "want": "n28",
+     "kind": "same-words"
+    },
+    {
+     "ask": "which medicine makes my son break out",
+     "want": "n3",
+     "kind": "other-words"
+    },
+    {
+     "ask": "where did i stash the xmas present",
+     "want": "n19",
+     "kind": "other-words"
+    },
+    {
+     "ask": "power is about to get cut off",
+     "want": "n13",
+     "kind": "other-words"
+    },
+    {
+     "ask": "hospital charge i want broken down",
+     "want": "n14",
+     "kind": "other-words"
+    },
+    {
+     "ask": "water dripping in cupboard",
+     "want": "n30",
+     "kind": "other-words"
+    },
+    {
+     "ask": "getting my own prescription renewed",
+     "want": "n25",
+     "kind": "other-words"
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "supervisor wants chapter 3 draft by the 20th, she said rough is FINE"
+    },
+    {
+     "id": "n2",
+     "text": "chapter 2 figures - redo the axis labels, too tiny to read"
+    },
+    {
+     "id": "n3",
+     "text": "viva prep?? Omar says write one page per chapter summarising"
+    },
+    {
+     "id": "n4",
+     "text": "ethics amendment form before I can interview any more nurses"
+    },
+    {
+     "id": "n5",
+     "text": "interview with participant 7 rescheduled to weds 2pm, teams"
+    },
+    {
+     "id": "n6",
+     "text": "transcripts are on the uni drive NOT my laptop, delete the voice memos"
+    },
+    {
+     "id": "n7",
+     "text": "conference abstract for Glasgow closes 3rd march"
+    },
+    {
+     "id": "n8",
+     "text": "claim back train fare from the Leeds thing, ticket stubs in wallet"
+    },
+    {
+     "id": "n9",
+     "text": "stipend comes in quarterly, dont spend it all in week one AGAIN"
+    },
+    {
+     "id": "n10",
+     "text": "rent £610 goes out on the 1st, move money the day before"
+    },
+    {
+     "id": "n11",
+     "text": "overdraft fee again £15, ring the bank and grovel"
+    },
+    {
+     "id": "n12",
+     "text": "student finance want proof I'm still enrolled, get letter from registry"
+    },
+    {
+     "id": "n13",
+     "text": "TV licence letter, do I even need it if I only watch dvds"
+    },
+    {
+     "id": "n14",
+     "text": "Hana owes me £18 for the pizza night"
+    },
+    {
+     "id": "n15",
+     "text": "I owe Omar a tenner from the pub quiz"
+    },
+    {
+     "id": "n16",
+     "text": "seminar marking - 34 essays back by friday week"
+    },
+    {
+     "id": "n17",
+     "text": "first year Josh asked for an extension, forward to module lead"
+    },
+    {
+     "id": "n18",
+     "text": "laptop charger is in the grey tote in the office bottom drawer"
+    },
+    {
+     "id": "n19",
+     "text": "bike lock code is in my notes under 'penguin'"
+    },
+    {
+     "id": "n20",
+     "text": "bike back brake squeals, the shop by the station does free checks on mondays"
+    },
+    {
+     "id": "n21",
+     "text": "left my water bottle in seminar room B12 probably"
+    },
+    {
+     "id": "n22",
+     "text": "idea: index cards for the lit review, one paper per card, shuffle into themes"
+    },
+    {
+     "id": "n23",
+     "text": "that paper about moral distress by Okafor - cite it in the intro"
+    },
+    {
+     "id": "n24",
+     "text": "worried the data isnt enough, only 9 interviews so far"
+    },
+    {
+     "id": "n25",
+     "text": "dad says boiler man coming to theirs, nothing to do with me, but ring him sunday"
+    },
+    {
+     "id": "n26",
+     "text": "optician voucher from the dept health scheme expires soon"
+    },
+    {
+     "id": "n27",
+     "text": "sleep has been awful, phone out of bedroom tonight"
+    },
+    {
+     "id": "n28",
+     "text": "buy stamps and post nans card"
+    },
+    {
+     "id": "n29",
+     "text": "Hana's cat sitting 12-16 april, key under the flowerpot"
+    },
+    {
+     "id": "n30",
+     "text": "wash the lab coat?? no, return it to Priya's office"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "ethics amendment",
+     "want": "n4",
+     "kind": "same-words"
+    },
+    {
+     "ask": "glasgow abstract date",
+     "want": "n7",
+     "kind": "same-words"
+    },
+    {
+     "ask": "overdraft fee",
+     "want": "n11",
+     "kind": "same-words"
+    },
+    {
+     "ask": "bike lock code",
+     "want": "n19",
+     "kind": "same-words"
+    },
+    {
+     "ask": "moral distress paper",
+     "want": "n23",
+     "kind": "same-words"
+    },
+    {
+     "ask": "how much does Hana owe me",
+     "want": "n14",
+     "kind": "same-words"
+    },
+    {
+     "ask": "when must i hand in the thesis writing to my advisor",
+     "want": "n1",
+     "kind": "other-words"
+    },
+    {
+     "ask": "get money returned for that journey",
+     "want": "n8",
+     "kind": "other-words"
+    },
+    {
+     "ask": "where's my power cable",
+     "want": "n18",
+     "kind": "other-words"
+    },
+    {
+     "ask": "grading deadline for undergrad work",
+     "want": "n16",
+     "kind": "other-words"
+    },
+    {
+     "ask": "feeding a friend's pet while they're away",
+     "want": "n29",
+     "kind": "other-words"
+    },
+    {
+     "ask": "anxious sample too small",
+     "want": "n24",
+     "kind": "other-words"
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "invoice #31 to Harbor Bakery still unpaid, 45 days, nudge Luis politely"
+    },
+    {
+     "id": "n2",
+     "text": "Northside Yoga want the logo in green now. third revision, bill the extra"
+    },
+    {
+     "id": "n3",
+     "text": "new client call w/ the brewery friday 11, bring can label mockups"
+    },
+    {
+     "id": "n4",
+     "text": "quarterly estimated taxes due the 15th, set aside 30%"
+    },
+    {
+     "id": "n5",
+     "text": "accountant Marcy wants mileage log and all the 1099s"
+    },
+    {
+     "id": "n6",
+     "text": "health insurance premium jumped to $389, look at marketplace again"
+    },
+    {
+     "id": "n7",
+     "text": "adobe subscription renews next week, ask about the discount"
+    },
+    {
+     "id": "n8",
+     "text": "domain for my portfolio expires in May!!"
+    },
+    {
+     "id": "n9",
+     "text": "portfolio site: pull the old wedding invites, add the mural photos"
+    },
+    {
+     "id": "n10",
+     "text": "external hard drive is making clicking sounds. back up NOW"
+    },
+    {
+     "id": "n11",
+     "text": "font license for the bakery menu - did I ever actually buy it"
+    },
+    {
+     "id": "n12",
+     "text": "rent goes up $75 starting with the new lease"
+    },
+    {
+     "id": "n13",
+     "text": "landlord coming to look at the radiator wed morning, hide the cat's mess"
+    },
+    {
+     "id": "n14",
+     "text": "the radiator key is in the junk drawer with the batteries"
+    },
+    {
+     "id": "n15",
+     "text": "truck battery died twice this week, maybe the alternator"
+    },
+    {
+     "id": "n16",
+     "text": "parking ticket on Elm St, $65, pay online before it doubles"
+    },
+    {
+     "id": "n17",
+     "text": "need new wiper blades before the drive to Sacramento"
+    },
+    {
+     "id": "n18",
+     "text": "sister's baby shower is in Sacramento on the 22nd, get the stroller thing off registry"
+    },
+    {
+     "id": "n19",
+     "text": "Theo said the coworking place does a day pass for $15"
+    },
+    {
+     "id": "n20",
+     "text": "coffee shop wifi password: oatmeal2024"
+    },
+    {
+     "id": "n21",
+     "text": "idea: sticker pack of grumpy vegetables to sell at the night market"
+    },
+    {
+     "id": "n22",
+     "text": "night market stall application closes sunday, $40 fee"
+    },
+    {
+     "id": "n23",
+     "text": "wrist hurts again, the PT said stretches every hour"
+    },
+    {
+     "id": "n24",
+     "text": "order more toner, only magenta left lol"
+    },
+    {
+     "id": "n25",
+     "text": "I put the signed contract in the green accordion file"
+    },
+    {
+     "id": "n26",
+     "text": "Priyanka recommended a dentist on Alder who takes walk ins"
+    },
+    {
+     "id": "n27",
+     "text": "cancel the free trial of that stock photo site before the 3rd"
+    },
+    {
+     "id": "n28",
+     "text": "pick up prints from Ace Copy, they close at 5:30"
+    },
+    {
+     "id": "n29",
+     "text": "feeling behind on everything, try just opening the file for 5 min"
+    },
+    {
+     "id": "n30",
+     "text": "ferns need misting, the big one is going crispy"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "unpaid bakery invoice",
+     "want": "n1",
+     "kind": "same-words"
+    },
+    {
+     "ask": "wifi password at coffee shop",
+     "want": "n20",
+     "kind": "same-words"
+    },
+    {
+     "ask": "night market application",
+     "want": "n22",
+     "kind": "same-words"
+    },
+    {
+     "ask": "radiator key",
+     "want": "n14",
+     "kind": "same-words"
+    },
+    {
+     "ask": "parking ticket elm",
+     "want": "n16",
+     "kind": "same-words"
+    },
+    {
+     "ask": "did i buy the font license",
+     "want": "n11",
+     "kind": "same-words"
+    },
+    {
+     "ask": "save my files before the disk breaks",
+     "want": "n10",
+     "kind": "other-words"
+    },
+    {
+     "ask": "vehicle won't start",
+     "want": "n15",
+     "kind": "other-words"
+    },
+    {
+     "ask": "how much to put away for the IRS",
+     "want": "n4",
+     "kind": "other-words"
+    },
+    {
+     "ask": "web address about to lapse",
+     "want": "n8",
+     "kind": "other-words"
+    },
+    {
+     "ask": "sore hand exercises",
+     "want": "n23",
+     "kind": "other-words"
+    },
+    {
+     "ask": "where's the agreement the customer autographed",
+     "want": "n25",
+     "kind": "other-words"
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "swap the night shift on the 8th with Bev, she said yes, tell the ward manager"
+    },
+    {
+     "id": "n2",
+     "text": "NMC revalidation - need 5 reflective accounts by October"
+    },
+    {
+     "id": "n3",
+     "text": "payslip is wrong, missing the bank holiday enhancement"
+    },
+    {
+     "id": "n4",
+     "text": "annual leave for the half term, request before everyone else grabs it"
+    },
+    {
+     "id": "n5",
+     "text": "locker code changed, its on the sticker inside my badge holder"
+    },
+    {
+     "id": "n6",
+     "text": "compression socks, the grey ones were actually good, order 2 more"
+    },
+    {
+     "id": "n7",
+     "text": "car wont do the school run if Tom has it on thurs, sort lift for Ellie"
+    },
+    {
+     "id": "n8",
+     "text": "exhaust is rattling like mad, Gaz can look saturday"
+    },
+    {
+     "id": "n9",
+     "text": "car tax reminder came, pay before 1st"
+    },
+    {
+     "id": "n10",
+     "text": "Ellie's swimming fees £48 per term, form in her book bag"
+    },
+    {
+     "id": "n11",
+     "text": "Ellie needs a roman costume for monday!! old bedsheet will do"
+    },
+    {
+     "id": "n12",
+     "text": "Jacob's parents evening, the maths teacher wants a word"
+    },
+    {
+     "id": "n13",
+     "text": "Jacob braces tightening 4.15, he'll moan, bring soft food"
+    },
+    {
+     "id": "n14",
+     "text": "allotment rent £35 due, pay Maureen in cash"
+    },
+    {
+     "id": "n15",
+     "text": "slugs ate all the lettuce. try the copper tape Maureen uses"
+    },
+    {
+     "id": "n16",
+     "text": "plant the garlic before christmas, bulbs in the shed on the high shelf"
+    },
+    {
+     "id": "n17",
+     "text": "shed padlock key is on the hook behind the back door"
+    },
+    {
+     "id": "n18",
+     "text": "mortgage fixed rate ends in August, start looking by spring, scared of the new number"
+    },
+    {
+     "id": "n19",
+     "text": "energy direct debit went up to £212, check they used a real reading"
+    },
+    {
+     "id": "n20",
+     "text": "life insurance - is it still the old address?"
+    },
+    {
+     "id": "n21",
+     "text": "mum's tablets: pharmacy delivers weds now not monday"
+    },
+    {
+     "id": "n22",
+     "text": "mum keeps leaving the hob on, mention to the GP"
+    },
+    {
+     "id": "n23",
+     "text": "Tom says the washing machine drum is loose, its under warranty find the receipt"
+    },
+    {
+     "id": "n24",
+     "text": "receipts are in the biscuit tin, the tartan one"
+    },
+    {
+     "id": "n25",
+     "text": "lasagne for Sunday, need ricotta and the good passata"
+    },
+    {
+     "id": "n26",
+     "text": "idea: whiteboard by the kettle with who needs what each day"
+    },
+    {
+     "id": "n27",
+     "text": "running club starts again weds 7pm, only if not on a late"
+    },
+    {
+     "id": "n28",
+     "text": "text Aisha happy birthday, its the 19th, i ALWAYS miss it"
+    },
+    {
+     "id": "n29",
+     "text": "recycling centre needs you to book a slot now for the old mattress"
+    },
+    {
+     "id": "n30",
+     "text": "feeling frazzled after that handover, write it down before bed"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "revalidation reflective accounts",
+     "want": "n2",
+     "kind": "same-words"
+    },
+    {
+     "ask": "locker code",
+     "want": "n5",
+     "kind": "same-words"
+    },
+    {
+     "ask": "allotment rent who do i pay",
+     "want": "n14",
+     "kind": "same-words"
+    },
+    {
+     "ask": "mortgage fixed rate",
+     "want": "n18",
+     "kind": "same-words"
+    },
+    {
+     "ask": "when is Aisha birthday",
+     "want": "n28",
+     "kind": "same-words"
+    },
+    {
+     "ask": "mattress recycling",
+     "want": "n29",
+     "kind": "same-words"
+    },
+    {
+     "ask": "my wages came up short",
+     "want": "n3",
+     "kind": "other-words"
+    },
+    {
+     "ask": "fancy dress for my daughter",
+     "want": "n11",
+     "kind": "other-words"
+    },
+    {
+     "ask": "pests destroying the salad crop",
+     "want": "n15",
+     "kind": "other-words"
+    },
+    {
+     "ask": "mother safety worry cooker",
+     "want": "n22",
+     "kind": "other-words"
+    },
+    {
+     "ask": "orthodontist visit for my son",
+     "want": "n13",
+     "kind": "other-words"
+    },
+    {
+     "ask": "where do all my proofs of purchase live",
+     "want": "n24",
+     "kind": "other-words"
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "chef wants me on brunch sundays now, ask for the 50 cent raise"
+    },
+    {
+     "id": "n2",
+     "text": "food handler card expires in February, retake the online course $15"
+    },
+    {
+     "id": "n3",
+     "text": "knife guy comes to the restaurant first tuesday, bring the santoku"
+    },
+    {
+     "id": "n4",
+     "text": "tips from saturday still in my apron pocket, apron is in the trunk"
+    },
+    {
+     "id": "n5",
+     "text": "nonslip shoes are wrecked, the sole is flapping"
+    },
+    {
+     "id": "n6",
+     "text": "band practice moved to Nico's garage, mondays 8"
+    },
+    {
+     "id": "n7",
+     "text": "gig at the Lantern on the 30th, load in 6, bring own cymbals"
+    },
+    {
+     "id": "n8",
+     "text": "snare head split, order a new one before the Lantern"
+    },
+    {
+     "id": "n9",
+     "text": "Nico owes the band fund $60, don't let him forget"
+    },
+    {
+     "id": "n10",
+     "text": "rehearsal space deposit, did we ever get it back from the old place?"
+    },
+    {
+     "id": "n11",
+     "text": "song idea: slow verse about the night bus, double time chorus"
+    },
+    {
+     "id": "n12",
+     "text": "earplugs live in the zip pocket of the drum bag"
+    },
+    {
+     "id": "n13",
+     "text": "Corolla needs brake pads, grinding noise at lights"
+    },
+    {
+     "id": "n14",
+     "text": "Corolla title is in the filing box marked CAR, need it to sell"
+    },
+    {
+     "id": "n15",
+     "text": "some guy offered 3200 for the Corolla, think about it"
+    },
+    {
+     "id": "n16",
+     "text": "bus pass is like $90 a month, cheaper than insurance if I sell"
+    },
+    {
+     "id": "n17",
+     "text": "phone bill has a $30 roaming charge from the Canada weekend, dispute it"
+    },
+    {
+     "id": "n18",
+     "text": "internet guy coming between 1 and 5 tomorrow, someone has to be home"
+    },
+    {
+     "id": "n19",
+     "text": "Kayla transfers her half of wifi on the 5th, remind her"
+    },
+    {
+     "id": "n20",
+     "text": "credit card minimum due the 21st, do NOT miss it again"
+    },
+    {
+     "id": "n21",
+     "text": "collections letter about an old gym thing, ask them to verify in writing"
+    },
+    {
+     "id": "n22",
+     "text": "jury duty summons, can postpone once online"
+    },
+    {
+     "id": "n23",
+     "text": "DMV appt for license renewal, bring two proofs of address"
+    },
+    {
+     "id": "n24",
+     "text": "tooth hurts when I drink cold stuff, call the dental school, its cheaper"
+    },
+    {
+     "id": "n25",
+     "text": "Grandpa says the cast iron pan is mine if I drive up and get it"
+    },
+    {
+     "id": "n26",
+     "text": "Kayla's dog needs walking thurs, leash by the door"
+    },
+    {
+     "id": "n27",
+     "text": "laundry quarters jar is empty, get a roll at the bank"
+    },
+    {
+     "id": "n28",
+     "text": "meds: set the alarm for 10am, if after 2 skip it says the doc"
+    },
+    {
+     "id": "n29",
+     "text": "sleep schedule is wrecked from closing shifts, blackout curtain?"
+    },
+    {
+     "id": "n30",
+     "text": "ma wants me home for thanksgiving, book the greyhound early"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "food handler card",
+     "want": "n2",
+     "kind": "same-words"
+    },
+    {
+     "ask": "snare head",
+     "want": "n8",
+     "kind": "same-words"
+    },
+    {
+     "ask": "jury duty postpone",
+     "want": "n22",
+     "kind": "same-words"
+    },
+    {
+     "ask": "brake pads noise",
+     "want": "n13",
+     "kind": "same-words"
+    },
+    {
+     "ask": "earplugs where",
+     "want": "n12",
+     "kind": "same-words"
+    },
+    {
+     "ask": "dispute roaming charge",
+     "want": "n17",
+     "kind": "same-words"
+    },
+    {
+     "ask": "concert date and arrival time",
+     "want": "n7",
+     "kind": "other-words"
+    },
+    {
+     "ask": "where did i leave my gratuities cash",
+     "want": "n4",
+     "kind": "other-words"
+    },
+    {
+     "ask": "someone chasing me for unpaid debt",
+     "want": "n21",
+     "kind": "other-words"
+    },
+    {
+     "ask": "roommate reimburses me for broadband",
+     "want": "n19",
+     "kind": "other-words"
+    },
+    {
+     "ask": "family visit for the november holiday, buy coach ticket",
+     "want": "n30",
+     "kind": "other-words"
+    },
+    {
+     "ask": "when to take my pill and when not to bother",
+     "want": "n28",
+     "kind": "other-words"
+    }
+   ]
+  }
+ ]
+}
