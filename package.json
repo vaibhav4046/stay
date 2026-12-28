@@ -26,7 +26,9 @@
     "eval:safety": "vitest run tests/unit/safetyEval.test.ts --silent=false",
     "eval:model": "node scripts/eval/scorecard.mjs",
     "eval:score": "node scripts/eval/print-scores.mjs",
-    "eval:tools": "vitest run tests/unit/gateEval.test.ts --silent=false"
+    "eval:tools": "vitest run tests/unit/gateEval.test.ts --silent=false",
+    "eval:timing": "node scripts/eval/print-timing.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

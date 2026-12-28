@@ -23,6 +23,9 @@ jobs:
       - run: npx tsc --noEmit
       - run: node scripts/claims-lint.mjs
       - run: npx vitest run
+      - run: npm run eval:safety
+      - run: npm run eval:tools
+      - run: npm run eval:score && npm run eval:timing
       - run: npm run test:db
       - run: npx next build
   e2e:
@@ -41,7 +44,25 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run db:migrate
       - run: npx next build
-      - run: npx playwright test --reporter=line
+      # the axe sweep has its own job below, so that each one finishes sooner and fails under its own name
+      - run: npx playwright test --reporter=line --grep-invert "axe, every route and state"
+  accessibility:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: stay, POSTGRES_PASSWORD: stay-local-only, POSTGRES_DB: stay }
+        ports: ['5535:5432']
+        options: --health-cmd "pg_isready -U stay" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run db:migrate
+      - run: npx next build
+      - run: npm run axe
   docker:
     runs-on: ubuntu-latest
     steps:

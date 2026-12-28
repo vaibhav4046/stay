@@ -4,6 +4,7 @@
  *   npm run eval:score      (the safety scores come from `npm run eval:safety`, which runs the rules themselves)
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { has } from './match.mjs';
 
 const DIR = 'docs/evidence/eval';
 const newest = (prefix) => (existsSync(DIR) ? readdirSync(DIR).filter((f) => f.startsWith(prefix) && f.endsWith('.json')).sort().pop() : undefined);
@@ -15,6 +16,11 @@ const card = process.argv[2] || (newest('scorecard-') && `${DIR}/${newest('score
 if (card) {
   const { meta, results } = read(card);
   console.log(`Report card: ${card}\nmodel ${meta.productModel}, judge ${meta.judgeModel}, commit ${meta.commit}, ${meta.label}\n`);
+  // the rule marks are worked out again from the saved replies, so a fault in the marking can be put right without a new run
+  for (const r of results.accuracy || []) if (r.pass !== null) r.pass = has(r.reply, r.anyOf);
+  for (const r of results.long || []) if (r.pass !== null) r.pass = has(r.reply, r.recall);
+  const accepted = new Map(read('tests/fixtures/eval/scorecard.json').faithfulness.map((c) => [c.ask, c.anyOf]));
+  for (const r of results.faithfulness || []) if (r.pass !== null && r.answerable) r.pass = Boolean(r.judge?.pass) && has(r.reply, r.anyOf ?? accepted.get(r.ask) ?? []);
   const names = { tool: 'Tool accuracy (rule)', accuracy: 'Accuracy (rule)', faithfulness: 'Faithfulness (judge + rule)', relevance: 'Relevance (judge)', long: 'Long sessions: recall (rule)' };
   for (const [kind, name] of Object.entries(names)) {
     const rows = results[kind] || [];

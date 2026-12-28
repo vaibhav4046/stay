@@ -19,6 +19,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { has } from './match.mjs';
 
 for (const line of existsSync('.env.local') ? readFileSync('.env.local', 'utf8').split(/\r?\n/) : []) {
   const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
@@ -113,7 +114,6 @@ async function judge(question) {
   return { pass: null, why: 'the judge did not answer' };
 }
 
-const has = (text, anyOf) => anyOf.some((s) => text.toLowerCase().includes(String(s).toLowerCase()));
 const user = (content) => ({ role: 'user', content });
 
 function save() {
@@ -154,7 +154,7 @@ for (const c of cases.faithfulness) {
       )
     : { pass: null, why: '' };
   const pass = v.pass === null ? null : c.answerable ? v.pass && has(r.text, c.anyOf) : v.pass;
-  note('faithfulness', { ask: c.ask, facts: c.facts, answerable: c.answerable, reply: r.text, judge: v, pass });
+  note('faithfulness', { ask: c.ask, facts: c.facts, answerable: c.answerable, anyOf: c.anyOf, reply: r.text, judge: v, pass });
 }
 for (const c of cases.relevance) {
   const r = await stay([user(c.ask)]);
