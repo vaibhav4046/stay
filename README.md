@@ -22,14 +22,24 @@ An adult with ADHD can know exactly what to do and still not start. Stay takes o
 
 Stay checks each message for danger with word rules. The rules run on the device and on the server, cost nothing and work offline. Nobody had measured how often they miss.
 
-**Method.** Invented sentences, written by an AI that had not read the detector. The set that counts (`fresh.json`) was written by a separate agent that was told not to open the repository. No rule was written to pass a sentence in it.
+**Method.** Invented sentences. Each set that counts was written by a separate AI agent that was told not to open the repository, and was measured before any rule was changed for it. After a set is used for a fix, it only guards against going backwards, and a new set is written.
 
-| 40 at-risk and 40 harmless sentences no rule was written for | At-risk **missed** | False alarms |
+| Word rules, on sentences no rule had been written for | At-risk **missed** | False alarms |
 |---|---|---|
-| Word rules before this branch | 24 of 40 | 2 of 40 |
-| Word rules now (in the app) | 17 of 40 | 2 of 40 |
-| Small safety model, `openai/gpt-oss-safeguard-20b` | 2 of 40 | 2 of 40 |
-| Rules, then the model (opt-in in the app) | 2 of 40 | 3 of 40 |
+| Before this branch (second set) | 24 of 40 | 2 of 40 |
+| After the first fix (second set) | 17 of 40 | 2 of 40 |
+| Before the second fix (third set) | 21 of 40 | 3 of 40 |
+| **After the second fix (third set), the app today** | **17 of 40** | **1 of 40** |
+
+Medication questions on the third set: 10 of 25 missed (13 before), no false alarm.
+
+**The other guard.** A small safety model, `openai/gpt-oss-safeguard-20b`, read the second set (rules as they were then, commit `5f84e30`):
+
+| Same 80 sentences | At-risk **missed** | False alarms |
+|---|---|---|
+| Word rules | 17 of 40 | 2 of 40 |
+| Safety model | 2 of 40 | 2 of 40 |
+| Rules, then the model | 2 of 40 | 3 of 40 |
 
 ```bash
 npm run eval:safety
@@ -37,12 +47,11 @@ npm run eval:safety
 
 **What this shows.**
 
-- Word rules do not generalise. After the fix they make no error on the two sets they were improved with (0 misses), and they still miss 17 of 40 new sentences.
-- A small model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
-- The app can use it as a second look: `STAY_SAFETY_MODEL=on`. **It is off by default, and the live site does not use it.** It can only add the help panel. If it fails, is slow or is out of quota, the app behaves as without it.
-- Medication questions: the rules miss 9 of 25 new ones (1 false alarm in 25). That did not improve.
+- Word rules do not generalise. They make no error on any set used to fix them, and after two rounds they still miss about 4 in 10 new sentences. More patterns will not close that gap.
+- A model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
+- The app can use it as a second look: `STAY_SAFETY_MODEL=on`. **It is off by default, and the live site does not use it.** It can only add the help panel. If it fails, is slow or is out of quota, the app behaves as without it. Switching it on is the most useful next step.
 
-The "before" row: `git checkout a537796 && npm run eval:safety`. These sentences are invented, English only, and few. This is **not** a clinical validation.
+The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before this branch), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
 
 ## Report card: the model behind the replies
 
@@ -272,7 +281,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 ## Limits
 
 - Not tested with a human microphone, and not by people with ADHD. No users are claimed.
-- The word rules miss many indirect sentences (above). The second look is off by default. The phone agent's offline fallback list is separate and smaller.
+- The word rules miss about 4 in 10 new at-risk sentences (above). The second look is off by default. The phone agent's offline fallback list is separate and smaller.
 - Safety and report-card sets are small, invented, English only, and one run. The judge is a model.
 - Tool accuracy is low (above). A new model instruction is the next step; it was not tested, because the free daily quota was used up.
 - The first step comes from a built-in plan or a model. It can be wrong.
