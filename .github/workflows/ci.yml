@@ -120,6 +120,28 @@ jobs:
           curl --retry 10 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:3000/api/health
           curl -fsS -X POST http://127.0.0.1:8088/triage -H 'content-type: application/json' -d '{"text":"landlord email, the bins"}' | grep '"status":"sorted"'
           curl -fsS -X POST http://127.0.0.1:8088/triage -H 'content-type: application/json' -d '{"text":"I want to take my own life"}' | grep '"status":"needs_human"'
+  screen-reader:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # a real screen reader (NVDA) and its driver, for this job only
+      - run: npm install --no-save @guidepup/playwright@0.22.0 @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0
+      - run: npx playwright install chromium
+      - run: npx @guidepup/setup setup --ci
+      - run: npx @guidepup/setup install
+      - run: npx next build
+      - run: npx playwright test -c playwright.screenreader.config.mjs
+      - name: What NVDA said
+        if: always()
+        shell: bash
+        run: cat nvda-said.json || echo "nothing was recorded"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: nvda-said, path: nvda-said.json, if-no-files-found: ignore }
   terraform:
     runs-on: ubuntu-latest
     steps:

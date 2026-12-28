@@ -11,4 +11,3 @@
 !db
 # the landing page reads its numbers from these files
 !docs/evidence/**/*.json
-services
