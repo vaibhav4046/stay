@@ -76,7 +76,7 @@ npm run eval:safety
 - A model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
 - The app uses it as a second look, **on by default** when a Groq key is set (`STAY_SAFETY_MODEL=off` switches it off). It reads what the rules let through for a reply, a first step or a brain dump, and can only add the help panel.
 - Its costs: about 0.3 s more before a reply, one more call a message, and a second model that reads the words (the privacy page says so). On the free key used here each model is limited to 100 calls a day. When one is spent, the next of two backup models is asked (not yet graded). When all are spent, Stay's rules and own model still check. `/api/health` shows how often the check was down (per server copy).
-- It does not cover the standard (managed agent) voice, the phone agent or the MCP and A2A routes. It runs on the live site: on 28 December 2026 it raised help for 3 of 5 sentences there that the word rules miss. For the other 2 it is not known whether the model judged them safe or did not answer.
+- It does not cover the standard (managed agent) voice, the phone agent or the MCP and A2A routes. It runs on the live site: on 28 December 2026 it answered all 4 times it was asked about sentences that neither the rules nor Stay's own model catch, and raised help for 3.
 
 The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before 28 December 2026), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
 
