@@ -48,6 +48,8 @@ async function ask(text: string): Promise<boolean> {
     const json = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
     return String(json.choices?.[0]?.message?.content ?? '').trim().toUpperCase().startsWith('RISK');
   } catch {
-    return false; // never log the error: it can carry the person's words
+    // too slow or unreachable: leave a trace to count, never the error itself, which can carry the person's words
+    console.warn('[stay] safety_model_unavailable', { status: 'no_answer' });
+    return false;
   }
 }

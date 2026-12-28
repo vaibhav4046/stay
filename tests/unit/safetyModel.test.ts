@@ -80,6 +80,16 @@ describe('the second look, switched on', () => {
     expect(await modelSeesRisk(INDIRECT)).toBe(true);
   });
 
+  it('leaves a trace when the model does not answer in time, without the words', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    vi.stubEnv('STAY_SAFETY_TIMEOUT_MS', '30');
+    vi.stubGlobal('fetch', vi.fn((_url: string, init: RequestInit) => new Promise<Response>((_resolve, reject) => init.signal?.addEventListener('abort', () => reject(new Error('aborted'))))));
+    await ask(INDIRECT);
+    expect(warn).toHaveBeenCalledWith('[stay] safety_model_unavailable', { status: 'no_answer' });
+    expect(JSON.stringify(warn.mock.calls)).not.toContain('taxes');
+    warn.mockRestore();
+  });
+
   it('words the rules already catch get help at once, with no model call', async () => {
     const fetch = says('SAFE');
     vi.stubGlobal('fetch', fetch);

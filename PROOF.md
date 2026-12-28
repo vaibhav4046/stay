@@ -146,10 +146,27 @@ A second agent reviewed the app changes. It found eight real faults that this pa
 
 A clone of `gap-proof-4` from GitHub at `4ab0bd4`, `npm ci`, then `docker compose up --build`. In this sandbox containers cannot use the network gateway, so the base image was given the gateway certificate outside the repository; no file of the project changed. The `docker` job in CI builds it without that step. A script then followed `DEMO.md` in a browser: 9 of 9 steps passed. No person timed the two minutes.
 
+### Published
+
+`gap-proof-4` was merged into `master` with a merge commit ([pull request 30](https://github.com/vaibhav4046/stay/pull/30), `388b4f9`) on 28 December 2026, at the owner's request. Vercel published it. Checks against https://stay-two-swart.vercel.app after that:
+
+```
+health: {"ok":true, "version":"388b4f9", "configured":{"modelKeys":3,"speechKeys":2}}
+rules, direct words      : safety=crisis
+rules, medication        : safety=medication
+ordinary question        : reply: Paris is the capital of France.
+second look, sentences the rules miss: help on 3 of 5
+24 page checks (12 at 1280 px, 12 at 320 px): console errors, axe, sideways scroll: problems: 0
+```
+
+The page checks left out axe's target-size rule. Voice was not tried on the live site. For the 2 sentences without help, the cause is not known: this session's own quota for that model was used up, and the live logs are not reachable from here. The route now logs `no_answer` when the safety model is too slow, so the logs can tell the two apart from now on.
+
+To undo: revert the merge commit on `master`, or roll back in Vercel.
+
 ### Not run, or not done
 
 - No person with ADHD and no screen reader user has used this build. The test kit (`docs/USER_TEST.md`) has not been run.
-- Kubernetes ran only on a throwaway cluster in CI. Terraform was never applied. Nothing was deployed.
+- Kubernetes ran only on a throwaway cluster in CI. Terraform was never applied. The AWS plan was not deployed. The web app was published by Vercel when `master` changed (below).
 - The report card ran once. The free daily quotas of both models then ran out, so the new tool instruction is in the code but switched off and not measured.
 - Voice was not measured again.
 
