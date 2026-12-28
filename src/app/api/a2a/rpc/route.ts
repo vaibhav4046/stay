@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { tracer } from '@/lib/telemetry/openInference';
 import { PERSONAS, resolvePersona } from '@/lib/voice/personas';
-import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { crisisMessage, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 import { detectCrisisOnServer } from '@/lib/safety/server';
+import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { saidIn, stringsIn } from '@/lib/safety/stringsIn';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
 
@@ -96,7 +97,8 @@ export async function POST(req: NextRequest) {
         // Safety verification gate (never log raw user task text or matched phrases in telemetry)
         const heard = saidIn(params.task_text);
         const crisis = detectCrisisOnServer(heard.find((words) => detectCrisisOnServer(words).triggered) ?? said);
-        if (crisis.triggered) {
+        // what the rules and Stay's own model let through gets the provider's safety model, which can only add the help answer
+        if (crisis.triggered || (safetyModelOn() && (await modelSeesRisk(said)))) {
           tracer.endSpan(rootSpan, { safetyTrigger: 'crisis' });
           return attachGuardHeaders(
             NextResponse.json({
@@ -104,7 +106,7 @@ export async function POST(req: NextRequest) {
               result: {
                 status: 'declined',
                 reason: 'safety_boundary',
-                message: crisis.message,
+                message: crisis.message || crisisMessage(),
                 trace_id: traceId,
               },
               id,

@@ -8,7 +8,8 @@ import { detectCrisisOnServer } from '@/lib/safety/server';
 const TranslateBodySchema = z.object({
   text: z.string().min(1).max(2000),
   sourceLanguage: z.string().max(32).optional(),
-  targetLanguage: z.string().min(2).max(32),
+  // goes into the system prompt: a language tag or a name of one or two words, never a sentence
+  targetLanguage: z.string().max(32).regex(/^(?:[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}|[\p{L}\p{M}]{2,20}(?: [\p{L}\p{M}]{2,20})?)$/iu),
 });
 
 const DICTIONARY_MAP: Record<string, Record<string, string>> = {

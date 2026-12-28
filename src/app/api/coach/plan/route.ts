@@ -12,6 +12,7 @@ import {
 } from '@/lib/coach/strategies';
 import { detectMedicationAdviceRequest, CRISIS_RESOURCES, crisisMessage } from '@/lib/safety/crisis';
 import { detectCrisisOnServer } from '@/lib/safety/server';
+import { safeContext } from '@/lib/safety/clientText';
 import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { compressPromptForTokenEfficiency } from '@/lib/voice/tokenOptimizer';
 import { callLlm, llmHeaders } from '@/lib/llm/provider';
@@ -96,6 +97,7 @@ export async function POST(req: NextRequest) {
   });
 
   const groqModel = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+  const memory = safeContext(input.userMemoryPrompt ?? '');
 
   try {
     const strategyDef = STRATEGY_DEFINITIONS[strategyKey];
@@ -105,7 +107,7 @@ export async function POST(req: NextRequest) {
 Plain words and contractions, no clinical jargon, no lectures. Never open with "I hear you", "I'm right here with you" or "It sounds like".
 Your spoken response must be under 35 words: one tiny physical first step that names the thing it is about, then one short question about a timer. Never repeat the person's own sentence back to them.
 
-${input.userMemoryPrompt ? `${input.userMemoryPrompt}\n\n` : ''}Return ONLY a valid JSON object matching this exact schema:
+${memory ? `${memory}\n\n` : ''}Return ONLY a valid JSON object matching this exact schema:
 {
   "spokenResponse": "string (under 35 words, plain and friendly)",
   "taskText": "string",
