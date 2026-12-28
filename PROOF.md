@@ -100,6 +100,8 @@ $ node scripts/claims-lint.mjs
 claims-lint: clean
 ```
 
+Later on 28 December the owner switched the second look on by default; `tests/unit/safetyModel.test.ts` covers the chat, first-step and brain-dump routes.
+
 The second safety look was also tried through the running app with a real model: three sentences that the rules let through each returned `safety: crisis`.
 
 ### Accessibility

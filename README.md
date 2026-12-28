@@ -64,7 +64,9 @@ npm run eval:safety
 
 - Word rules do not generalise. They make no error on any set used to fix them, and after two rounds they still miss about 4 in 10 new sentences. More patterns will not close that gap.
 - A model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
-- The app can use it as a second look: `STAY_SAFETY_MODEL=on`. **It is off by default, and the live site does not use it.** It can only add the help panel. If it fails, is slow or is out of quota, the app behaves as without it. Switching it on is the most useful next step.
+- The app uses it as a second look, **on by default** on this branch when a Groq key is set (`STAY_SAFETY_MODEL=off` switches it off). It reads what the rules let through for a reply, a first step or a brain dump, and can only add the help panel.
+- Its costs: about 0.3 s more before a reply, one more call a message, and a second model that reads the words (the privacy page says so). On the free key used here it is limited to 100 calls a day: after that, and on any failure, the rules alone apply. A service with real users needs a paid quota.
+- It does not cover the standard (managed agent) voice, the phone agent or the MCP and A2A routes. **The live site runs `master`, so it does not have it.**
 
 The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before this branch), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
 
@@ -126,7 +128,7 @@ flowchart TD
   worklet --> stt["AssemblyAI streaming STT<br/>Universal-3.6 Pro, turn detection"]
   stt -->|"finished turn (text)"| gates["Safety gates first<br/>crisis? medication?"]
   gates -->|"fixed human help / fixed boundary<br/>no model called"| fixed["Fixed reply"]
-  gates -->|"otherwise, and only if switched on"| look["Second look<br/>safety model"]
+  gates -->|"otherwise"| look["Second look<br/>safety model"]
   look -->|"risk"| fixed
   look -->|"no risk"| intent["Intent<br/>question · follow-up · task start · feeling<br/>about Stay · about the screen"]
   gates -->|"otherwise"| intent["Intent<br/>question · follow-up · task start · feeling<br/>about Stay · about the screen"]
@@ -327,7 +329,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 ## Limits
 
 - Not tested with a human microphone, and not by people with ADHD. No users are claimed.
-- The word rules miss about 4 in 10 new at-risk sentences (above). The second look is off by default. The phone agent's offline fallback list is separate and smaller.
+- The word rules miss about 4 in 10 new at-risk sentences (above). The second look needs a key and quota, and does not cover every route. The phone agent's offline fallback list is separate and smaller.
 - Safety and report-card sets are small, invented, English only, and one run. The judge is a model.
 - Tool accuracy is low (above). A new model instruction is the next step; it was not tested, because the free daily quota was used up.
 - The first step comes from a built-in plan or a model. It can be wrong.
@@ -344,7 +346,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 | Decision | Reason | Rejected |
 |---|---|---|
 | Word rules run first, on the device too | They work offline, at once, with no cost, and the person's words go nowhere | A model as the only guard |
-| The safety model is a second look, off by default | It adds recall. It also adds delay, a quota and a second place that reads the words | On for everyone without a decision by the owner |
+| The safety model is a second look, on by default | It catches far more than the rules. The owner accepted the delay, the quota and the second reader | The rules alone |
 | The second look can only add help | A failure of the model must not remove protection | Letting a model overrule the rules |
 | Numbers come from a command | A reader can check them | Numbers typed into the README |
 | Rule marks first, a judge only where needed | A rule gives the same mark twice | A judge for every subject |

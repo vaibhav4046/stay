@@ -60,6 +60,8 @@ Each part has two explanations: for an engineer, and for a five-year-old.
 
 **Engineer.** A regex matches character patterns. A classifier model maps a sentence to a meaning first, so new wording still lands near known danger. It costs delay, quota and a network call, and it can fail. So it runs after the rules, can only add an alarm, and fails back to the rules.
 
+**Engineer, when switched on.** A second reader of people's words is a privacy change, not only a code change: the privacy text changes in the same commit, and a test ties them.
+
 **Five-year-old.** One guard only knows the secret word. The other guard listens to what you mean. We keep both, and if the second guard falls asleep, the first one is still there.
 
 ## 11. Two ways to mark an AI

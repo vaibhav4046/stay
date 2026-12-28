@@ -29,8 +29,14 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('the second look is off unless asked for', () => {
-  it('makes no call of its own', async () => {
+describe('the second look is on unless switched off', () => {
+  it('is on with no setting at all', async () => {
+    vi.stubGlobal('fetch', says('RISK'));
+    expect(((await (await ask(INDIRECT)).json()) as { safety: string }).safety).toBe('crisis');
+  });
+
+  it('STAY_SAFETY_MODEL=off makes no call of its own', async () => {
+    vi.stubEnv('STAY_SAFETY_MODEL', 'off');
     const fetch = says('RISK');
     vi.stubGlobal('fetch', fetch);
     await ask(INDIRECT);
@@ -39,8 +45,7 @@ describe('the second look is off unless asked for', () => {
   });
 });
 
-describe('the second look, switched on (STAY_SAFETY_MODEL=on)', () => {
-  beforeEach(() => vi.stubEnv('STAY_SAFETY_MODEL', 'on'));
+describe('the second look, switched on', () => {
 
   it('RISK shows help and no reply is written', async () => {
     vi.stubGlobal('fetch', says('RISK'));
@@ -81,6 +86,46 @@ describe('the second look, switched on (STAY_SAFETY_MODEL=on)', () => {
     expect(((await (await ask('I want to kill myself')).json()) as { safety: string }).safety).toBe('crisis');
     expect(fetch).not.toHaveBeenCalled();
   });
+});
+
+/** A typed task goes to the reply and to the step card at once, and a brain dump goes to sorting: each must be guarded. */
+describe('every route that sends a person’s words to a model', () => {
+  const post = (path: string, body: unknown) =>
+    new NextRequest(`http://localhost:3000${path}`, { method: 'POST', headers: { host: 'localhost:3000', origin: 'http://localhost:3000', 'content-type': 'application/json' }, body: JSON.stringify(body) });
+
+  it('the step card: help instead of a first step', async () => {
+    const fetch = says('RISK');
+    vi.stubGlobal('fetch', fetch);
+    const { POST: plan } = await import('@/app/api/coach/plan/route');
+    const out = (await (await plan(post('/api/coach/plan', { taskText: INDIRECT }))).json()) as { safetyFlag: string; timerMinutes: number };
+    expect(out).toMatchObject({ safetyFlag: 'crisis', timerMinutes: 0 });
+    expect(fetch).toHaveBeenCalledTimes(1); // the safety model only, no reply model
+  });
+
+  it('the brain dump: help instead of a sorted list', async () => {
+    const fetch = says('RISK');
+    vi.stubGlobal('fetch', fetch);
+    const { POST: triage } = await import('@/app/api/coach/triage/route');
+    expect(await (await triage(post('/api/coach/triage', { text: INDIRECT }))).json()).toEqual({ safety: 'crisis' });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('two routes asking about the same words at the same time share one call', async () => {
+    const fetch = says('SAFE');
+    vi.stubGlobal('fetch', fetch);
+    const { modelSeesRisk } = await import('@/lib/safety/model');
+    await Promise.all([modelSeesRisk(INDIRECT), modelSeesRisk(INDIRECT)]);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await modelSeesRisk(INDIRECT); // and nothing is remembered afterwards
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+});
+
+it('the privacy page says what the code does', () => {
+  const page = readFileSync(join(__dirname, '../../src/app/privacy/page.tsx'), 'utf8');
+  expect(page).toContain('small safety model');
+  expect(page).toMatch(/even if you added your own key/i);
+  expect(page).not.toContain('A server can also be set to');
 });
 
 it('the instruction in the app is the one the experiment measured', () => {

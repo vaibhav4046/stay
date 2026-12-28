@@ -238,7 +238,7 @@ export async function POST(req: NextRequest) {
   if (detectMedicationAdviceRequest(lastUser).triggered) {
     return attachGuardHeaders(NextResponse.json({ safety: 'medication' }), guard);
   }
-  // opt-in: the word rules miss a lot of indirect wording; a small model gets a second look before anything is written
+  // the word rules miss a lot of indirect wording; a small model gets a second look before anything is written (model.ts)
   if (safetyModelOn() && (await modelSeesRisk(lastUser))) {
     return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   }

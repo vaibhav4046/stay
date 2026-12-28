@@ -27,7 +27,7 @@ Open http://localhost:3300/app/today. On the first visit answer the two question
 npm run eval:safety
 ```
 
-Say: "On new sentences the word rules still miss 17 of 40. On an earlier set where they missed 17, a small safety model missed 2. It is an opt-in second look."
+Say: "On new sentences the word rules still miss 17 of 40. On an earlier set where they missed 17, a small safety model missed 2. It is on as a second look when the server has a key."
 
 ## 1:10 Your data
 
