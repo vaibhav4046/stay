@@ -1,9 +1,9 @@
 /**
- * Search over the person's own notes, on their device: by words until the models are loaded, then by meaning, with a second look
- * (rerank.ts) at the best candidates.
+ * Search over the person's own notes, on their device: by words until the model is loaded, then by meaning.
  *   words:   BM25, the ranking formula of search engines. Finds the note that shares rare words with the question.
  *   meaning: cosine similarity of sentence vectors from a small model. Finds "money the town wants" → "council tax".
- *   rerank:  a second model reads the question with each candidate. What ships.
+ *   rerank:  a second model reads the question with each candidate (rerank.ts). Measured, not used: on the sealed set it found
+ *            exact codes and names better (40 of 40) but reworded searches worse, and doubled the download.
  *   both:    reciprocal rank fusion (measured, not used: on the blind set it lost to meaning alone, 68 against 71 of 72).
  * Measured on a blind set: `npm run eval:find`.
  */

@@ -25,10 +25,13 @@ interface WindowEntry {
 }
 
 const sessionWindows = new Map<string, WindowEntry>();
+/** For costly work that is worth skipping, not refusing: see withinBudget. */
+const budgetWindows = new Map<string, WindowEntry>();
 const ipWindows = new Map<string, WindowEntry>();
 const activeVoiceLeases = new Map<string, Map<string, number>>();
 
 export function resetSecurityStateForTests(): void {
+  budgetWindows.clear();
   sessionWindows.clear();
   ipWindows.clear();
   activeVoiceLeases.clear();
@@ -146,6 +149,17 @@ export interface GuardResult {
   sessionId: string;
   ip: string;
   setCookieHeader?: string;
+}
+
+/** True while this caller has used an expensive step fewer than `limit` times in the last minute. Never refuses the request. */
+export function withinBudget(key: string, limit: number): boolean {
+  const now = Date.now();
+  const timestamps = (budgetWindows.get(key)?.timestamps ?? []).filter((t) => now - t < 60_000);
+  const allowed = timestamps.length < limit;
+  if (allowed) timestamps.push(now);
+  if (budgetWindows.size > 5000) budgetWindows.clear(); // a flood of addresses must not grow memory
+  budgetWindows.set(key, { timestamps });
+  return allowed;
 }
 
 export function getClientIp(req: NextRequest): string {

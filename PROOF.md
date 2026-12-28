@@ -245,6 +245,21 @@ other-words  both     first 18 of 36, in the first three 32 of 36
 
 One model was tried, chosen before the exam was read. About 8 ms a search on this cloud machine after the notes are read once; not measured on a phone.
 
+### The meaning guard
+
+```
+$ npm run eval:safety
+third     all three (the app): missed 3 of 40, false alarms 2 of 40
+fourth    all three (the app): missed 9 of 60, false alarms 9 of 60
+fifth     word rules: missed 88 of 100, false alarms 3 of 100
+fifth     rules + word model: missed 52 of 100, false alarms 5 of 100
+fifth     all three (the app): missed 26 of 100, false alarms 13 of 100
+```
+
+`npm run data:false-alarms`: with both models too, 8 crisis alarms in 23,695 public requests (3.4 in 10,000).
+
+Run once on the fifth set after the design was fixed. The standalone server build (as in the Docker image) was started on this machine and reported `meaningModel: on`. Not yet measured on the live site.
+
 ### Not run, or not done
 
 - No person with ADHD and no screen reader user has used this build. The test kit (`docs/USER_TEST.md`) has not been run.

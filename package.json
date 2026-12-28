@@ -34,7 +34,7 @@
     "eval:retrieval": "vitest run tests/unit/retrievalEval.test.ts --silent=false",
     "safety:train": "vitest run --config vitest.safety.config.ts --silent=false",
     "prebuild": "node scripts/search/fetch-model.mjs",
-    "eval:find": "node scripts/search/fetch-model.mjs && vitest run --config vitest.search.config.ts --silent=false"
+    "eval:find": "node scripts/search/fetch-model.mjs --eval && vitest run --config vitest.search.config.ts --silent=false"
   },
   "dependencies": {
     "@huggingface/tokenizers": "0.3.0",

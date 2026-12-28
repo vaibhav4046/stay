@@ -1,5 +1,6 @@
 /**
- * Search on the blind sets: is the right note first, or in the first three? Same ranking and model code as the app.
+ * Search on the blind sets: is the right note first, or in the first three? The app ships 'meaning'; 'hybrid' and 'second look'
+ * were measured and not shipped.
  *   find.json       the first exam (words, meaning, hybrid were compared on it)
  *   find-dev.json   the harder exam used to choose the second look
  *   find-test.json  written with it and only measured: the one to believe
@@ -28,7 +29,7 @@ describe('search on the blind sets', () => {
     ort.env.wasm.numThreads = 1;
     const files = (dir: string) => [readFileSync(`${dir}/model.onnx`), json(`${dir}/tokenizer.json`), json(`${dir}/tokenizer_config.json`)] as const;
     const embed = await createEmbedder(ort, ...files('public/models'));
-    const rerank = await createReranker(ort, ...files('public/models/rerank'));
+    const rerank = await createReranker(ort, ...files('models/rerank'));
     const { people } = JSON.parse(raw.toString()) as { people: Person[] };
     const places: Array<Record<(typeof WAYS)[number], number> & { kind: string }> = [];
     let ms = 0;

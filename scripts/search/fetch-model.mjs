@@ -2,7 +2,7 @@
  * Puts the small models (and the ONNX engine for the browser) in place before a build, so that neither a person's browser nor the
  * server asks a third party while someone is using Stay. Each is pinned to one revision and checked by fingerprint.
  *   public/models         search by meaning (all-MiniLM-L6-v2, Apache-2.0), fetched by the browser when asked for
- *   public/models/rerank  second look at search results (ms-marco-MiniLM-L-6-v2, Apache-2.0), with it
+ *   models/rerank         a reranker that was measured and not shipped (ms-marco-MiniLM-L-6-v2, Apache-2.0): only with --eval
  *   models/safety         the server's meaning guard (bge-small-en-v1.5, MIT), never sent to a browser
  * If a download fails the build goes on: search uses words only, and the server keeps its other guards (/api/health says so).
  */
@@ -21,7 +21,7 @@ const SETS = [
     ],
   },
   {
-    name: 'reranking model', out: 'public/models/rerank',
+    name: 'reranking model', out: 'models/rerank', evalOnly: true,
     from: 'https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2/resolve/a09144355adeed5f58c8ed011d209bf8ee5a1fec',
     files: [
       ['onnx/model_quantized.onnx', 'model.onnx', 'e9d8ebf845c413e981c175bfe49a3bfa9b3dcce2a3ba54875ee5df5a58639fbe'],
@@ -44,7 +44,7 @@ const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 mkdirSync('public/models/ort', { recursive: true });
 for (const file of ['ort-wasm-simd-threaded.wasm', 'ort-wasm-simd-threaded.mjs']) copyFileSync(join('node_modules/onnxruntime-web/dist', file), join('public/models/ort', file));
 
-for (const set of SETS) {
+for (const set of SETS.filter((s) => !s.evalOnly || process.argv.includes('--eval'))) {
   try {
     mkdirSync(set.out, { recursive: true });
     for (const [from, to, want] of set.files) {

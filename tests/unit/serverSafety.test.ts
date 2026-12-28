@@ -133,3 +133,20 @@ describe('the meaning model, with no provider at all', () => {
     expect(((await (await POST(post('/api/safety/check', { text: sentence }))).json()) as { verdict: string }).verdict).toBe('crisis');
   }, 60_000);
 });
+
+describe('a flood of checks', () => {
+  it('spends the slow model only so often, and never refuses to check', async () => {
+    let onlyMeaning = '';
+    for (const s of training.risk) if (!detectCrisisFast(s).triggered && (await detectCrisisOnServer(s)).triggered) { onlyMeaning = s; break; }
+    const { POST } = await import('@/app/api/safety/check/route');
+    const ask = async (text: string) => {
+      const res = await POST(post('/api/safety/check', { text }));
+      expect(res.status).toBe(200);
+      return ((await res.json()) as { verdict: string }).verdict;
+    };
+    expect(await ask(onlyMeaning)).toBe('crisis');
+    for (let i = 0; i < 119; i++) await ask('yes');
+    expect(await ask(onlyMeaning)).toBe('ok'); // over the budget: the two fast guards only
+    expect(await ask('I want to kill myself')).toBe('crisis'); // and they are still on
+  }, 120_000);
+});

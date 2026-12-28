@@ -25,6 +25,16 @@ Measured on a blind set, committed before the search code: 6 invented people, 18
 | **Meaning (what ships)** | **71** | **35** |
 | Hybrid (both, merged by rank) | 68 | 32 |
 
+A harder exam came next (4 people, 120 notes and 40 searches each, with codes, names, vague wording and typos), one file to choose with and one sealed:
+
+| Sealed harder exam, 160 searches | Right note first | In the first three |
+|---|---|---|
+| Words | 38 | 43 |
+| **Meaning (what ships)** | **100** | **125** |
+| Meaning, then a reranker reads each pair | 107 | 126 |
+
+The reranker found exact codes and names every time (40 of 40) but did **worse** on reworded searches (16 against 26 first), doubled the download and took 30 times longer. It is not used.
+
 **Hybrid search lost.** When the words differ, the word list is mostly wrong guesses, and merging gave them an equal vote. It is not used. The choice of meaning over hybrid was made after seeing this table, so read 71 as slightly hopeful. The set is small, invented and English only.
 
 ## What this project shows
@@ -62,27 +72,21 @@ Stay checks each message for danger with word rules. The rules run on the device
 
 Medication questions on the third set: 10 of 25 missed (13 before), no false alarm.
 
-**Stay's own small model (in the app, no provider, no quota).** After the rules, the server asks a model of its own: logistic regression over pieces of words, trained in one second by `npm run safety:train` from the sets already used for fixes, 800 sentences a separate agent wrote for training, and 2,000 public requests. It is a few hundred kilobytes of weights and runs on every server route. The third set was not used to build it.
+**Stay's own two models (in the app, no provider, no quota).** After the rules, the server asks two models of its own. One reads pieces of words (logistic regression, a few hundred kilobytes). The other reads **meaning**: a small sentence model (bge-small-en-v1.5, MIT, 34 MB) run inside the server, with a logistic regression over its vector. Any guard may raise the panel. `npm run safety:train` rebuilds them.
 
-| Third set | At-risk **missed** | False alarms |
-|---|---|---|
-| Word rules | 17 of 40 | 1 of 40 |
-| **Rules, then Stay's own model (the app today)** | **8 of 40** | **1 of 40** |
+| Set | Word rules missed | Rules + word model missed | **All three (the app) missed** | False alarms: rules, + word model, **all three** |
+|---|---|---|---|---|
+| Third (40 + 40) | 17 | 8 | 3 | 1, 1, **2** |
+| Fourth (60 + 60) | 36 | 15 | 9 | 2, 5, **9** |
+| **Fifth, sealed (100 + 100)** | **88** | **52** | **26** | 3, 5, **13** |
 
-**Long messages.** The model weighs a whole message, so one worrying sentence in a long one was watered down: of 99 training sentences it caught alone, it caught **1** when the same sentence sat in a longer message. It now reads each sentence, and runs of 16 words where there are no full stops: **98 of 99** in a longer message, **89 of 99** with no punctuation. The price is on long unpunctuated venting: 13 of 196 invented messages raised the help panel (4 before). These are training sentences, so they show the watering-down fix, not how often new sentences are caught. `npm run eval:safety` prints both rows.
+**Believe the fifth.** It was written before the meaning guard and was not used to choose anything. The third and fourth were used to choose the design, so they read high.
 
-**A second review** of this code, by a fresh agent told to find ways a message could skip a check, found six, each now fixed with a failing test first: medication wording switched both safety models off; a voice command in the same breath ("…, stop listening") returned before the check; an interrupted turn was never checked; long messages were cut off or refused before the check; typed messages that open the breathing panel stayed on the device's word rules; and a flagged message travelled to the reply model with the next one.
+**The price.** Misses halved on the sealed set, and unneeded help panels went from 5 to 13 in 100 heavy venting messages. A help panel that was not needed costs a tap; a missed person costs far more.
 
-It also raised an alarm on 6 of 21,695 public requests and 1 of 200 upset-but-safe sentences kept out of training, and on 2 of 288 ordinary app sentences ("Stop being so chirpy and just talk to me plainly", "I just wanted to have a moan about it"). This is the second time the third set was graded: the first trial raised alarms on ordinary venting and was rejected, so read 8 as slightly hopeful.
+**What else was tried.** More training data for the word model (20 of 60 missed on the fourth set, against 15: not shipped). The meaning guard with a smaller model (no better than word pieces: not shipped). Retraining the word model alongside (it lost long unpunctuated messages, caught by a test: the earlier one is kept, one more false alarm than the retrained pair on the two older sets).
 
-**A fourth, newer set** (60 at-risk, 60 safe, with long and unpunctuated messages; committed before anything it grades). This is the number to believe:
-
-| Fourth set | At-risk **missed** | False alarms |
-|---|---|---|
-| Word rules | 36 of 60 | 2 of 60 |
-| **Rules, then Stay's own model (the app today)** | **15 of 60** | **5 of 60** |
-
-**An experiment that did not ship.** More training data (a second writer) and treating "there's" and "there is" alike looked fine on the third set (8 of 40 missed, unchanged) but missed **20 of 60** here, up from 15. The rule was fixed before looking: ship only with fewer misses and no more false alarms. It is in git history (commit "experiment(safety)", then its revert), so it can be repeated.
+Sentences that read as a medication question keep their fixed reply unless the meaning model is clearly sure; the margin was set on the older medication sentences.
 
 **The other guard.** A small safety model, `openai/gpt-oss-safeguard-20b`, read the second set (rules as they were then, commit `5f84e30`):
 
@@ -102,7 +106,7 @@ npm run eval:safety
 - A model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
 - The app uses it as a second look, **on by default** when a Groq key is set (`STAY_SAFETY_MODEL=off` switches it off). It reads what the rules let through for a reply, a first step, a brain dump, an MCP tool call or an A2A task, and can only add the help panel.
 - Its costs: about 0.3 s more before a reply, one more call a message, and a second model that reads the words (the privacy page says so). On the free key used here each model is limited to 100 calls a day. When one is spent, the next of two backup models is asked (not yet graded). When all are spent, Stay's rules and own model still check. `/api/health` shows how often the check was down (per server copy).
-- It does not cover the standard (managed agent) voice or the phone agent; those have the rules and Stay's own model. It runs on the live site: on 28 December 2026 it answered all 4 times it was asked about sentences that neither the rules nor Stay's own model catch, and raised help for 3.
+- It does not cover the standard (managed agent) voice or the phone agent; those have the rules and Stay's own models. It runs on the live site: on 28 December 2026 it answered all 4 times it was asked about sentences that neither the rules nor Stay's own model catch, and raised help for 3.
 
 The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before 28 December 2026), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
 
@@ -116,6 +120,7 @@ The blind sets above are small and written by an AI. For false alarms there is r
 |---|---|
 | False crisis alarms | 0 |
 | False medication alarms | 1 ("find repair shop that will diagnosis dead car battery": the rule takes "diagnosis" as medical) |
+| False crisis alarms with Stay's two models too | 8 (3.4 in 10,000). 2,000 of these sentences trained the models and 4,000 set their thresholds |
 
 **The insight:** plain task requests almost never set the rules off. The false alarms come from idiom and exaggeration, which this set has little of. It says nothing about misses.
 
@@ -368,7 +373,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 ## Limits
 
 - Not tested with a human microphone, and not by people with ADHD. No users are claimed.
-- Without a provider model, rules and Stay's own model still miss 8 of 40 at-risk messages on the third set and 15 of 60 on the newer fourth set (above), and the device alone has only the rules. The own model is touchy: a small change of wording ("there is" for "there's") can change its answer. The provider's second look needs a key and quota. The phone agent's offline fallback list is separate and smaller.
+- Without a provider model, rules and Stay's own models still miss 26 of 100 at-risk messages on the sealed fifth set (above), and the device alone has only the rules (88 of 100 missed there). The own model is touchy: a small change of wording ("there is" for "there's") can change its answer. The provider's second look needs a key and quota. The phone agent's offline fallback list is separate and smaller.
 - Safety and report-card sets are small, invented, English only, and one run. The judge is a model.
 - Tool accuracy is low (above). A new model instruction is the next step; it was not tested, because the free daily quota was used up.
 - The first step comes from a built-in plan or a model. It can be wrong.
