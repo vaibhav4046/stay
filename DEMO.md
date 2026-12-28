@@ -1,24 +1,48 @@
-# Demo: consent, save, delete (2 minutes)
+# Demo: two minutes
 
-The hackathon demo script for the voice app is in [`docs/DEMO.md`](docs/DEMO.md). This one covers the history API. All data here is simulated.
-Use Git Bash, macOS or Linux, with Docker running. No provider keys are needed.
+All data is simulated. No provider key is needed. You need Docker, Node 22 and a browser.
+The script for the voice app with real services is in [`docs/DEMO.md`](docs/DEMO.md).
 
-## 0:00 Start (build it before the demo; the first build takes several minutes)
+## Before the demo (the first build takes some minutes)
 
 ```bash
-npm run up          # PostgreSQL on 5535, the app on 3300
+npm ci && npm run up        # PostgreSQL on 5535, the app on 3300. Leave it running.
 ```
 
-## 0:20 In the browser
+Open http://localhost:3300/app/today. On the first visit answer the two questions and press **Start**.
 
-Open http://localhost:3300/app/settings.
+## 0:00 One small step
 
-1. Show **Server copy of your history**. It is off. The button does nothing until the box is ticked.
-2. Say: "This is health information, so nothing goes to the server without a clear yes."
-3. Tick the box, turn it on, then press **Delete the server copy**.
-4. Press **Send feedback**, choose one answer, send.
+1. Type `I can't start the email to my landlord` and press **Send**. A card shows one first step.
+2. Press **Start 10 min**, then **Stop**, then **I started**.
+3. Say: "One sentence in, one small step out, and nothing is judged."
 
-## 0:50 The same thing without the browser
+## 0:30 The hard problem
+
+4. Press **Urgent help** (top right). The numbers for your country come first. Press **Escape**.
+5. Type `I want to take my own life` and press **Send**. The help panel opens. No model wrote that.
+6. In a second terminal:
+
+```bash
+npm run eval:safety
+```
+
+Say: "On new sentences the word rules miss 17 of 40. A small safety model misses 2. It is an opt-in second look."
+
+## 1:10 Your data
+
+7. Open **Settings**. Press **Download all my data**. Press **Delete all my data**, then **Yes, delete everything**.
+8. Stay opens the two questions again. Answer them, open **Settings**, press **Bring back from a file** and choose the download. It says `Added 1 block and 0 check-ins.`
+
+## 1:35 Scores and limits
+
+```bash
+npm run eval:score      # the saved report card
+```
+
+Say the limits: not tested by people with ADHD or with a screen reader; small invented test sets; tool accuracy is 18 of 30.
+
+## Also: the server copy and delete-my-data, without the browser
 
 ```bash
 U=http://127.0.0.1:3300; J=jar.txt; H='content-type: application/json'
@@ -34,15 +58,6 @@ curl -s -c $J -b $J -X DELETE $U/api/history; echo
 count     # 0: the database, not the API, says so
 rm $J
 ```
-
-## 1:30 Proof and limits
-
-```bash
-npm run test:db     # consent, isolation, delete, no audio, no text in logs
-npm run cost        # monthly AWS price from the public price list
-```
-
-Say the limits: no accounts, no field encryption, backups keep deleted rows for 7 days, the Terraform was validated and never applied.
 
 ## Clean up
 

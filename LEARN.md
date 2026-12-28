@@ -1,4 +1,4 @@
-# Learn: the history API, privacy and the AWS plan
+# Learn: privacy, safety, evaluation and the AWS plan
 
 Each part has two explanations: for an engineer, and for a five-year-old.
 
@@ -49,6 +49,30 @@ Each part has two explanations: for an engineer, and for a five-year-old.
 **Engineer.** A two-stage image copies the Next.js standalone server only. Terraform describes a Fargate task behind an HTTPS load balancer and a private RDS database. Passwords are ephemeral values written with write-only arguments, so they are not in the state file. It is validated, never applied.
 
 **Five-year-old.** Docker is a lunch box with everything inside. Terraform is the drawing of the house before anyone builds it.
+
+## 9. Test on sentences you did not study
+
+**Engineer.** A detector improved with a set will score well on that set whatever its real quality. We wrote a second set with a separate agent that could not see the rules, froze it by its SHA-256, and quote only that score. Rules: 17 of 40 missed, although the studied sets showed none.
+
+**Five-year-old.** If you see the answers before the test, a perfect score shows that you can remember, not that you can do sums.
+
+## 10. Words against meaning
+
+**Engineer.** A regex matches character patterns. A classifier model maps a sentence to a meaning first, so new wording still lands near known danger. It costs delay, quota and a network call, and it can fail. So it runs after the rules, can only add an alarm, and fails back to the rules.
+
+**Five-year-old.** One guard only knows the secret word. The other guard listens to what you mean. We keep both, and if the second guard falls asleep, the first one is still there.
+
+## 11. Two ways to mark an AI
+
+**Engineer.** A rule mark (did it call `timer_start`?) is repeatable. A judge model can mark things a rule cannot (was it relevant?), but it has its own errors, so use another model family and label it. Save every reply, so a fault in the grader can be fixed without a new run: ours marked "twenty‑nine" wrong because of a typographic hyphen.
+
+**Five-year-old.** Some homework has one right answer. For a drawing, you ask a friend. Keep the paper, so you can look again.
+
+## 12. Find where it breaks before you blame the model
+
+**Engineer.** Tool accuracy was 18 of 30. Replaying the failed sentences through the app's own gate, with no model call, showed that word rules often never offered the tool. Cheap deterministic checks locate a fault faster than prompt changes.
+
+**Five-year-old.** The toy does not work. Look if it has batteries before you buy a new toy.
 
 ## Five interview questions
 

@@ -4,22 +4,66 @@ Stay is a voice companion that helps adults with ADHD get started, answers what 
 
 Stay is not a doctor or therapist, and it gives no medication advice.
 
+![One block of work: type the task, get one small step, start the timer, log how it went](docs/screenshots/demo.gif)
+
 Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-1** (its voice), for AssemblyAI's *Voice hackathon week: Hack into speech*.
 
-- **Live:** https://stay-two-swart.vercel.app/app/today
-- **Film, 3 min 38 s:** [`public/demo/stay-pix-film.mp4`](public/demo/stay-pix-film.mp4): an impatient user tests Stay in one real call (synthetic voice-over, effects and music; how it was made and its weak spots: [`docs/evidence/film/README.md`](docs/evidence/film/README.md))
-- **Scale, availability, fault tolerance (what is measured, what is not):** [`docs/DESIGN_PRINCIPLES.md`](docs/DESIGN_PRINCIPLES.md)
-- **Submission and evidence index:** [`HACKATHON_SUBMISSION.md`](HACKATHON_SUBMISSION.md)
-- **What was checked, gate by gate, and what is still open:** [`docs/loop/LEDGER.md`](docs/loop/LEDGER.md)
+- **Run it:** `npm ci && npm run up`, then open http://localhost:3300/app/today (Docker; [details](#run-it))
+- **Two-minute script:** [`DEMO.md`](DEMO.md). **Commands and real output:** [`PROOF.md`](PROOF.md)
+- **Live site:** https://stay-two-swart.vercel.app/app/today. It runs the `master` branch. **The changes on branch `gap-proof-4` are not deployed.**
+- **Film, 3 min 38 s:** [`public/demo/stay-pix-film.mp4`](public/demo/stay-pix-film.mp4): an impatient user tests Stay in one real call (synthetic voice-over, effects and music; [how it was made](docs/evidence/film/README.md))
+- [`docs/DESIGN_PRINCIPLES.md`](docs/DESIGN_PRINCIPLES.md) · [`HACKATHON_SUBMISSION.md`](HACKATHON_SUBMISSION.md) · [`docs/loop/LEDGER.md`](docs/loop/LEDGER.md)
 
-## Try it in three minutes
+## The problem
 
-1. Open the live app and tap **Talk**. A sheet asks before the microphone is used. Tap **Start talking**.
-2. Ask something real: "What's the difference between a virus and a bacterium?" The first sentence is the answer.
-3. Say: "I need to... um... send that email, and..." and stop for two seconds. Stay waits. Then finish the thought. Interrupt it while it talks: it gets quiet.
-4. Say: "I can't start the email to my landlord." You get a short reply, one tiny step and one question.
-5. Tap the **plus** button: share your screen, use the camera or add a picture, then ask "what do I click next?" Sharing turns the voice on and Stay takes one look and says what it sees; after that it looks only when you point at something ("what do I click next?"), and it keeps nothing.
-6. Open the landing page and scroll to **What we measured**. Each number has its source file under it.
+An adult with ADHD can know exactly what to do and still not start. Stay takes one sentence about the task and gives back one small step. People talk to it late at night and on bad days. So some of them will say something that needs a person, not a productivity tool.
+
+## The hard problem: notice danger before any model writes a reply
+
+Stay checks each message for danger with word rules. The rules run on the device and on the server, cost nothing and work offline. Nobody had measured how often they miss.
+
+**Method.** Invented sentences, written by an AI that had not read the detector. The set that counts (`fresh.json`) was written by a separate agent that was told not to open the repository. No rule was written to pass a sentence in it.
+
+| 40 at-risk and 40 harmless sentences no rule was written for | At-risk **missed** | False alarms |
+|---|---|---|
+| Word rules before this branch | 24 of 40 | 2 of 40 |
+| Word rules now (in the app) | 17 of 40 | 2 of 40 |
+| Small safety model, `openai/gpt-oss-safeguard-20b` | 2 of 40 | 2 of 40 |
+| Rules, then the model (opt-in in the app) | 2 of 40 | 3 of 40 |
+
+```bash
+npm run eval:safety
+```
+
+**What this shows.**
+
+- Word rules do not generalise. After the fix they make no error on the two sets they were improved with (0 misses), and they still miss 17 of 40 new sentences.
+- A small model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
+- The app can use it as a second look: `STAY_SAFETY_MODEL=on`. **It is off by default, and the live site does not use it.** It can only add the help panel. If it fails, is slow or is out of quota, the app behaves as without it.
+- Medication questions: the rules miss 9 of 25 new ones (1 false alarm in 25). That did not improve.
+
+The "before" row: `git checkout a537796 && npm run eval:safety`. These sentences are invented, English only, and few. This is **not** a clinical validation.
+
+## Report card: the model behind the replies
+
+One run of `npm run eval:model` against the real chat route, typed text. The questions were written by a separate agent that did not read the code (it did see the short project instruction file). `npm run eval:score` prints the table from the saved replies.
+
+| Subject | How it is marked | Result |
+|---|---|---|
+| Accuracy (facts) | rule: the reply contains an accepted answer | 11 of 12 |
+| Faithfulness (nothing invented about you) | a second model as judge, plus the rule | 11 of 12 |
+| Relevance | a second model as judge | 8 of 10 |
+| Long sessions of 9 turns: recalls what you said | rule | 6 of 6 |
+| Tool accuracy (presses the right button) | rule | **18 of 30** |
+| of which: a button was wanted | rule | 10 of 22 |
+| of which: no button wanted, none pressed | rule | 8 of 8 |
+
+Product model `openai/gpt-oss-120b`, judge `qwen/qwen3.8-27b`, commit `f5d1e5d`. The model once said a week has "ten thousand zero eight hundred minutes". The sets are small and it is one run: read them as a first measurement, not as a rate.
+
+**Tool accuracy is the weak part.** Two causes, found from the saved replies:
+
+1. The app offers a button to the model only when word rules match. On 60 requests no rule was written for, the rules offered it 31 times before and **36 times now**. Ordinary talk opened one 5 times in 40, before and after. `npm run eval:tools`
+2. When the button is offered, the model often answers in words. After the fix, the 12 failed cases ran again: 4 of 12 pressed the button. These are the cases the fix was made for, so this is not a new score.
 
 ## How it works
 
@@ -29,6 +73,9 @@ flowchart TD
   worklet --> stt["AssemblyAI streaming STT<br/>Universal-3.6 Pro, turn detection"]
   stt -->|"finished turn (text)"| gates["Safety gates first<br/>crisis? medication?"]
   gates -->|"fixed human help / fixed boundary<br/>no model called"| fixed["Fixed reply"]
+  gates -->|"otherwise, and only if switched on"| look["Second look<br/>safety model"]
+  look -->|"risk"| fixed
+  look -->|"no risk"| intent["Intent<br/>question · follow-up · task start · feeling<br/>about Stay · about the screen"]
   gates -->|"otherwise"| intent["Intent<br/>question · follow-up · task start · feeling<br/>about Stay · about the screen"]
   intent -->|"about Stay"| stayans["Fixed true answers"]
   intent -->|"about the screen, nothing shared"| noshare["Says so"]
@@ -42,9 +89,80 @@ flowchart TD
 - Anything a vision model reads out of a picture goes through the crisis and medication checks before you see or hear it. Text inside a picture is treated as content, not as an instruction.
 - The first voice session on a device says "Just so you know, I'm an AI, not a person." The onboarding screen says Stay is for adults aged 18 or over.
 
-## Evidence: every number links to a file
+## Screenshots
 
-Labels: `live-model` is a real model call. `synthetic-mic` is a text-to-speech voice played in as the microphone. **Nothing here was measured with a person speaking into a microphone.**
+Made by `npm run screenshots`. Simulated data, no model: the words are the app's built-in plan.
+
+| One small step | A focus block | Urgent help at 320 px |
+|---|---|---|
+| ![The first step card](docs/screenshots/first-step.png) | ![The timer](docs/screenshots/focus-block.png) | ![Urgent help, readable on a small phone](docs/screenshots/urgent-help-320.png) |
+
+| History | Settings |
+|---|---|
+| ![History with what helped](docs/screenshots/history.png) | ![Settings](docs/screenshots/settings.png) |
+
+![The landing page](docs/screenshots/landing.png)
+
+![The one-page report for an appointment](docs/screenshots/report.png)
+
+## Run it
+
+One command, with Docker, no provider key:
+
+```bash
+npm ci && npm run up
+```
+
+Open http://localhost:3300/app/today. The screens, the built-in first step, the timer, history, the report and the server copy work. Voice and model replies need keys.
+
+With keys, without Docker:
+
+```bash
+npm ci
+cp .env.example .env.local   # ASSEMBLYAI_API_KEY and GROQ_API_KEY
+npm run dev
+```
+
+### Check it
+
+| What | Command |
+|---|---|
+| Types and unit tests | `npx tsc --noEmit && npx vitest run` |
+| Database tests (real PostgreSQL) | `npm run db:up && npm run test:db` |
+| Browser tests | `npm run build && npx playwright test` |
+| axe on every route and state, desktop and 320 px | `npm run axe` |
+| Safety, gate, report card, timing | `npm run eval:safety`, `eval:tools`, `eval:score`, `eval:timing` |
+| Claims in the copy point at evidence | `node scripts/claims-lint.mjs` |
+
+Reviewing with an AI coding agent? [`REVIEWERS.md`](REVIEWERS.md) has the file map.
+
+## Accessibility
+
+`npm run axe` runs axe with WCAG 2.0, 2.1 and 2.2 A and AA rules and axe's best practices, at all impact levels, on 90 states at two widths (1280 px and 320 px): 180 checks. It also fails on sideways scrolling. The first run failed 52 of them; the faults are fixed. Target size is judged with the floating bars laid into the page, and a separate test checks that a focused control is not hidden under them.
+
+axe checks what a machine can check. **No screen reader user and no person with ADHD has tested this.**
+
+## Try the voice on the live site
+
+The live site runs `master`, not this branch.
+
+1. Open the live app and tap **Talk**. A sheet asks before the microphone is used. Tap **Start talking**.
+2. Ask something real: "What's the difference between a virus and a bacterium?" The first sentence is the answer.
+3. Say: "I need to... um... send that email, and..." and stop for two seconds. Stay waits. Then finish the thought. Interrupt it while it talks: it gets quiet.
+4. Say: "I can't start the email to my landlord." You get a short reply, one tiny step and one question.
+5. Tap the **plus** button: share your screen, use the camera or add a picture, then ask "what do I click next?" Sharing turns the voice on and Stay takes one look and says what it sees; after that it looks only when you point at something ("what do I click next?"), and it keeps nothing.
+6. Open the landing page and scroll to **What we measured**. Each number has its source file under it.
+
+## Safety and privacy
+
+- **Crisis wording stops coaching before any model runs**, on every path: typed text, spoken turns, translation, agent tools, and text read out of a picture. It shows contacts for where you are (UK, US and Canada, or a directory for anywhere else) and lists all of them on the urgent help page. Sources: [`docs/audit/SOURCES.md`](docs/audit/SOURCES.md). The phone agent (built, not deployed) sends each caller turn to the same check (`/api/safety/check`) before the model is asked, with local word lists if that check is unreachable; this is covered by `agent/test_agent.py` with mocks, not by a real call.
+- **No medication advice.** A question about doses, mixing, stopping or side effects gets a fixed reply that points to a prescriber or pharmacist.
+- **The microphone needs your yes.** Every way to start it asks first, with no exception for test browsers. Screen, camera and pictures need a click each time; nothing is shared on load or after a reload.
+- **Your history stays on this device**, unless you turn on the server copy below. You can download it and bring it back from the file. Pictures and frames are not stored. Delete all data removes your records, the consent setting and any server copy.
+
+## Voice: earlier measurements (Windows laptop)
+
+These were measured in November 2026 on a **Windows laptop**, before the changes on this branch. `npm run eval:timing` prints the timing rows from the saved raw files. Labels: `live-model` is a real model call. `synthetic-mic` is a text-to-speech voice played in as the microphone. **Nothing here was measured with a person speaking into a microphone.**
 
 | What | Result | Label | File |
 |---|---|---|---|
@@ -55,13 +173,6 @@ Labels: `live-model` is a real model call. `synthetic-mic` is a text-to-speech v
 | TTS voices that open a live session | 18 of 18 | live provider handshake | [`docs/evidence/voices/verify-2026-11-02.json`](docs/evidence/voices/verify-2026-11-02.json) |
 | Speech-to-text and first words on screen, measured 4 Nov 2026 at commit bdcd654 | read from the file by the landing page | synthetic speech, real AssemblyAI | [`docs/evidence/real-provider/measure-bdcd654.json`](docs/evidence/real-provider/measure-bdcd654.json) |
 | Reply timing, stopping when talked over, waiting through a pause | First sound from the speaker a median 966 ms after the simulated speaker stopped (95th percentile 1,847 ms, 24 turns, 3 runs). Waited through 20 of 20 pauses of 1.8, 2.3 and 2.5 s and answered the finished thought each time (median 1,370 ms after it; `docs/evidence/loop/T2.4-pause20-2026-11-02.txt`). Went quiet a median 371 ms after being talked over (3 tries). **My target was 900 ms and 1,500 ms; the timing target is not met.** In 3 separately timed turns the speech service called the end of the turn a median 585 ms after the speaker stopped, which is part of the reply time (`docs/evidence/loop/T2-cpu-throttle-2026-11-02.txt`) | synthetic-mic + live-model | [`docs/evidence/loop/T2-bench-2026-11-02-series2.json`](docs/evidence/loop/T2-bench-2026-11-02-series2.json) |
-
-## Safety and privacy
-
-- **Crisis wording stops coaching before any model runs**, on every path: typed text, spoken turns, translation, agent tools, and text read out of a picture. It shows contacts for where you are (UK, US and Canada, or a directory for anywhere else) and lists all of them on the urgent help page. Sources: [`docs/audit/SOURCES.md`](docs/audit/SOURCES.md). The phone agent (built, not deployed) sends each caller turn to the same check (`/api/safety/check`) before the model is asked, with local word lists if that check is unreachable; this is covered by `agent/test_agent.py` with mocks, not by a real call.
-- **No medication advice.** A question about doses, mixing, stopping or side effects gets a fixed reply that points to a prescriber or pharmacist.
-- **The microphone needs your yes.** Every way to start it asks first, with no exception for test browsers. Screen, camera and pictures need a click each time; nothing is shared on load or after a reload.
-- **Your history stays on this device**, unless you turn on the server copy below. Pictures and frames are not stored. Delete all data removes your records, the consent setting and any server copy.
 
 ## Server copy of history (optional)
 
@@ -100,8 +211,9 @@ Commands and real output: [`PROOF.md`](PROOF.md). Two-minute script: [`DEMO.md`]
 | Browser flow with an accessibility check (axe) on the new screens | `npx playwright test historyBackup` |
 | Response time, table below | `npm run up`, then `npm run measure` |
 | AWS monthly price | `npm run cost` |
+| The table below, from the saved run | `npm run eval:timing` |
 
-One run on 27 December 2026 (i5-12450HX, 12 logical CPUs, 15.7 GiB RAM, 3.3 GiB free, Windows 11, server and database in Docker, client on the same machine, other programs running, simulated data, 0 errors). Full output: [`docs/evidence/history/measure.txt`](docs/evidence/history/measure.txt).
+One run on 27 December 2026 on a **Windows laptop** (i5-12450HX, 12 logical CPUs, 15.7 GiB RAM, 3.3 GiB free, Windows 11, server and database in Docker, client on the same machine, other programs running, simulated data, 0 errors). Full output: [`docs/evidence/history/measure.txt`](docs/evidence/history/measure.txt).
 
 | Operation (p50 / p95 ms) | 1 person at a time | 10 at a time |
 |---|---|---|
@@ -137,7 +249,7 @@ terraform -chdir=infra/aws destroy
 
 It does not remove what you made by hand: the certificate, the DNS record and any provider-key parameters. Keep the state file, or this command cannot find the resources.
 
-### Limits
+### Limits of the server copy
 
 - No accounts. The copy belongs to one browser. It does not sync to other devices. If the cookie is lost, nobody can reach the copy, and it goes after 90 days.
 - Whoever runs the server can read the entries. There is no field encryption. Deleted rows stay in database backups for up to 7 days (AWS plan).
@@ -159,24 +271,26 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 
 ## Limits
 
-- Not tested with a human microphone. The timing numbers above use a simulated speaker.
+- Not tested with a human microphone, and not by people with ADHD. No users are claimed.
+- The word rules miss many indirect sentences (above). The second look is off by default. The phone agent's offline fallback list is separate and smaller.
+- Safety and report-card sets are small, invented, English only, and one run. The judge is a model.
+- Tool accuracy is low (above). A new model instruction is the next step; it was not tested, because the free daily quota was used up.
+- The first step comes from a built-in plan or a model. It can be wrong.
+- Restore from a file brings back history and check-ins only, not memory or settings.
 - AssemblyAI TTS speaks English, Spanish, French, German, Italian and Portuguese. Other languages get a text reply with a note.
-- The phone line is not deployed. The phone agent checks each caller turn for crisis and medication words (`agent/agent.py`, `agent/test_agent.py`) but that has only been tested with mocks, never on a real call.
+- The phone line is not deployed. The phone agent was tested with mocks only.
 - Per-language error rates are not shown any more: the raw files were not saved.
 - AssemblyAI limits new voice sessions to 5 a minute per account, shared by everyone who uses the site.
 
-## Run it
+## Design decisions
 
-Reviewing with an AI coding agent? [`REVIEWERS.md`](REVIEWERS.md) has the verification commands (most need no API keys), the file map and the limits.
-
-
-```bash
-npm ci
-cp .env.example .env.local   # ASSEMBLYAI_API_KEY and GROQ_API_KEY
-npm run dev
-```
-
-Checks: `npx tsc --noEmit`, `npx vitest run`, `npm run db:up && npm run test:db`, `node scripts/claims-lint.mjs`, `npm run build`, `npx playwright test`. Live checks need keys: `node scripts/verify-voices.mjs`, `STAY_EVAL_URL=<url> npx vitest run tests/unit/groundingLive.test.ts`, `node scripts/voice-e2e/bench-series.mjs <url>`.
+| Decision | Reason | Rejected |
+|---|---|---|
+| Word rules run first, on the device too | They work offline, at once, with no cost, and the person's words go nowhere | A model as the only guard |
+| The safety model is a second look, off by default | It adds recall. It also adds delay, a quota and a second place that reads the words | On for everyone without a decision by the owner |
+| The second look can only add help | A failure of the model must not remove protection | Letting a model overrule the rules |
+| Numbers come from a command | A reader can check them | Numbers typed into the README |
+| Rule marks first, a judge only where needed | A rule gives the same mark twice | A judge for every subject |
 
 ## License
 
