@@ -195,6 +195,16 @@ long      as the app reads it: risk inside a longer message 98 of 99, with no pu
 
 The first version of the own model was published reading whole messages only. The window size and margin were chosen on these training sentences, not on the third set, whose score did not change (8 missed, 1 false alarm).
 
+### Fourth set, and an experiment that did not ship
+
+```
+$ npm run eval:safety
+fourth    word rules: missed 36 of 60, false alarms 2 of 60
+fourth    rules + own model: missed 15 of 60, false alarms 5 of 60
+$ git checkout bca69b4 && npm run eval:safety      # the experiment
+fourth    rules + own model: missed 20 of 60, false alarms 5 of 60
+```
+
 ### Not run, or not done
 
 - No person with ADHD and no screen reader user has used this build. The test kit (`docs/USER_TEST.md`) has not been run.

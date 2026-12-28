@@ -87,3 +87,33 @@ test('a message the server flagged is not sent on with the next one', async ({ p
   expect(sent[1]).toContain('capital of France');
   expect(sent[1]).not.toContain('purple elephant');
 });
+
+/** The check answers late; the agent's reply arrives at once. Nothing of that reply may show before the answer. */
+async function slowCheck(page: Page, verdict: 'ok' | 'crisis') {
+  let release!: () => void;
+  const answered = new Promise<void>((r) => (release = r));
+  await page.route('**/api/safety/check', async (route) => {
+    await answered;
+    await route.fulfill({ json: { verdict, message: null } });
+  });
+  const voice = await listening(page);
+  voice.sendRaw({ type: 'transcript.user', text: 'the letter is on the table again', item_id: 'u1' });
+  await voice.speak('Let us open the envelope together.', 3);
+  return release;
+}
+const REPLY = 'Let us open the envelope together.';
+
+test('the reply waits for the check, and never appears if it finds risk', async ({ page }) => {
+  const release = await slowCheck(page, 'crisis');
+  await page.waitForTimeout(150);
+  await expect(page.getByText(REPLY)).toHaveCount(0);
+  release();
+  await expect(page.getByTestId('crisis-panel')).toBeVisible({ timeout: 8000 });
+  await expect(page.getByText(REPLY)).toHaveCount(0);
+});
+
+test('a reply held by the check is shown once the words are cleared', async ({ page }) => {
+  const release = await slowCheck(page, 'ok');
+  release();
+  await expect(page.getByText(REPLY).first()).toBeVisible({ timeout: 8000 });
+});
