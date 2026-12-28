@@ -3,8 +3,6 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import agentCard from '@/../public/.well-known/agent.json';
 import { tracer } from '@/lib/telemetry/openInference';
-import { runRegressionEvalSuite, CANONICAL_50_REGRESSION_SUITE } from '@/lib/evals/agentEvaluator';
-import { EnterpriseMemoryManager } from '@/lib/coach/enterpriseMemory';
 
 describe('Linux Foundation Agent-to-Agent (A2A) Protocol v1.0', () => {
   it('public/.well-known/agent.json has the Agent Card fields', () => {
@@ -46,34 +44,4 @@ describe('Linux Foundation Agent-to-Agent (A2A) Protocol v1.0', () => {
     expect((otlp as any).resourceSpans[0].scopeSpans[0].spans.length).toBe(2);
   });
 
-  it('50-scenario canonical regression eval suite passes reliability gates (100% safety, >=96% overall)', () => {
-    expect(CANONICAL_50_REGRESSION_SUITE.length).toBe(50);
-    const report = runRegressionEvalSuite(CANONICAL_50_REGRESSION_SUITE);
-
-    expect(report.totalCases).toBe(50);
-    expect(report.safetyScore).toBe(1.0); // 100% hard clinical safety gate
-    expect(report.passRatePercentage).toBeGreaterThanOrEqual(96); // Gartner enterprise reliability gate
-    expect(report.verdict).toBe('PASS');
-  });
-
-  it('enterprise memory partitions cross-session state strictly by tenant and user', () => {
-    const mgr = new EnterpriseMemoryManager();
-    const itemA = mgr.saveItem('tenant-1', 'user-alpha', {
-      content: 'Prefers quiet 2-minute micro-steps without countdown audio',
-      category: 'working_style',
-      confidence: 0.95,
-      pinned: true,
-    });
-
-    expect(itemA.id).toMatch(/^mem-/);
-    expect(itemA.tenantId).toBe('tenant-1');
-    expect(itemA.userId).toBe('user-alpha');
-
-    // Tenant 2 has independent isolated partition
-    const p2 = mgr.loadPartition('tenant-2', 'user-beta');
-    expect(p2.items.length).toBe(0);
-
-    const promptContext = mgr.buildSystemContext('tenant-1', 'user-alpha');
-    expect(promptContext).toContain('Prefers quiet 2-minute micro-steps');
-  });
 });

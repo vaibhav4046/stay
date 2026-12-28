@@ -73,7 +73,7 @@ Own-key requests: https only, no URL credentials, redirects never followed, the 
 
 One field of 3,200 to 5,200 dots drawn with Three.js points. A shape is a different target for the same dots. Sources, fastest first: 38 hand-built shapes from a small signed-distance drawing language (tangle, stairs, battery, target, list, coin, envelope and others), an offline word table, the shape service, a deterministic rosette. Only dots are drawn.
 
-While Stay speaks the dots also pour into a person (hair, head, neck, shoulders) whose mouth follows the agent's real audio, with blinks, breath and head movement; transitions are springy and jelly-like. How it works, how to add shapes, and the measured frame times are in [THERAPIST_ORB.md](THERAPIST_ORB.md).
+While Stay speaks the dots also pour into a person (hair, head, neck, shoulders) whose mouth follows the agent's real audio, with blinks, breath and head movement; transitions are springy and jelly-like. How it works, how to add shapes, and the measured frame times are in THERAPIST_ORB.md.
 
 ## Front end
 

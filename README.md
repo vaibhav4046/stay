@@ -11,8 +11,7 @@ Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-
 - **Run it:** `npm ci && npm run up`, then open http://localhost:3300/app/today (Docker; [details](#run-it))
 - **Two-minute script:** [`DEMO.md`](DEMO.md). **Commands and real output:** [`PROOF.md`](PROOF.md)
 - **Live site:** https://stay-two-swart.vercel.app/app/today. It runs the `master` branch; Vercel publishes each push to it.
-- **Film, 3 min 38 s:** [`public/demo/stay-pix-film.mp4`](public/demo/stay-pix-film.mp4): an impatient user tests Stay in one real call (synthetic voice-over, effects and music; [how it was made](docs/evidence/film/README.md))
-- [`docs/DESIGN_PRINCIPLES.md`](docs/DESIGN_PRINCIPLES.md) · [`HACKATHON_SUBMISSION.md`](HACKATHON_SUBMISSION.md) · [`docs/loop/LEDGER.md`](docs/loop/LEDGER.md)
+- [`docs/DESIGN_PRINCIPLES.md`](docs/DESIGN_PRINCIPLES.md)
 
 ## What this project shows
 
@@ -218,7 +217,6 @@ npm run dev
 | Phone agent logic (mocks, no call) | `pip install -r agent/requirements.txt pytest && pytest agent/test_agent.py` |
 | Load test of the agent tool route, local server only, needs [k6](https://grafana.com/docs/k6) | the steps at the top of [`scripts/load/mcp.k6.js`](scripts/load/mcp.k6.js) |
 
-Reviewing with an AI coding agent? [`REVIEWERS.md`](REVIEWERS.md) has the file map.
 
 ## Accessibility
 

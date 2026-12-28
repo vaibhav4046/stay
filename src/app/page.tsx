@@ -2,14 +2,10 @@ import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { Hero } from '@/components/landing/Hero';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { ScrollFallback } from '@/components/landing/ScrollFallback';
-import { SplitWords } from '@/components/landing/SplitWords';
 import { MagneticLink } from '@/components/landing/MagneticLink';
 import { ProofStrip } from '@/components/landing/ProofStrip';
 import { FeatureBento } from '@/components/landing/FeatureBento';
-import { FilmStage } from '@/components/landing/FilmStage';
-import { FilmSeen } from '@/components/landing/FilmSeen';
 import { NotFor, Promises } from '@/components/landing/Sections';
-import { TRANSCRIPT } from '@/components/landing/transcript';
 import './landing.css';
 import './fold.css';
 import './facets.css';
@@ -23,43 +19,17 @@ export default function Home() {
       <div className="lp-progress" aria-hidden="true" />
       <SiteHeader anchors />
       <main>
-        {/* The page is four sections: 1 hero, 2 the film, 3 what it does, 4 trust and start. Numbers, tests and platform status live on /proof. */}
+        {/* The page is three sections: the start box, what Stay does, and what it does on a hard day. */}
         <div data-landing-section="1">
           <Hero />
           <ProofStrip />
         </div>
 
-        <section id="watch" data-landing-section="2" className="lp-night lp-band" aria-labelledby="watch-title" data-testid="demo-video">
-          <div className="lp-wrap">
-            <h2 id="watch-title" className="section-title lp-night-title lp-split max-w-[26ch]"><SplitWords text="A paper due at nine. A thumb stuck on the feed." /></h2>
-            <p className="lp-night-copy mt-3 max-w-[62ch]">
-              Two minutes forty-nine seconds, a short story built around one real call. Pix is an invented character with a synthetic voice (ElevenLabs). Stay&apos;s replies and its voice (AssemblyAI) are the real thing, recorded in the real app. It plays on its own; press Sound to hear it.
-            </p>
-          </div>
-          <FilmStage />
-          <div className="lp-wrap">
-            <FilmSeen />
-            <details className="lp-details lp-transcript">
-              <summary>Read the transcript</summary>
-              <div className="lp-details-body">
-                <ol>
-                  {TRANSCRIPT.map((c) => (
-                    <li key={c.start}>
-                      <time className="tnum">{c.start}</time>
-                      <p>{c.text}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </details>
-          </div>
-        </section>
-
-        <section id="how" data-landing-section="3" className="lp-section lp-wrap" aria-labelledby="bento-title">
+        <section id="how" data-landing-section="2" className="lp-section lp-wrap" aria-labelledby="bento-title">
           <FeatureBento />
         </section>
 
-        <section id="trust" data-landing-section="4" className="lp-section lp-wrap" aria-labelledby="trust-title">
+        <section id="trust" data-landing-section="3" className="lp-section lp-wrap" aria-labelledby="trust-title">
           <h2 id="trust-title" className="section-title max-w-[22ch]">What Stay does on a hard day</h2>
           <Promises />
 

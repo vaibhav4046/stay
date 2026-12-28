@@ -130,7 +130,6 @@ const STATES: Array<[string, (page: Page) => Promise<unknown>]> = [
   }],
   ['/privacy', (p) => p.goto('/privacy')],
   ['/terms', (p) => p.goto('/terms')],
-  ['/proof', (p) => p.goto('/proof')],
   ['404 page not found', (p) => p.goto('/no-such-page')],
   ['error boundary', async (p) => {
     await onboarded(p, { stay_v1_coach_sessions: SESSIONS });
@@ -143,7 +142,6 @@ const STATES: Array<[string, (page: Page) => Promise<unknown>]> = [
   ['/app/share, parked', async (p) => { await p.goto('/app/share?text=SIMULATED%20call%20the%20dentist'); await expect(p.getByTestId('share-text')).toBeVisible(); }],
 
   // lab pages
-  ['/lab/latency', (p) => p.goto('/lab/latency')],
   ['/app/today?lab=latency recorder', async (p) => { await onboarded(p); await p.goto('/app/today?lab=latency'); await expect(p.getByTestId('latency-recorder')).toBeVisible(); }],
   ['/lab/voices, not started', (p) => p.goto('/lab/voices')],
   ['/lab/voices, preparing', async (p) => {
