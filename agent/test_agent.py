@@ -6,6 +6,7 @@ Checks for the phone agent's own logic (no call, no network to AssemblyAI or Gro
 
 import asyncio
 import inspect
+import json
 import sys
 from pathlib import Path
 
@@ -89,3 +90,51 @@ def test_greeting_says_it_is_an_ai_first():
 def test_the_livekit_calls_used_exist_in_this_version():
     assert inspect.iscoroutinefunction(stay.entrypoint)
     assert hasattr(JobContext, "shutdown") and hasattr(JobContext, "add_shutdown_callback")
+
+
+class FakeWeb:
+    """The web check, standing in: it sees only the words it is sent, and says crisis when the marker is among them."""
+
+    def __init__(self):
+        self.bodies = []
+
+    def post(self, _url, json=None, **_):
+        self.bodies.append(json)
+        verdict = "crisis" if "MARKER" in json["text"] else "ok"
+
+        class Res:
+            status = 200
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *_):
+                return False
+
+            async def json(self):
+                return {"verdict": verdict, "message": "help" if verdict == "crisis" else None}
+
+        return Res()
+
+
+@pytest.mark.parametrize("at", [2500, 1995, 6000])
+def test_words_past_the_first_2000_characters_are_still_checked(at):
+    web = FakeWeb()
+    text = ("and then the bins " * 500)[:at] + "MARKER" + " and then the bins" * 20
+    assert asyncio.run(stay.check_safety(text, "GB", web)) == ("crisis", "help")
+    assert all(len(b["text"]) <= stay.PIECE and b["region"] == "GB" for b in web.bodies)
+
+
+def test_a_short_turn_is_one_request():
+    web = FakeWeb()
+    assert asyncio.run(stay.check_safety("I keep avoiding my taxes", None, web)) == ("ok", None)
+    assert len(web.bodies) == 1
+
+
+def test_every_piece_fits_the_web_checks_4_kb_and_ends_between_words():
+    web = FakeWeb()
+    text = "été " * 1500  # the client's JSON writes each é as \u00e9
+    asyncio.run(stay.check_safety(text, "GB", web))
+    assert len(web.bodies) > 1
+    assert all(len(json.dumps(b)) <= 4096 for b in web.bodies)
+    assert all(w == "été" for b in web.bodies for w in b["text"].split())
