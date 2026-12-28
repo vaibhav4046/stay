@@ -124,6 +124,9 @@ test.describe('urgent help on a 320 px phone', () => {
     // the words beside each number are wide enough to read, not one word to a line
     for (const words of await panel.getByTestId('crisis-words').all()) expect((await words.boundingBox())!.width).toBeGreaterThanOrEqual(180);
     for (const href of ['tel:999', 'tel:111', 'tel:116123']) await expect(panel.locator(`a[href="${href}"]`), href).toHaveCount(1);
+    // heard out of its row, a number says what it is for (found with NVDA: "999, link", "111, link")
+    await expect(panel.locator('a[href="tel:999"]')).toHaveAccessibleName('999, Emergency services (UK)');
+    await expect(panel.locator('a[href="tel:116123"]')).toHaveAccessibleName('116 123, Samaritans (UK, 24/7, free)');
     expect(await panel.locator('li a').count()).toBeGreaterThanOrEqual(6);
     // the keyboard is inside it, and Escape gives the page back
     expect(await page.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="crisis-panel"]')))).toBe(true);

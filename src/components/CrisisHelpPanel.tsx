@@ -89,7 +89,7 @@ function CrisisHelpPanel({ reason, onClose }: { reason?: string; onClose: () => 
                 <p className="font-medium">{r.name}</p>
                 <p className="meta mt-0.5">{r.detail}</p>
               </div>
-              <a href={r.href} className="btn btn-primary max-w-full shrink-0 py-2 text-center tnum">
+              <a href={r.href} aria-label={`${r.contact}, ${r.name}`} className="btn btn-primary max-w-full shrink-0 py-2 text-center tnum">
                 {r.contact}
               </a>
             </li>

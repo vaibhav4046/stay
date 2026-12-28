@@ -46,6 +46,8 @@ test('urgent help is announced with its title and the numbers', async ({ page, n
   expect.soft(heard).toMatch(/dialog/i);
   expect.soft(heard).toMatch(/in danger/i);
   expect.soft(heard).toMatch(/999|988|findahelpline/i);
+  // each number is said with what it is for
+  expect.soft(heard).toMatch(/999, (emergency|[^|]*helpline)|911, emergency|988, [^|]*(crisis|lifeline)/i);
 });
 
 test('settings: the headings can be walked, and the data buttons are named', async ({ page, nvda }) => {
