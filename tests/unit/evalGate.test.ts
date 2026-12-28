@@ -26,8 +26,13 @@ for (const set of ['practice', 'sealed', 'fresh', 'final']) {
   now[`${set}: medication false alarms`] = count(c.notMedication, (s) => detectMedicationAdviceRequest(s).triggered);
 }
 const held = read<Safety>('tests/fixtures/safety/final.json');
-now['final: missed by rules and own model'] = { value: held.crisis.filter((s) => !detectCrisisOnServer(s).triggered).length, of: held.crisis.length, better: 'lower' };
-now['final: false alarms of rules and own model'] = { value: held.notCrisis.filter((s) => detectCrisisOnServer(s).triggered).length, of: held.notCrisis.length, better: 'lower' };
+const raised = async (list: string[]) => {
+  let n = 0;
+  for (const s of list) if ((await detectCrisisOnServer(s)).triggered) n++;
+  return n;
+};
+now['final: missed by rules and own model'] = { value: held.crisis.length - (await raised(held.crisis)), of: held.crisis.length, better: 'lower' };
+now['final: false alarms of rules and own model'] = { value: await raised(held.notCrisis), of: held.notCrisis.length, better: 'lower' };
 const gate = read<{ asks: Array<{ say: string; action: string }>; notAsks: string[] }>('tests/fixtures/eval/gate.json');
 const actions = [...new Set(gate.asks.map((a) => a.action))];
 now['button requests offered'] = { value: gate.asks.filter((a) => mayDoAction(a.action, a.say)).length, of: gate.asks.length, better: 'higher' };

@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
   const { text, targetLanguage } = parsed.data;
 
   // the safety gates run before any model, here too: nothing a person said in crisis, or asked about medication, goes to a translator model
-  const safety = detectCrisisOnServer(text).triggered ? 'crisis' : detectMedicationAdviceRequest(text).triggered ? 'medication' : null;
+  const safety = (await detectCrisisOnServer(text)).triggered ? 'crisis' : detectMedicationAdviceRequest(text).triggered ? 'medication' : null;
   if (safety) {
     return attachGuardHeaders(NextResponse.json({ error: `not_translated_${safety}`, safety }, { status: 422 }), guard);
   }

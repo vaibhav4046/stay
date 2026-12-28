@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from '@/lib/zod';
 import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
-import { detectCrisisOnServer } from '@/lib/safety/server';
+import { firstAtRisk } from '@/lib/safety/server';
 import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { safeContext, safeHistory } from '@/lib/safety/clientText';
 import { APP_TOOL, buildServerVoiceSystemPrompt, toolInstruction } from '@/lib/voice/agentTool';
@@ -236,7 +236,7 @@ export async function POST(req: NextRequest) {
   // `instruction` is written by the app, but any caller can send one and its words reach the model: it is checked like the person's own,
   // and it never switches off the check of what the person has said and not yet had answered
   const toCheck = [...wordsToCheck(raw?.messages), ...(typeof raw?.instruction === 'string' ? [raw.instruction] : [])];
-  if (toCheck.some((words) => detectCrisisOnServer(words).triggered)) {
+  if ((await firstAtRisk(toCheck)) !== undefined) {
     return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   }
   const parsed = BodySchema.safeParse(bodyRes.data);

@@ -267,29 +267,6 @@ test('one typed task makes exactly one plan request and the card never jumps bac
   expect(planCalls).toHaveLength(1);
 });
 
-test('the proof page shows measured results with their limits and does not name or chart other products', async ({ page }) => {
-  await page.goto('/proof');
-  const sec = page.getByTestId('measured');
-  await expect(sec).toContainText('What we tested');
-  // the fast-voice-vs-managed-voice table was removed (T0.6): its numbers had no raw data file, so none of it may come back
-  await expect(sec).not.toContainText('about 1.3 seconds');
-  await expect(sec).toContainText(/simulated speaker/i);
-  await expect(page.locator('body')).not.toContainText(/chatgpt|gemini|slower here|where stay lost/i);
-  await expect(page.getByText(/faster than|beats |better than google/i)).toHaveCount(0);
-});
-
-test('the landing page has the film with a captions track and a sound button, and the files are served', async ({ page, request }) => {
-  await page.goto('/');
-  const video = page.getByTestId('demo-video').locator('video');
-  await expect(video.locator('track[kind="captions"]')).toHaveCount(1);
-  await expect(video).toHaveAttribute('poster', '/demo/stay-story-film-poster.jpg');
-  await expect(page.getByTestId('film-sound')).toBeVisible();
-  for (const path of ['/demo/stay-story-film-web.mp4', '/demo/stay-story-film.vtt', '/demo/stay-story-film-poster.jpg']) {
-    const res = await request.head(path);
-    expect(res.ok(), path).toBe(true);
-  }
-});
-
 test.describe('Brain dump and today list', () => {
   test('dump everything, get one thing to start, tick a win, and it persists', async ({ page }) => {
     await onboard(page);
@@ -462,14 +439,13 @@ test.describe('Judge feedback: blocks, trust copy, check-in, urgent help', () =>
     await page.getByTestId('checkin-submit').waitFor();
   });
 
-  test('the home page and the measured numbers are readable on a phone without sideways scrolling', async ({ page }) => {
+  test('the home page is readable on a phone without sideways scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const url of ['/', '/proof']) {
+    for (const url of ['/']) {
       await page.goto(url);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, url).toBeLessThanOrEqual(1);
     }
-    await expect(page.getByTestId('measured').getByText('Words wrong').first()).toBeAttached();
   });
 });
 

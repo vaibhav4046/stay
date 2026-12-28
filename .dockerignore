@@ -9,5 +9,7 @@
 !public
 !shared
 !db
+# the build fetches the small models with this (package.json "prebuild")
+!scripts/search/fetch-model.mjs
 # the landing page reads its numbers from these files
 !docs/evidence/**/*.json

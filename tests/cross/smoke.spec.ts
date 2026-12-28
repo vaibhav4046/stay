@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
 const SHOTS = 'docs/evidence/cross-browser';
-const PAGES = ['/', '/proof', '/privacy', '/terms', '/app/today', '/app/settings', '/app/history'];
+const PAGES = ['/', '/privacy', '/terms', '/app/today', '/app/settings', '/app/history'];
 
 /** Console errors and uncaught errors on a page; a few messages the engines print about themselves are not about the app. */
 function watchErrors(page: Page) {

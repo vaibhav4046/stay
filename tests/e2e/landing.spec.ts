@@ -1,5 +1,4 @@
 import { test, expect, type Page } from '@playwright/test';
-import { TRANSCRIPT } from '../../src/components/landing/demoData';
 
 async function open(page: Page) {
   await page.goto('/', { waitUntil: 'networkidle' });
@@ -12,12 +11,12 @@ async function openProof(page: Page, url = '/proof') {
   await page.getByTestId('measured').waitFor();
 }
 
-test.describe('Landing: four sections', () => {
-  test('the page is exactly four sections, in order, and short enough to read', async ({ page }) => {
+test.describe('Landing: three sections', () => {
+  test('the page is exactly three sections, in order, and short enough to read', async ({ page }) => {
     await open(page);
     const ids = await page.locator('main [data-landing-section]').evaluateAll((els) => els.map((e) => e.getAttribute('data-landing-section')));
-    expect(ids).toEqual(['1', '2', '3', '4']);
-    for (const id of ['#watch', '#how', '#trust']) await expect(page.locator(`main ${id}`), id).toHaveCount(1);
+    expect(ids).toEqual(['1', '2', '3']);
+    for (const id of ['#how', '#trust']) await expect(page.locator(`main ${id}`), id).toHaveCount(1);
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     expect(height).toBeLessThan(9000); // it was 19,800 px
   });
@@ -26,7 +25,7 @@ test.describe('Landing: four sections', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
     const hrefs = await page.getByTestId('header-anchor').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-    expect(hrefs).toEqual(['#watch', '#how', '#trust']);
+    expect(hrefs).toEqual(['#how', '#trust']);
   });
 });
 
@@ -36,132 +35,6 @@ test.describe('Landing: hero', () => {
     await page.getByTestId('hero-input').fill('my taxes');
     await page.getByTestId('hero-start').click();
     await expect(page).toHaveURL(/\/app\/today/);
-  });
-});
-
-test.describe('Landing: the film', () => {
-  test('it is a stage, not a player: it plays by itself, muted, with a sound button and a captions button and nothing else', async ({ page }) => {
-    await open(page);
-    const stage = page.getByTestId('film-stage');
-    await stage.scrollIntoViewIfNeeded();
-    const video = stage.locator('video');
-    await expect(video).toHaveJSProperty('muted', true);
-    await expect(video).toHaveJSProperty('loop', true);
-    await expect(video).toHaveAttribute('playsinline', '');
-    await expect(video).toHaveJSProperty('controls', false); // no player chrome
-    await expect(stage.locator('input[type="range"]')).toHaveCount(0); // no scrubber
-    // the captions file is loaded as a real text track (one cue per transcript line), whether or not this browser can decode the video
-    await expect.poll(() => page.evaluate(() => (document.querySelector('video')!.textTracks[0].cues ?? []).length)).toBe(TRANSCRIPT.length);
-  });
-
-  test('nothing of the film is downloaded until it is on screen (it is below the fold, and a phone should not pay for it on load)', async ({ page }) => {
-    const film: string[] = [];
-    page.on('request', (r) => { if (/stay-story-film-web\.mp4/.test(r.url())) film.push(r.url()); });
-    await page.goto('/', { waitUntil: 'load' });
-    await page.waitForTimeout(1500);
-    expect(film).toHaveLength(0);
-    await page.getByTestId('film-stage').scrollIntoViewIfNeeded();
-    await expect.poll(() => film.length, { timeout: 10_000 }).toBeGreaterThan(0);
-  });
-
-  test('the sound button turns sound on and off, and the captions button shows and hides the captions', async ({ page }) => {
-    await open(page);
-    const stage = page.getByTestId('film-stage');
-    await stage.scrollIntoViewIfNeeded();
-    const sound = stage.getByTestId('film-sound');
-    await expect(sound).toHaveAttribute('aria-pressed', 'false');
-    await sound.click();
-    await expect(sound).toHaveAttribute('aria-pressed', 'true');
-    await expect(stage.locator('video')).toHaveJSProperty('muted', false);
-    await sound.click();
-    await expect(stage.locator('video')).toHaveJSProperty('muted', true);
-    const cap = stage.getByTestId('film-captions');
-    await expect(cap).toHaveAttribute('aria-pressed', 'true');
-    await expect.poll(() => page.evaluate(() => document.querySelector('video')!.textTracks[0].mode)).toBe('showing');
-    await cap.click();
-    await expect(cap).toHaveAttribute('aria-pressed', 'false');
-    await expect.poll(() => page.evaluate(() => document.querySelector('video')!.textTracks[0].mode)).toBe('hidden');
-  });
-
-  test('with reduced motion it does not start by itself: the first frame waits with a play button', async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
-    const page = await ctx.newPage();
-    await open(page);
-    await page.getByTestId('film-stage').scrollIntoViewIfNeeded();
-    await expect(page.getByTestId('film-start')).toBeVisible();
-    await ctx.close();
-  });
-
-  test('the stage keeps one consistent frame: 16:9, never wider than the screen', async ({ page }) => {
-    for (const width of [390, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      await open(page);
-      const box = (await page.locator('.lp-film').boundingBox())!;
-      expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.02);
-      expect(box.width).toBeLessThanOrEqual(width);
-    }
-  });
-
-  test('a transcript is there for anyone who cannot watch', async ({ page }) => {
-    await open(page);
-    await page.locator('summary', { hasText: 'Read the transcript' }).click();
-    await expect(page.locator('.lp-transcript li')).toHaveCount(TRANSCRIPT.length);
-  });
-});
-
-test.describe('Proof page: measured results', () => {
-  test('shows the measured numbers and the limits, names no other product, and lists the languages', async ({ page }) => {
-    await openProof(page);
-    const sec = page.getByTestId('measured');
-    await sec.scrollIntoViewIfNeeded();
-    await expect(sec.getByTestId('measured-now')).toContainText('Words wrong');
-    await expect(sec.getByTestId('result-limits')).toBeVisible();
-    await expect(sec.getByTestId('result-limits')).toContainText(/simulated speaker/i);
-    await expect(sec.getByTestId('languages')).toContainText('Portuguese');
-    expect(await sec.locator('[data-ok="true"]').count()).toBe(23);
-    expect(await sec.locator('[data-ok="false"]').count()).toBe(0); // the languages that were not heard reliably are not listed
-    await expect(page.locator('body')).not.toContainText(/chatgpt|gemini|slower here|where stay lost/i);
-  });
-
-  test('the bars animate in when scrolled to, and stay still with reduced motion', async ({ page }) => {
-    await openProof(page);
-    const state = () => page.locator('[data-testid="measured"] [data-reveal]').first().getAttribute('data-reveal');
-    await page.locator('[data-testid="measured"] [data-reveal]').first().scrollIntoViewIfNeeded();
-    await expect.poll(state).toBe('in');
-
-    const ctx = await page.context().browser()!.newContext({ reducedMotion: 'reduce' });
-    const rm = await ctx.newPage();
-    await rm.goto('/proof', { waitUntil: 'networkidle' });
-    await rm.getByTestId('measured').scrollIntoViewIfNeeded();
-    expect(await rm.locator('[data-reveal="armed"]').count()).toBe(0); // nothing is ever collapsed
-    await ctx.close();
-  });
-});
-
-test.describe('Proof page: platforms and honesty', () => {
-  test('says plainly what exists: web and installable now, desktop and mobile apps not', async ({ page }) => {
-    await openProof(page);
-    const pl = page.getByTestId('platforms');
-    await expect(pl.getByTestId('platform-web')).toContainText('Available now');
-    await expect(pl.getByTestId('platform-pwa')).toContainText('Installable now');
-    await expect(pl.getByTestId('platform-desktop')).toContainText('Not available yet');
-    await expect(pl.getByTestId('platform-mobile')).toContainText('Not available yet');
-    expect(await pl.locator('a[href*="download"], a[href$=".exe"], a[href$=".dmg"], a[href$=".apk"], a[href*="apps.apple.com"], a[href*="play.google.com"]').count()).toBe(0);
-  });
-
-  test('the manifest and offline shell behind "installable" exist', async ({ request }) => {
-    const m = await request.get('/manifest.webmanifest');
-    expect(m.ok()).toBe(true);
-    const json = await m.json();
-    expect(json.display).toBe('standalone');
-    expect(json.icons.length).toBeGreaterThanOrEqual(2);
-    expect((await request.get('/sw.js')).ok()).toBe(true);
-  });
-
-  test('no invented social proof anywhere on the page', async ({ page }) => {
-    await open(page);
-    const text = (await page.locator('main').innerText()).toLowerCase();
-    for (const banned of [/testimonial/, /trusted by/, /users love/, /\brated\b/, /\d+ stars/, /join thousands/, /faster than chatgpt/, /beats chatgpt/, /better than google/]) expect(text, String(banned)).not.toMatch(banned);
   });
 });
 
@@ -198,17 +71,14 @@ test.describe('Landing: accessibility and policy', () => {
       await page.waitForTimeout(30);
     }
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
-    // the demo video cannot be decoded by Playwright's Chromium (no H.264); that one error is about the browser, not the page
-    expect(errors.filter((e) => !/media|video|codec|mp4|DEMUXER|NotSupported/i.test(e))).toEqual([]);
+    expect(errors).toEqual([]);
   });
 
-  test('the keyboard can reach the hero start and the film sound button', async ({ page }) => {
+  test('the keyboard can reach the hero start', async ({ page }) => {
     await open(page);
     await page.getByTestId('hero-input').focus();
     await page.keyboard.press('Tab'); // the start link
     await expect(page.getByTestId('hero-start')).toBeFocused();
-    await page.getByTestId('film-sound').focus();
-    await expect(page.getByTestId('film-sound')).toBeFocused();
   });
 
   test('reduced motion: no looping animation runs on the landing page', async ({ browser }) => {

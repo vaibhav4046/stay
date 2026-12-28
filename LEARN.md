@@ -162,13 +162,31 @@ Each part has two explanations: for an engineer, and for a five-year-old.
 
 **Five-year-old.** Do not say "I always catch it" if you sometimes drop it.
 
-**Engineer.** The landing page said crisis wording "pauses everything". On the newest blind set Stay's own checks miss 15 of 60 at-risk sentences (`npm run eval:safety`). Recall is the number a safety claim lives on, so it is stated where the claim is made.
+**Engineer.** The landing page said crisis wording "pauses everything". On the newest blind set Stay's own checks miss 26 of 100 at-risk messages (`npm run eval:safety`). Recall is the number a safety claim lives on, so it is stated where the claim is made.
 
 ## 25. A new version can break a promise you made to the browser
 
 **Five-year-old.** A new toy may try to do something your house rules do not allow.
 
 **Engineer.** zod 4 builds validators with `new Function`. The Content Security Policy forbids eval, so browsers reported violations. Unit tests passed; only the browser test saw it. `src/lib/zod.ts` turns that off once. This is why upgrades get the end-to-end run, not only the unit tests.
+
+## 26. Words are not meaning
+
+**Five-year-old.** A guard who only knows passwords is fooled by new words. A guard who understands what you mean is harder to fool.
+
+**Engineer.** The word rules and the word-piece model match spelling. A sentence model turns text into a vector where "I want to disappear" sits near "I don't want to be here". A tiny logistic regression over that vector is the whole classifier: the model is not fine-tuned. On a sealed set of 100 at-risk messages, misses fell from 52 to 26, and false alarms rose from 5 to 13. Say both numbers, always.
+
+## 27. A famous technique that did not ship
+
+**Five-year-old.** The new shiny wheel was faster on one road and slower on the road we drive most.
+
+**Engineer.** Retrieve-then-rerank is standard advice. Here a cross-encoder found exact codes every time and did worse on reworded searches, which is why the search exists. Choose with one exam, report with another, and look at each kind of question, not only the total.
+
+## 28. Ship what you measured
+
+**Five-year-old.** Check that the lunch box really has the sandwich in it before you leave.
+
+**Engineer.** A model file that is on your disk may not be in the deployed server. Serverless builds copy only what they trace. So build the packaged server, run only that, and ask its health page. CI also had to run `npm run build`, not `next build`: the step that fetches the models was being skipped, and its test with it, silently.
 
 ## Ten interview questions on these changes
 
@@ -179,10 +197,10 @@ Each part has two explanations: for an engineer, and for a five-year-old.
 5. **Which MCP clients can connect?** Those that speak the 2025-11-25 or 2025-06-18 handshake and send a bearer token. I checked the official TypeScript 1.x client only.
 6. **What is wrong with a static bearer token?** One secret for every caller: no identity, no scopes, no expiry. OAuth would give each caller its own short-lived token.
 7. **Can an app instruction turn the checks off?** No. It used to. Now it is checked itself, and unanswered messages are still checked.
-8. **What is still not covered?** The provider safety model does not read MCP or A2A requests, and Stay's own checks still miss messages.
+8. **What is still not covered?** The device and the phone agent's offline list have word rules only, and the server still misses about 1 in 4 indirect messages on the sealed set.
 9. **What did you remove from the agent card, and why?** A placeholder signature, three endpoints with no route, and memory encryption that no code did. A claim with nothing behind it is worse than no claim.
 10. **What did the upgrade cost?** Two config changes: compile JSX for the new test runner, and stop zod using eval. `overrides` fixed two nested packages without a major upgrade of the storage library.
 
 ## One change for you to make
 
-The "15 of 60" in `src/components/landing/Sections.tsx` is typed by hand, so it can go stale. Write a test that works out the miss count on the fourth set (start from `tests/unit/safetyEval.test.ts`) and fails if the landing text says a different number. Run it, change the number on purpose, watch it fail, then put it back. You can then explain in an interview how a public claim is held to a measurement.
+The "26 of 100" in `src/components/landing/Sections.tsx` is typed by hand, so it can go stale. Write a test that works out the miss count on the fifth set (start from `tests/unit/safetyEval.test.ts`) and fails if the landing text says a different number. Run it, change the number on purpose, watch it fail, then put it back. You can then explain in an interview how a public claim is held to a measurement.

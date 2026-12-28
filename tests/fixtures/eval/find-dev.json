@@ -1,0 +1,2749 @@
+{
+ "about": "find-dev.json: the development set, used to choose between methods. Written on 28 December 2026 by a separate agent that did not open the repository.",
+ "people": [
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "car insurance renews 22 march, was £486 last yr, DONT auto renew"
+    },
+    {
+     "id": "n2",
+     "text": "sofa order SF-20981, 10 week wait from 2 nov"
+    },
+    {
+     "id": "n3",
+     "text": "jumble sale stuff in black bag by door, school wants by weds"
+    },
+    {
+     "id": "n4",
+     "text": "GP phone appt friday, they ring between 8 and 12, about iron levels"
+    },
+    {
+     "id": "n5",
+     "text": "bike lock code 0937 (Ella's pink one)"
+    },
+    {
+     "id": "n6",
+     "text": "mortgage fix ends 30 sept 2027, ring broker Sanjay in june"
+    },
+    {
+     "id": "n7",
+     "text": "winter tyres receipt in glovebox"
+    },
+    {
+     "id": "n8",
+     "text": "Ella invited to Aarav's party sun 17th, laser zone, rsvp Sunita"
+    },
+    {
+     "id": "n9",
+     "text": "parentpay Ella username ELLA.R22, top up £20 fridays"
+    },
+    {
+     "id": "n10",
+     "text": "washing machine error E18 = filter blocked, bottom flap, towel first"
+    },
+    {
+     "id": "n11",
+     "text": "milk, loo roll, dishwasher tabs, plasters w/ dinosaurs"
+    },
+    {
+     "id": "n12",
+     "text": "Biscuit flea stuff every 8 weeks, last done 1 dec"
+    },
+    {
+     "id": "n13",
+     "text": "physio for shoulder - Kieran, tuesdays, £45 a go, cash or bank transfer"
+    },
+    {
+     "id": "n14",
+     "text": "school trip to Eden camp £18.50 by 29 jan, packed lunch no nuts"
+    },
+    {
+     "id": "n15",
+     "text": "electric bill £112.67, pay by the 3rd or they add a tenner. acct 7741 0092"
+    },
+    {
+     "id": "n16",
+     "text": "traybake that worked: oats 250, golden syrup 3 big spoons, 180 for 20"
+    },
+    {
+     "id": "n17",
+     "text": "idea - laminate morning checklist for by the front door"
+    },
+    {
+     "id": "n18",
+     "text": "ring the bank re card ending 4471, odd £9.99 charge"
+    },
+    {
+     "id": "n19",
+     "text": "payslip looks wrong - missing 2 unsocial hrs from 5th, email payroll"
+    },
+    {
+     "id": "n20",
+     "text": "book rec from Dee: \"The Salt Path\", try audiobook"
+    },
+    {
+     "id": "n21",
+     "text": "cancel gym direct debit, need 30 days notice in writing to hello@ the gym"
+    },
+    {
+     "id": "n22",
+     "text": "hallway paint Dulux \"Just Walnut\" matt, half tin left in shed"
+    },
+    {
+     "id": "n23",
+     "text": "flu jab done 14 oct at work, batch FLU26-A77"
+    },
+    {
+     "id": "n24",
+     "text": "NMC revalidation due 31 aug, need 35 hrs CPD + 5 reflections"
+    },
+    {
+     "id": "n25",
+     "text": "prescription ready at Cohens chemist after 2pm thurs"
+    },
+    {
+     "id": "n26",
+     "text": "council tax band C, £156 on the 1st, 10 months not 12"
+    },
+    {
+     "id": "n27",
+     "text": "coat of dad's - cant face it yet, leave in wardrobe for now"
+    },
+    {
+     "id": "n28",
+     "text": "uniform order: 2 tunics size 14, navy trousers 30in leg"
+    },
+    {
+     "id": "n29",
+     "text": "breakdown cover number on back of membership card in purse, member 55-019-338"
+    },
+    {
+     "id": "n30",
+     "text": "letter about nits in class 2. check sunday"
+    },
+    {
+     "id": "n31",
+     "text": "garden waste sticker £46, expires 31 march"
+    },
+    {
+     "id": "n32",
+     "text": "repeat script order online 7 days before run out, login under work email"
+    },
+    {
+     "id": "n33",
+     "text": "annual leave request: 24-28 may, submit to Fiona before rota closes fri"
+    },
+    {
+     "id": "n34",
+     "text": "manual handling refresher 8th march 9am ed centre rm 3"
+    },
+    {
+     "id": "n35",
+     "text": "phone contract ends 7 may, keep number, PAC code ask nearer time"
+    },
+    {
+     "id": "n36",
+     "text": "next parcel return, label printed, post office only"
+    },
+    {
+     "id": "n37",
+     "text": "Ella school shoes size 11F at Clarks, feet measured dec"
+    },
+    {
+     "id": "n38",
+     "text": "song in the car Ella likes: \"Dog Days\""
+    },
+    {
+     "id": "n39",
+     "text": "Biscuit microchip no 981020004417265"
+    },
+    {
+     "id": "n40",
+     "text": "shoulder exercises: wall slides 3x10, band pulls, not overhead yet"
+    },
+    {
+     "id": "n41",
+     "text": "Mum's anniversary thing - flowers for 30th, she likes freesias not lilies"
+    },
+    {
+     "id": "n42",
+     "text": "dentist wed 13th jan 10.40 Dr Okonjo, checkup"
+    },
+    {
+     "id": "n43",
+     "text": "car MOT 4 april, mileage last yr 61,204"
+    },
+    {
+     "id": "n44",
+     "text": "boiler model Vaillant ecoTEC 832, error F28 = no ignition, reset button"
+    },
+    {
+     "id": "n45",
+     "text": "recipe - mum's lentil thing: red lentils, tin coconut, 2tsp garam, squeeze lemon at end"
+    },
+    {
+     "id": "n46",
+     "text": "Ella cake idea: hedgehog with choc buttons, need 2x sandwich tins from Joan"
+    },
+    {
+     "id": "n47",
+     "text": "childminder Bev holiday w/c 15 feb, need cover!!"
+    },
+    {
+     "id": "n48",
+     "text": "Joanne from ward 6 lent me £20, pay back payday"
+    },
+    {
+     "id": "n49",
+     "text": "union sub £17.20 goes out 28th"
+    },
+    {
+     "id": "n50",
+     "text": "Joan's recycling - put it out for her while she's in hospital"
+    },
+    {
+     "id": "n51",
+     "text": "broadband renewal - Zen quoted £32/mo, current one ends 19 Feb"
+    },
+    {
+     "id": "n52",
+     "text": "vet for Biscuit booster 9 march 5.20"
+    },
+    {
+     "id": "n53",
+     "text": "idea: sunday batch cook so weeknights arent chaos"
+    },
+    {
+     "id": "n54",
+     "text": "return the blender to amazon by 9th, QR code in email, drop at co-op"
+    },
+    {
+     "id": "n55",
+     "text": "curtain measurements front room 228w x 137 drop"
+    },
+    {
+     "id": "n56",
+     "text": "library books due 6th - 3 of Ella's + the sleep one"
+    },
+    {
+     "id": "n57",
+     "text": "wifi at mums: sticker on bottom of router, the BT one"
+    },
+    {
+     "id": "n58",
+     "text": "tyre pressure 33 front 30 back"
+    },
+    {
+     "id": "n59",
+     "text": "blood test form in the blue folder, fasting from midnight, LGI walk in from 7.30"
+    },
+    {
+     "id": "n60",
+     "text": "tv thing to watch - the lighthouse one on iplayer"
+    },
+    {
+     "id": "n61",
+     "text": "garage said front pads about 3mm, do before summer, Holroyd Motors"
+    },
+    {
+     "id": "n62",
+     "text": "cancel the Disney+ before 12th, not watching it"
+    },
+    {
+     "id": "n63",
+     "text": "Jon (brother) birthday 8 april, he wants the cast iron pan"
+    },
+    {
+     "id": "n64",
+     "text": "water bill came, £38 a month from april, was £33"
+    },
+    {
+     "id": "n65",
+     "text": "passport for Ella expires aug, needs doing before spain"
+    },
+    {
+     "id": "n66",
+     "text": "optician sat 23rd 11am, bring old glasses"
+    },
+    {
+     "id": "n67",
+     "text": "new ID badge collect from security, bring driving licence"
+    },
+    {
+     "id": "n68",
+     "text": "borrowed Joan's ladder, give back!!"
+    },
+    {
+     "id": "n69",
+     "text": "gas bill £84.20 due 14th jan, ref GB-55310-K"
+    },
+    {
+     "id": "n70",
+     "text": "xmas lights + tree stand in loft, left side behind the suitcases"
+    },
+    {
+     "id": "n71",
+     "text": "Kofi still has our tent from august"
+    },
+    {
+     "id": "n72",
+     "text": "couch to 5k week 3, Kofi might join saturdays"
+    },
+    {
+     "id": "n73",
+     "text": "lent Marta the slow cooker 3 weeks ago"
+    },
+    {
+     "id": "n74",
+     "text": "Dee wants to swap my night on the 17th for her early on the 20th"
+    },
+    {
+     "id": "n75",
+     "text": "garden shed padlock code 4182"
+    },
+    {
+     "id": "n76",
+     "text": "work locker 27, code 6650"
+    },
+    {
+     "id": "n77",
+     "text": "Ella coat age 7-8, she'll grow into it"
+    },
+    {
+     "id": "n78",
+     "text": "spain airport parking not booked yet, look at Sentinel"
+    },
+    {
+     "id": "n79",
+     "text": "smear test overdue, book at Burley Park surgery, ask for nurse Jo"
+    },
+    {
+     "id": "n80",
+     "text": "travel money - order euros from post office week before"
+    },
+    {
+     "id": "n81",
+     "text": "world book day outfit, she wants to be a fox"
+    },
+    {
+     "id": "n82",
+     "text": "new card arrived, activate, old one ends 4471 cut up"
+    },
+    {
+     "id": "n83",
+     "text": "stopcock is under stairs behind the hoover, turns clockwise"
+    },
+    {
+     "id": "n84",
+     "text": "contents insurance w/ Hedgehog cover policy HH/204881, excess £150"
+    },
+    {
+     "id": "n85",
+     "text": "John the plumber 07700 900214, came for the radiator"
+    },
+    {
+     "id": "n86",
+     "text": "passport photos spare ones in kitchen drawer w/ batteries"
+    },
+    {
+     "id": "n87",
+     "text": "alarm code at mum's 2591 then hit the tick"
+    },
+    {
+     "id": "n88",
+     "text": "crocs for work got holes, size 6 white"
+    },
+    {
+     "id": "n89",
+     "text": "Mum's new postcode HG2 9TR"
+    },
+    {
+     "id": "n90",
+     "text": "parents evening 11 feb, slot 6.10 Mrs Adeyemi"
+    },
+    {
+     "id": "n91",
+     "text": "oven bulb G9 25W heat proof"
+    },
+    {
+     "id": "n92",
+     "text": "cant sleep after nights - try eye mask + phone in the kitchen"
+    },
+    {
+     "id": "n93",
+     "text": "spare car key is in the teapot nobody uses"
+    },
+    {
+     "id": "n94",
+     "text": "evri parcel left in green bin, move before bin day"
+    },
+    {
+     "id": "n95",
+     "text": "train to Harrogate for mum, 11.29 from Leeds plat 1, railcard expires march"
+    },
+    {
+     "id": "n96",
+     "text": "hygienist is a different day!! 2 feb 4.15pm, costs £72"
+    },
+    {
+     "id": "n97",
+     "text": "cat food she actually eats = Sheba salmon trays. NOT the chicken"
+    },
+    {
+     "id": "n98",
+     "text": "new filling feels high when i bite, mention to Dr Okonjo"
+    },
+    {
+     "id": "n99",
+     "text": "mum slippers size 5 wide fitting"
+    },
+    {
+     "id": "n100",
+     "text": "pet insurance for Biscuit £14.90 a month, excess £99"
+    },
+    {
+     "id": "n101",
+     "text": "fuse box in porch cupboard, third switch trips when kettle + toaster"
+    },
+    {
+     "id": "n102",
+     "text": "after school club invoice INV-0932 £64"
+    },
+    {
+     "id": "n103",
+     "text": "clean air charge not for our car, checked"
+    },
+    {
+     "id": "n104",
+     "text": "holiday: Jet2 booking QXJ7LP, 2 adults 1 child, balance £640 by 2 april"
+    },
+    {
+     "id": "n105",
+     "text": "pressure washer is at Jon's"
+    },
+    {
+     "id": "n106",
+     "text": "bathroom paint was Farrow and Ball Setting Plaster, expensive, dont"
+    },
+    {
+     "id": "n107",
+     "text": "Ella swimming mondays 5.30, hat is compulsory, pool code for locker is own £1 coin"
+    },
+    {
+     "id": "n108",
+     "text": "Jo (nurse, surgery) only works mon + tues"
+    },
+    {
+     "id": "n109",
+     "text": "staff parking permit no P-1187, renew june"
+    },
+    {
+     "id": "n110",
+     "text": "Jonny's mum is called Perpetua, remember at school gate!!"
+    },
+    {
+     "id": "n111",
+     "text": "new mattress 135 x 190, delivery between 7-1 on thurs 14"
+    },
+    {
+     "id": "n112",
+     "text": "ISA top up £50 after payday"
+    },
+    {
+     "id": "n113",
+     "text": "TV licence ref 3318-4420-91, paid till october"
+    },
+    {
+     "id": "n114",
+     "text": "hoover filter wash monthly, needs 24h dry or motor smells"
+    },
+    {
+     "id": "n115",
+     "text": "my passport in the shoebox under the bed w/ birth certs"
+    },
+    {
+     "id": "n116",
+     "text": "bins: black this week, green next, glass 1st weds"
+    },
+    {
+     "id": "n117",
+     "text": "chase Ella's school photos order, £12, form in her bag"
+    },
+    {
+     "id": "n118",
+     "text": "Joan (neighbour, no 14) has our spare key"
+    },
+    {
+     "id": "n119",
+     "text": "parking ticket LS91447203, £35 if paid in 14 days, appeal? sign was hidden"
+    },
+    {
+     "id": "n120",
+     "text": "wound care study day cert saved in Downloads \"tissue_viability_cert\""
+    }
+   ],
+   "queries": [
+    {
+     "ask": "what was QXJ7LP",
+     "want": "n104",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "HH/204881 what is it",
+     "want": "n84",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "the Perpetua note",
+     "want": "n110",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "981020004417265",
+     "want": "n39",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "who was FLU26-A77",
+     "want": "n23",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "P-1187",
+     "want": "n109",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "LS91447203",
+     "want": "n119",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "ELLA.R22 login",
+     "want": "n9",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "locker 6650",
+     "want": "n76",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "3318-4420-91",
+     "want": "n113",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "where did i stash the backup way into the vehicle",
+     "want": "n93",
+     "kind": "other-words"
+    },
+    {
+     "ask": "which flavour will the moggy not turn her nose up at",
+     "want": "n97",
+     "kind": "other-words"
+    },
+    {
+     "ask": "who has borrowed my big crockpot",
+     "want": "n73",
+     "kind": "other-words"
+    },
+    {
+     "ask": "trouble dozing when i've been working through the dark",
+     "want": "n92",
+     "kind": "other-words"
+    },
+    {
+     "ask": "seeing someone for a clean and polish on my teeth",
+     "want": "n96",
+     "kind": "other-words"
+    },
+    {
+     "ask": "when my home loan deal runs out and which adviser to phone",
+     "want": "n6",
+     "kind": "other-words"
+    },
+    {
+     "ask": "the trickle of money a colleague gave me that i owe",
+     "want": "n48",
+     "kind": "other-words"
+    },
+    {
+     "ask": "head lice warning sent home",
+     "want": "n30",
+     "kind": "other-words"
+    },
+    {
+     "ask": "colleague asking to trade shifts",
+     "want": "n74",
+     "kind": "other-words"
+    },
+    {
+     "ask": "keeping something of my late father's that i'm not ready to part with",
+     "want": "n27",
+     "kind": "other-words"
+    },
+    {
+     "ask": "that thing about the internet price going up or a new quote",
+     "want": "n51",
+     "kind": "vague"
+    },
+    {
+     "ask": "the festive decorations, where did they end up",
+     "want": "n70",
+     "kind": "vague"
+    },
+    {
+     "ask": "something about a party one of her classmates is having",
+     "want": "n8",
+     "kind": "vague"
+    },
+    {
+     "ask": "the car part the mechanic warned me about",
+     "want": "n61",
+     "kind": "vague"
+    },
+    {
+     "ask": "there was a colour name for the hall",
+     "want": "n22",
+     "kind": "vague"
+    },
+    {
+     "ask": "something i had to send back, the kitchen gadget",
+     "want": "n54",
+     "kind": "vague"
+    },
+    {
+     "ask": "the certificate from that training day about skin and wounds, where is it",
+     "want": "n120",
+     "kind": "vague"
+    },
+    {
+     "ask": "the thing i need to write to them to stop paying for",
+     "want": "n21",
+     "kind": "vague"
+    },
+    {
+     "ask": "that time off i need to ask for in spring",
+     "want": "n33",
+     "kind": "vague"
+    },
+    {
+     "ask": "the lecky thing with a late charge",
+     "want": "n15",
+     "kind": "vague"
+    },
+    {
+     "ask": "bloud tets fastng",
+     "want": "n59",
+     "kind": "typo"
+    },
+    {
+     "ask": "smeer test ovedue",
+     "want": "n79",
+     "kind": "typo"
+    },
+    {
+     "ask": "fuze bocks triping kettel",
+     "want": "n101",
+     "kind": "typo"
+    },
+    {
+     "ask": "parsport photoes drawr",
+     "want": "n86",
+     "kind": "typo"
+    },
+    {
+     "ask": "hoovr filtr washng",
+     "want": "n114",
+     "kind": "typo"
+    },
+    {
+     "ask": "garrden waist stikcer",
+     "want": "n31",
+     "kind": "typo"
+    },
+    {
+     "ask": "preskription repeet ordr",
+     "want": "n32",
+     "kind": "typo"
+    },
+    {
+     "ask": "mums sliper sise",
+     "want": "n99",
+     "kind": "typo"
+    },
+    {
+     "ask": "trane to harogate platfrom",
+     "want": "n95",
+     "kind": "typo"
+    },
+    {
+     "ask": "presure washr",
+     "want": "n105",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "passport renewal sent 4 dec, tracking RR519204883GB"
+    },
+    {
+     "id": "n2",
+     "text": "18th edition update course, £290, sept, book before price goes up"
+    },
+    {
+     "id": "n3",
+     "text": "tax return due 31 jan. UTR 62914 03387"
+    },
+    {
+     "id": "n4",
+     "text": "flat 1 Ashfield key from office, sign out"
+    },
+    {
+     "id": "n5",
+     "text": "invoice 0041 to Mrs Pendleton £380, consumer unit, not paid yet"
+    },
+    {
+     "id": "n6",
+     "text": "invoice 0042 Bright Bakes £1,240 paid 3 dec"
+    },
+    {
+     "id": "n7",
+     "text": "climbing wall punch card, 4 left, in wallet behind licence"
+    },
+    {
+     "id": "n8",
+     "text": "screwfix order collect ref WX88231, 2x 6-way RCBO board"
+    },
+    {
+     "id": "n9",
+     "text": "VAT threshold - ask Bev how close"
+    },
+    {
+     "id": "n10",
+     "text": "mobile SIM only £10 Smarty, cancel old O2"
+    },
+    {
+     "id": "n11",
+     "text": "secret santa got Dev, £15 limit, he likes hot sauce"
+    },
+    {
+     "id": "n12",
+     "text": "holiday idea: Kintyre in the van with a mattress"
+    },
+    {
+     "id": "n13",
+     "text": "curry paste ratio from Raj: 3 onion 1 thumb ginger 6 garlic, black cardamom is the secret"
+    },
+    {
+     "id": "n14",
+     "text": "Lauren wants the bedroom shelves up before her mum visits"
+    },
+    {
+     "id": "n15",
+     "text": "sofa cover stain - white vinegar + cold water, not hot"
+    },
+    {
+     "id": "n16",
+     "text": "dad hearing aid batteries size 312 (brown tab)"
+    },
+    {
+     "id": "n17",
+     "text": "van insurance £1,104 w/ tools cover, renews july, policy VN-7730125"
+    },
+    {
+     "id": "n18",
+     "text": "boiler service booked 6th, Worcester 30i, leave 8-1 free"
+    },
+    {
+     "id": "n19",
+     "text": "bins tuesday, recycling every other, no pizza boxes with grease"
+    },
+    {
+     "id": "n20",
+     "text": "bass strings - Ernie Ball 45-105, roundwound"
+    },
+    {
+     "id": "n21",
+     "text": "Dad keysafe 5512Y, carer is Abimbola mornings"
+    },
+    {
+     "id": "n22",
+     "text": "GP said try fexofenadine 120 for hayfever, start march"
+    },
+    {
+     "id": "n23",
+     "text": "van spare key at Lauren's work drawer"
+    },
+    {
+     "id": "n24",
+     "text": "tomato seeds from Morris: black krim, sow indoors march"
+    },
+    {
+     "id": "n25",
+     "text": "water butt tap leaking, needs PTFE tape"
+    },
+    {
+     "id": "n26",
+     "text": "invoice 0043 the dentist on Mill Rd, emergency lighting £615, chase after 30 days"
+    },
+    {
+     "id": "n27",
+     "text": "drill battery one is dead, DeWalt 18v 5Ah, check warranty"
+    },
+    {
+     "id": "n28",
+     "text": "masking tape, 20mm glands, grommets - van running low"
+    },
+    {
+     "id": "n29",
+     "text": "gig outfit - black shirt is at the dry cleaners, ticket 214"
+    },
+    {
+     "id": "n30",
+     "text": "gig 27 feb wedding in Solihull, 2 x 45 min sets, deposit £150 received"
+    },
+    {
+     "id": "n31",
+     "text": "Tash wants to try the harmony on verse 2"
+    },
+    {
+     "id": "n32",
+     "text": "anniversary 19 june, book the canal boat thing early"
+    },
+    {
+     "id": "n33",
+     "text": "invoice 0044 to Raj for garage sockets £210 cash"
+    },
+    {
+     "id": "n34",
+     "text": "library card for dad, large print section"
+    },
+    {
+     "id": "n35",
+     "text": "Mrs Fernsby cant hear the doorbell, ring landline 0121 496 0147"
+    },
+    {
+     "id": "n36",
+     "text": "gutters - do before winter.... (ha)"
+    },
+    {
+     "id": "n37",
+     "text": "amp making crackle, probably the jack socket, contact cleaner"
+    },
+    {
+     "id": "n38",
+     "text": "guitar lesson w/ Arjun £28 fridays fortnightly"
+    },
+    {
+     "id": "n39",
+     "text": "dad blue badge renewal form, needs photo, expires april"
+    },
+    {
+     "id": "n40",
+     "text": "receipts in the shoebox behind drivers seat"
+    },
+    {
+     "id": "n41",
+     "text": "charge the head torch"
+    },
+    {
+     "id": "n42",
+     "text": "flat 5 Ashfield Rd keysafe code 3906"
+    },
+    {
+     "id": "n43",
+     "text": "Lauren's mum coming for tea sat, hide the cable offcuts"
+    },
+    {
+     "id": "n44",
+     "text": "ask Hollis if they want USB sockets in the study"
+    },
+    {
+     "id": "n45",
+     "text": "Pendleton side gate code 1748, dog is friendly but jumps"
+    },
+    {
+     "id": "n46",
+     "text": "XLR leads x6 in the blue ikea bag under stairs"
+    },
+    {
+     "id": "n47",
+     "text": "Maurice at Ashfield Lettings, 5 EICRs across their flats, asap"
+    },
+    {
+     "id": "n48",
+     "text": "Dad memory clinic 25 jan 9.45, Queen Elizabeth, take his list of tablets"
+    },
+    {
+     "id": "n49",
+     "text": "asbestos awareness cert expired!!! online one is £25"
+    },
+    {
+     "id": "n50",
+     "text": "combination for shed lock 8164"
+    },
+    {
+     "id": "n51",
+     "text": "get Dad's clock battery, CR2032 i think"
+    },
+    {
+     "id": "n52",
+     "text": "text Raj back about the football"
+    },
+    {
+     "id": "n53",
+     "text": "tetanus was 2019 according to the app"
+    },
+    {
+     "id": "n54",
+     "text": "rehearsal room Thursdays 7-10, room B, £14 an hr split 4"
+    },
+    {
+     "id": "n55",
+     "text": "Hollis wifi: HollisHouse / marmalade77"
+    },
+    {
+     "id": "n56",
+     "text": "spotify family £19.99, Femi still on it??"
+    },
+    {
+     "id": "n57",
+     "text": "Mo's number 07700 900388, sparky who can cover"
+    },
+    {
+     "id": "n58",
+     "text": "smoke alarm chirping = the hall one, 9v"
+    },
+    {
+     "id": "n59",
+     "text": "set list: open with the fast one, drop the Waterboys cover, end on Dakota"
+    },
+    {
+     "id": "n60",
+     "text": "fuel card PIN is in the password app under \"diesel\""
+    },
+    {
+     "id": "n61",
+     "text": "Mo wants paying for two days, £320"
+    },
+    {
+     "id": "n62",
+     "text": "quote for Hollis loft conversion rewire £2,850 + vat, valid 60 days"
+    },
+    {
+     "id": "n63",
+     "text": "van MOT 29 jan at Pryce's, book early"
+    },
+    {
+     "id": "n64",
+     "text": "PA speakers stored in Dev's garage"
+    },
+    {
+     "id": "n65",
+     "text": "Niamh asked for the dumpling recipe again"
+    },
+    {
+     "id": "n66",
+     "text": "parking fine from Coventry, £35, ref CV8821904"
+    },
+    {
+     "id": "n67",
+     "text": "lyrics half done: paper lanterns, somebody else's kitchen"
+    },
+    {
+     "id": "n68",
+     "text": "Lauren walking boots UK 6 Scarpa, she tried them in the shop"
+    },
+    {
+     "id": "n69",
+     "text": "quote for the church hall heaters, go and measure first"
+    },
+    {
+     "id": "n70",
+     "text": "reply to Femi about swapping rehearsal week"
+    },
+    {
+     "id": "n71",
+     "text": "accountant Bev wants mileage log + receipts by 10th"
+    },
+    {
+     "id": "n72",
+     "text": "washing machine E20 drain, check for guitar picks lol"
+    },
+    {
+     "id": "n73",
+     "text": "Tosh (drummer) can't do any sundays in march"
+    },
+    {
+     "id": "n74",
+     "text": "SDS bits are in the yellow tub in the van"
+    },
+    {
+     "id": "n75",
+     "text": "flat 3 Ashfield Rd EICR failed, no RCD on shower circuit, C2"
+    },
+    {
+     "id": "n76",
+     "text": "multifunction tester calibration due 18 feb, send to Castle labs, serial MFT-6620913"
+    },
+    {
+     "id": "n77",
+     "text": "Dad likes the Fox's ginger creams, not supermarket own"
+    },
+    {
+     "id": "n78",
+     "text": "Lauren birthday 2 march - she mentioned a pottery class"
+    },
+    {
+     "id": "n79",
+     "text": "nan's recipe for dumplings: half fat to flour, don't lift the lid"
+    },
+    {
+     "id": "n80",
+     "text": "pick up sawdust for Morris's chickens"
+    },
+    {
+     "id": "n81",
+     "text": "glasses order ready, Specsavers, ref 88-3021"
+    },
+    {
+     "id": "n82",
+     "text": "loft hatch pole is behind bathroom door"
+    },
+    {
+     "id": "n83",
+     "text": "Moe from the pub owes me £40 for the lights"
+    },
+    {
+     "id": "n84",
+     "text": "slow ragu 3 hours, splash of milk"
+    },
+    {
+     "id": "n85",
+     "text": "patio slabs 600x600 grey porcelain, need 22"
+    },
+    {
+     "id": "n86",
+     "text": "water meter reading 004417 on 1 dec"
+    },
+    {
+     "id": "n87",
+     "text": "book the chimney... no, book the window cleaner"
+    },
+    {
+     "id": "n88",
+     "text": "cat flap battery AA x4 replace"
+    },
+    {
+     "id": "n89",
+     "text": "CEF trade account MK-20417, 30 day terms"
+    },
+    {
+     "id": "n90",
+     "text": "roof ladder left at the Hollis job, pick up monday"
+    },
+    {
+     "id": "n91",
+     "text": "clean air zone brum £8 pay by midnight next day or fine"
+    },
+    {
+     "id": "n92",
+     "text": "sister Niamh flight lands BHX sunday 17.05 from Cork, pick up"
+    },
+    {
+     "id": "n93",
+     "text": "Mr Morris wants the fan moved, he's only in thursdays after 4"
+    },
+    {
+     "id": "n94",
+     "text": "Dad's prescription collect from Boots Kings Heath every 4th week"
+    },
+    {
+     "id": "n95",
+     "text": "idea for song - something about motorway services at 3am"
+    },
+    {
+     "id": "n96",
+     "text": "skip 6 yd £280 permit needed if on road"
+    },
+    {
+     "id": "n97",
+     "text": "spare fuses 13A and 3A in the glovebox tin"
+    },
+    {
+     "id": "n98",
+     "text": "Niamh's kids: Orla 9 (horses) Fionn 6 (dinosaurs)"
+    },
+    {
+     "id": "n99",
+     "text": "neighbour at 31 complained about van on drive overhang, park other way"
+    },
+    {
+     "id": "n100",
+     "text": "new work boots, the left one is splitting"
+    },
+    {
+     "id": "n101",
+     "text": "boiler pressure topping up: the black lever underneath til 1.5 bar"
+    },
+    {
+     "id": "n102",
+     "text": "Fionn shoe size 12 kids - wellies present"
+    },
+    {
+     "id": "n103",
+     "text": "lent Raj the cement mixer, due back before patio"
+    },
+    {
+     "id": "n104",
+     "text": "quote for Holly at no 9, outdoor socket £145"
+    },
+    {
+     "id": "n105",
+     "text": "Octopus meter readings due end of month, gas is behind the bins"
+    },
+    {
+     "id": "n106",
+     "text": "council tax £142 10 instalments"
+    },
+    {
+     "id": "n107",
+     "text": "Lauren ring size L and a half"
+    },
+    {
+     "id": "n108",
+     "text": "ibuprofen + heat for back, no lifting ceiling stuff this wk"
+    },
+    {
+     "id": "n109",
+     "text": "gig sat 16th at the Hare and Hounds, load in 6.30, £60 each"
+    },
+    {
+     "id": "n110",
+     "text": "voice memo \"tuesday riff\" is the good one, not \"riff final\""
+    },
+    {
+     "id": "n111",
+     "text": "payment on account approx £1,460, keep in the pot don't touch"
+    },
+    {
+     "id": "n112",
+     "text": "dentist Weds 8.50 about the chipped back molar"
+    },
+    {
+     "id": "n113",
+     "text": "ferry Holyhead booking FRY-60318, 3 april, check in 45 min before"
+    },
+    {
+     "id": "n114",
+     "text": "fence panel 6x5 closeboard x3 after storm, Jewsons £34 each"
+    },
+    {
+     "id": "n115",
+     "text": "broadband Virgin £54 ridiculous, haggle before 1 feb"
+    },
+    {
+     "id": "n116",
+     "text": "public liability £2m, cert PL-449210 send to Bright Bakes"
+    },
+    {
+     "id": "n117",
+     "text": "tuner pedal lent to Femi, he's at the sunday jam"
+    },
+    {
+     "id": "n118",
+     "text": "osteopath for lower back, Siobhan Kettering, £52, mondays"
+    },
+    {
+     "id": "n119",
+     "text": "gov gateway user id is 4 groups starting 77 - in password app \"tax\""
+    },
+    {
+     "id": "n120",
+     "text": "NICEIC assessment 12 may, have last 3 certs ready"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "MK-20417",
+     "want": "n89",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "who is marmalade77 for",
+     "want": "n55",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "what's WX88231",
+     "want": "n8",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "FRY-60318",
+     "want": "n113",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "RR519204883GB",
+     "want": "n1",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "5512Y",
+     "want": "n21",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "Abimbola",
+     "want": "n21",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "3906 keysafe which one",
+     "want": "n42",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "serial MFT-6620913",
+     "want": "n76",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "who's Fernsby",
+     "want": "n35",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "customer with the fuse board who still hasn't coughed up",
+     "want": "n5",
+     "kind": "other-words"
+    },
+    {
+     "ask": "where's the thing i climb up onto tiles with",
+     "want": "n90",
+     "kind": "other-words"
+    },
+    {
+     "ask": "money to set aside for the taxman instalment",
+     "want": "n111",
+     "kind": "other-words"
+    },
+    {
+     "ask": "sore spine practitioner i see at the start of the week",
+     "want": "n118",
+     "kind": "other-words"
+    },
+    {
+     "ask": "my old man's forgetfulness assessment",
+     "want": "n48",
+     "kind": "other-words"
+    },
+    {
+     "ask": "instruments plugging in: which mate has my gadget for getting in pitch",
+     "want": "n117",
+     "kind": "other-words"
+    },
+    {
+     "ask": "what my sibling's little ones are mad about",
+     "want": "n98",
+     "kind": "other-words"
+    },
+    {
+     "ask": "footwear size for my other half's hiking",
+     "want": "n68",
+     "kind": "other-words"
+    },
+    {
+     "ask": "how to get a mark off the settee",
+     "want": "n15",
+     "kind": "other-words"
+    },
+    {
+     "ask": "resident griping about where i leave my work vehicle",
+     "want": "n99",
+     "kind": "other-words"
+    },
+    {
+     "ask": "that rental place that failed the safety check, the bathroom one",
+     "want": "n75",
+     "kind": "vague"
+    },
+    {
+     "ask": "something about the wedding we're playing",
+     "want": "n30",
+     "kind": "vague"
+    },
+    {
+     "ask": "the recording on my phone that was actually decent",
+     "want": "n110",
+     "kind": "vague"
+    },
+    {
+     "ask": "that certificate i let lapse, the dusty dangerous stuff",
+     "want": "n49",
+     "kind": "vague"
+    },
+    {
+     "ask": "the client who is only home one day a week",
+     "want": "n93",
+     "kind": "vague"
+    },
+    {
+     "ask": "the vegetable thing the fan guy gave me, when to plant",
+     "want": "n24",
+     "kind": "vague"
+    },
+    {
+     "ask": "allergy tablets the doctor mentioned",
+     "want": "n22",
+     "kind": "vague"
+    },
+    {
+     "ask": "the big mixing machine someone's got of mine",
+     "want": "n103",
+     "kind": "vague"
+    },
+    {
+     "ask": "some charge when i drive into birmingham",
+     "want": "n91",
+     "kind": "vague"
+    },
+    {
+     "ask": "that present swap at christmas, who did i draw",
+     "want": "n11",
+     "kind": "vague"
+    },
+    {
+     "ask": "emergncy lihgting dentst invoce",
+     "want": "n26",
+     "kind": "typo"
+    },
+    {
+     "ask": "calibraton testr",
+     "want": "n76",
+     "kind": "typo"
+    },
+    {
+     "ask": "rehersal romm thrusday",
+     "want": "n54",
+     "kind": "typo"
+    },
+    {
+     "ask": "anniversry canal baot",
+     "want": "n32",
+     "kind": "typo"
+    },
+    {
+     "ask": "heering aid batterys",
+     "want": "n16",
+     "kind": "typo"
+    },
+    {
+     "ask": "currie paste cardamon secrit",
+     "want": "n13",
+     "kind": "typo"
+    },
+    {
+     "ask": "boilr presure toping up",
+     "want": "n101",
+     "kind": "typo"
+    },
+    {
+     "ask": "octupus meter readins",
+     "want": "n105",
+     "kind": "typo"
+    },
+    {
+     "ask": "bass strigs guage",
+     "want": "n20",
+     "kind": "typo"
+    },
+    {
+     "ask": "climing wall punch crad",
+     "want": "n7",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "Gosia's leaving drinks fri at the Coopers"
+    },
+    {
+     "id": "n2",
+     "text": "oat milk is Rhys's, DONT use it (again)"
+    },
+    {
+     "id": "n3",
+     "text": "bouldering with Rhys sunday, he's bringing chalk"
+    },
+    {
+     "id": "n4",
+     "text": "reply to the journal about review deadline, say no"
+    },
+    {
+     "id": "n5",
+     "text": "Gran's new phone number 07700 900702"
+    },
+    {
+     "id": "n6",
+     "text": "book a study room for wed group"
+    },
+    {
+     "id": "n7",
+     "text": "prepay electric key lives on the hook by the fridge, top up at Spar"
+    },
+    {
+     "id": "n8",
+     "text": "ask IT why VPN drops off every hour"
+    },
+    {
+     "id": "n9",
+     "text": "laptop charger left in Seminar room 1? check porter's lodge"
+    },
+    {
+     "id": "n10",
+     "text": "student bank overdraft limit £1500, 0% till grad+1"
+    },
+    {
+     "id": "n11",
+     "text": "interlibrary loan of the 1974 Swedish peat paper arrives ~10 days"
+    },
+    {
+     "id": "n12",
+     "text": "pharmacy only dispenses 28 days, collect from Well on North Parade"
+    },
+    {
+     "id": "n13",
+     "text": "oven at rent house runs hot, knock 20 off"
+    },
+    {
+     "id": "n14",
+     "text": "P200 pipette out of calibration, tag it, tell Gosia"
+    },
+    {
+     "id": "n15",
+     "text": "contact lenses -2.75 both, Acuvue Oasys, reorder when 2 pairs left"
+    },
+    {
+     "id": "n16",
+     "text": "ethics amendment ref ETH-2026-0883, waiting on chair signature"
+    },
+    {
+     "id": "n17",
+     "text": "boiler man coming tues between 12-4, someone has to be in"
+    },
+    {
+     "id": "n18",
+     "text": "lab code door 2B 7340*"
+    },
+    {
+     "id": "n19",
+     "text": "Elin allergic to penicillin - she asked me to keep this for emergencies"
+    },
+    {
+     "id": "n20",
+     "text": "field van booking form to Alun by friday, need D1? no just car licence 2 yrs"
+    },
+    {
+     "id": "n21",
+     "text": "kettle descaler, citric acid"
+    },
+    {
+     "id": "n22",
+     "text": "lent Owain £60 for his MOT"
+    },
+    {
+     "id": "n23",
+     "text": "bike lock key spare on the lanyard"
+    },
+    {
+     "id": "n24",
+     "text": "16-25 railcard number ends 8K2M, expires 3 aug"
+    },
+    {
+     "id": "n25",
+     "text": "sequencing quote from Source £18 per sample x 96"
+    },
+    {
+     "id": "n26",
+     "text": "supervision w/ Dr Haldane moved to thurs 2pm, room 4.17"
+    },
+    {
+     "id": "n27",
+     "text": "it's my turn for lab meeting snacks 5 feb"
+    },
+    {
+     "id": "n28",
+     "text": "soil temp loggers: swap batteries march, they're CR2450"
+    },
+    {
+     "id": "n29",
+     "text": "text mum a photo of the allotment... er, the field plots"
+    },
+    {
+     "id": "n30",
+     "text": "bike serial WSK029318X, registered bikeregister"
+    },
+    {
+     "id": "n31",
+     "text": "porters have my green umbrella"
+    },
+    {
+     "id": "n32",
+     "text": "bins weds, pink bags from the library"
+    },
+    {
+     "id": "n33",
+     "text": "choir weds 7.30 chapel vestry, sub £5"
+    },
+    {
+     "id": "n34",
+     "text": "abstract deadline BES conference 15 march, 300 words max"
+    },
+    {
+     "id": "n35",
+     "text": "question from seminar: did you control for liming history - check Geraint"
+    },
+    {
+     "id": "n36",
+     "text": "Haldane recommended the Bardgett soil biology book"
+    },
+    {
+     "id": "n37",
+     "text": "bus 03 from campus every 20 min til 6"
+    },
+    {
+     "id": "n38",
+     "text": "sold boots on vinted £22, post InPost by thurs"
+    },
+    {
+     "id": "n39",
+     "text": "reference manager - Zotero, group library password in Gosia's email"
+    },
+    {
+     "id": "n40",
+     "text": "housemate Cerys owes £23.40 for bills"
+    },
+    {
+     "id": "n41",
+     "text": "second supervisor Dr Halden (no e) only on zoom, email 1 wk ahead"
+    },
+    {
+     "id": "n42",
+     "text": "field site key from farmer Geraint, 07700 900561, ring before driving"
+    },
+    {
+     "id": "n43",
+     "text": "buy AA batteries for the bench balance"
+    },
+    {
+     "id": "n44",
+     "text": "Owain's parcel arrived, put it on his bed"
+    },
+    {
+     "id": "n45",
+     "text": "Owain's birthday, bara brith not cake"
+    },
+    {
+     "id": "n46",
+     "text": "thesis chapter 2 draft to Haldane by end jan, stop faffing with figures"
+    },
+    {
+     "id": "n47",
+     "text": "headphones in locker 58"
+    },
+    {
+     "id": "n48",
+     "text": "wisdom tooth sore bottom left, salt water, ask dentist"
+    },
+    {
+     "id": "n49",
+     "text": "farm gate is the second one after the chapel, wellies + disinfect boots"
+    },
+    {
+     "id": "n50",
+     "text": "lab meeting mondays 11, my slot to present 19 feb"
+    },
+    {
+     "id": "n51",
+     "text": "train home to Aberystwyth... no, to Shrewsbury 17.33 sat, split ticket at Mach"
+    },
+    {
+     "id": "n52",
+     "text": "back brake pads squealing, take to the co-op workshop on glan road"
+    },
+    {
+     "id": "n53",
+     "text": "new walking socks before fieldwork"
+    },
+    {
+     "id": "n54",
+     "text": "prep q: why that sampling depth?? have a proper answer"
+    },
+    {
+     "id": "n55",
+     "text": "demonstrating hours: claim on timesheet by 5th of month, £17.80/hr"
+    },
+    {
+     "id": "n56",
+     "text": "rent £485 to Mr Vaughan 28th, ref MERIN-RM3"
+    },
+    {
+     "id": "n57",
+     "text": "upgrade viva 22 april, 8000 word report due 2 weeks before"
+    },
+    {
+     "id": "n58",
+     "text": "water the basil or it's gone"
+    },
+    {
+     "id": "n59",
+     "text": "register with new GP, Padarn surgery, needs proof of address"
+    },
+    {
+     "id": "n60",
+     "text": "ORCID ends 4471-0932"
+    },
+    {
+     "id": "n61",
+     "text": "R script that actually works = model_v7_FINAL2.R, not v8"
+    },
+    {
+     "id": "n62",
+     "text": "pick up graduation card for Elin"
+    },
+    {
+     "id": "n63",
+     "text": "parkrun barcode A4471902, print one"
+    },
+    {
+     "id": "n64",
+     "text": "soda bread Nain's way: 450g flour, buttermilk, hot oven 20 min, cross on top"
+    },
+    {
+     "id": "n65",
+     "text": "print the consent forms, double sided"
+    },
+    {
+     "id": "n66",
+     "text": "email Geraint results summary when done, he asked nicely"
+    },
+    {
+     "id": "n67",
+     "text": "student Ffion asked for extension, forward to module lead, don't decide myself"
+    },
+    {
+     "id": "n68",
+     "text": "Elin's graduation 14 july Cardiff, book hotel early"
+    },
+    {
+     "id": "n69",
+     "text": "moth holes in the wool jumper, lavender bags"
+    },
+    {
+     "id": "n70",
+     "text": "Gran in Ward 12 Royal Shrewsbury, visiting 2-4 and 6-8"
+    },
+    {
+     "id": "n71",
+     "text": "BP machine borrow from Cerys's mum"
+    },
+    {
+     "id": "n72",
+     "text": "internet £36 split 4, Owain pays it, I send £9"
+    },
+    {
+     "id": "n73",
+     "text": "photos of mould behind wardrobe sent to agent 2 dec, no reply, chase"
+    },
+    {
+     "id": "n74",
+     "text": "dal: split peas pressure cook 12 min, temper cumin in ghee after"
+    },
+    {
+     "id": "n75",
+     "text": "mum bday 11 jan, she wants the gardening kneeler"
+    },
+    {
+     "id": "n76",
+     "text": "defrost the freezer drawer at home, it's iced shut"
+    },
+    {
+     "id": "n77",
+     "text": "sofa cushion zip broke, ask Gran... later"
+    },
+    {
+     "id": "n78",
+     "text": "student Ffiona (yr 3) wants reference for masters, deadline 1 march"
+    },
+    {
+     "id": "n79",
+     "text": "passport expires 2031, in the biscuit tin w/ NI letter"
+    },
+    {
+     "id": "n80",
+     "text": "fume hood booking weds mornings under my initials MWS"
+    },
+    {
+     "id": "n81",
+     "text": "deposit held with DPS, id 77104536"
+    },
+    {
+     "id": "n82",
+     "text": "hayfever nose spray under the sink"
+    },
+    {
+     "id": "n83",
+     "text": "counselling at student services, Tues 3.10, with Marged"
+    },
+    {
+     "id": "n84",
+     "text": "council tax exemption letter from registry, send to council before they bill me"
+    },
+    {
+     "id": "n85",
+     "text": "library fines £4.50, \"Soil Ecology\" recall due mon"
+    },
+    {
+     "id": "n86",
+     "text": "return Alun's auger, muddy, clean it first"
+    },
+    {
+     "id": "n87",
+     "text": "gym locker combo 2209"
+    },
+    {
+     "id": "n88",
+     "text": "marking 34 lab reports due back 20th, rubric in shared drive"
+    },
+    {
+     "id": "n89",
+     "text": "Cari's cat feeding 26-30th, key under blue pot, half sachet twice a day"
+    },
+    {
+     "id": "n90",
+     "text": "dad's size XL, he wants plain wool socks really"
+    },
+    {
+     "id": "n91",
+     "text": "sleep by midnight this week. actually try"
+    },
+    {
+     "id": "n92",
+     "text": "Cerys wants to redo the chore rota"
+    },
+    {
+     "id": "n93",
+     "text": "hoodie left at the chapel, navy"
+    },
+    {
+     "id": "n94",
+     "text": "autoclave induction 9 jan 10am with Gosia"
+    },
+    {
+     "id": "n95",
+     "text": "buy waterproof notebook, the yellow one"
+    },
+    {
+     "id": "n96",
+     "text": "poster for dept day must be A1 portrait, print at Ryle building £12"
+    },
+    {
+     "id": "n97",
+     "text": "original ethics approval ETH-2025-1140, expires sept 2028"
+    },
+    {
+     "id": "n98",
+     "text": "ADHD titration nurse call 8 jan, need BP + pulse readings for 1 week before"
+    },
+    {
+     "id": "n99",
+     "text": "stipend lands 1st of quarter - next is jan, make it last"
+    },
+    {
+     "id": "n100",
+     "text": "small grant £750 for sequencing, claim by 31 july or lose it"
+    },
+    {
+     "id": "n101",
+     "text": "soil samples in -80 freezer, rack C shelf 2, labelled MW-"
+    },
+    {
+     "id": "n102",
+     "text": "flapjack for lab meeting - Alun nut allergy!!"
+    },
+    {
+     "id": "n103",
+     "text": "return Rhys's climbing harness"
+    },
+    {
+     "id": "n104",
+     "text": "sewing machine is on loan from Cari til easter"
+    },
+    {
+     "id": "n105",
+     "text": "inner tube 700x28c presta valve"
+    },
+    {
+     "id": "n106",
+     "text": "idea - cook on sundays, stop buying campus wraps £4.60"
+    },
+    {
+     "id": "n107",
+     "text": "NI number is on the letter in the biscuit tin - don't type it anywhere"
+    },
+    {
+     "id": "n108",
+     "text": "swim at the uni pool is free before 9 w/ student card"
+    },
+    {
+     "id": "n109",
+     "text": "order more 50ml falcon tubes, cat no 62.547.254"
+    },
+    {
+     "id": "n110",
+     "text": "dept Christmas photo in the newsletter, ask for a copy"
+    },
+    {
+     "id": "n111",
+     "text": "dentist: NHS waiting list, ref DWL-30928, ring every 3 months"
+    },
+    {
+     "id": "n112",
+     "text": "data backup: external drive \"Juniper\" + uni onedrive"
+    },
+    {
+     "id": "n113",
+     "text": "my stove + pan set is in Alun's car boot"
+    },
+    {
+     "id": "n114",
+     "text": "student number 210884392"
+    },
+    {
+     "id": "n115",
+     "text": "top up campus print credit £5"
+    },
+    {
+     "id": "n116",
+     "text": "ring Student Finance re PG loan, ref 8830-1127"
+    },
+    {
+     "id": "n117",
+     "text": "return dress to Vinted seller - wrong size, 2 days to report"
+    },
+    {
+     "id": "n118",
+     "text": "gadget insurance policy GI-55082-W covers laptop, excess £50"
+    },
+    {
+     "id": "n119",
+     "text": "idea: compare worm casts upslope vs down, cheap side experiment"
+    },
+    {
+     "id": "n120",
+     "text": "phone screen protector order #204-5513"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "ETH-2026-0883",
+     "want": "n16",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "what's the WSK029318X number",
+     "want": "n30",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "DWL-30928",
+     "want": "n111",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "GI-55082-W",
+     "want": "n118",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "who's Geraint",
+     "want": "n42",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "MERIN-RM3",
+     "want": "n56",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "locker 58 whats in it",
+     "want": "n47",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "A4471902",
+     "want": "n63",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "62.547.254",
+     "want": "n109",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "Marged",
+     "want": "n83",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "where did i put my deep-chilled dirt specimens",
+     "want": "n101",
+     "kind": "other-words"
+    },
+    {
+     "ask": "money for reading dna that vanishes if unused in summer",
+     "want": "n100",
+     "kind": "other-words"
+    },
+    {
+     "ask": "the damp black growth i reported to the letting people",
+     "want": "n73",
+     "kind": "other-words"
+    },
+    {
+     "ask": "hands off my flatmate's dairy-free carton",
+     "want": "n2",
+     "kind": "other-words"
+    },
+    {
+     "ask": "looking after a mate's moggy while they're away",
+     "want": "n89",
+     "kind": "other-words"
+    },
+    {
+     "ask": "the loaf recipe from my grandmother",
+     "want": "n64",
+     "kind": "other-words"
+    },
+    {
+     "ask": "my brother or sister's degree ceremony",
+     "want": "n68",
+     "kind": "other-words"
+    },
+    {
+     "ask": "who has my cooking gear for camping",
+     "want": "n113",
+     "kind": "other-words"
+    },
+    {
+     "ask": "blister pack limit, where i pick up tablets each month",
+     "want": "n12",
+     "kind": "other-words"
+    },
+    {
+     "ask": "getting my money for helping out in practicals",
+     "want": "n55",
+     "kind": "other-words"
+    },
+    {
+     "ask": "that thing where i have to measure my heart stuff before a phone call",
+     "want": "n98",
+     "kind": "vague"
+    },
+    {
+     "ask": "the version of the code that isn't broken",
+     "want": "n61",
+     "kind": "vague"
+    },
+    {
+     "ask": "a question someone asked at the talk about lime",
+     "want": "n35",
+     "kind": "vague"
+    },
+    {
+     "ask": "something about the old foreign paper i requested",
+     "want": "n11",
+     "kind": "vague"
+    },
+    {
+     "ask": "the undergrad wanting more time",
+     "want": "n67",
+     "kind": "vague"
+    },
+    {
+     "ask": "the little experiment idea with the worms",
+     "want": "n119",
+     "kind": "vague"
+    },
+    {
+     "ask": "where did the porters say my thing was",
+     "want": "n31",
+     "kind": "vague"
+    },
+    {
+     "ask": "the visiting times for my relative in hospital",
+     "want": "n70",
+     "kind": "vague"
+    },
+    {
+     "ask": "the thing i borrowed to stitch stuff",
+     "want": "n104",
+     "kind": "vague"
+    },
+    {
+     "ask": "the loan people i need to phone",
+     "want": "n116",
+     "kind": "vague"
+    },
+    {
+     "ask": "upgrad viva reprot",
+     "want": "n57",
+     "kind": "typo"
+    },
+    {
+     "ask": "autoclav inducton",
+     "want": "n94",
+     "kind": "typo"
+    },
+    {
+     "ask": "pipete calibraton",
+     "want": "n14",
+     "kind": "typo"
+    },
+    {
+     "ask": "wisdum toth sore",
+     "want": "n48",
+     "kind": "typo"
+    },
+    {
+     "ask": "contct lenzes reordr",
+     "want": "n15",
+     "kind": "typo"
+    },
+    {
+     "ask": "prepay electrik kee",
+     "want": "n7",
+     "kind": "typo"
+    },
+    {
+     "ask": "demonstrting timesheet",
+     "want": "n55",
+     "kind": "typo"
+    },
+    {
+     "ask": "sodda bred buttermlk",
+     "want": "n64",
+     "kind": "typo"
+    },
+    {
+     "ask": "confrence abstrat dedline",
+     "want": "n34",
+     "kind": "typo"
+    },
+    {
+     "ask": "temprature logers battrys",
+     "want": "n28",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "id": "n1",
+     "text": "holiday days left: 11, use 3 before march or lose them"
+    },
+    {
+     "id": "n2",
+     "text": "dentist crown £319 band 3, 17 feb"
+    },
+    {
+     "id": "n3",
+     "text": "pension statement says £48,112, ref TPX-009317"
+    },
+    {
+     "id": "n4",
+     "text": "credit union loan £86/week finishes aug"
+    },
+    {
+     "id": "n5",
+     "text": "log delivery 1 cube £95, stack under lean-to"
+    },
+    {
+     "id": "n6",
+     "text": "screenwash and top up oil 5W30 long life"
+    },
+    {
+     "id": "n7",
+     "text": "dishwasher F15 code, pump, watch that youtube video"
+    },
+    {
+     "id": "n8",
+     "text": "chimney sweep every autumn, last 8 oct cert in drawer"
+    },
+    {
+     "id": "n9",
+     "text": "dad's TV remote: press source then HDMI 1 if \"no signal\""
+    },
+    {
+     "id": "n10",
+     "text": "allotment gate combination 5093, spin after!!"
+    },
+    {
+     "id": "n11",
+     "text": "ferry idea for next year, santander"
+    },
+    {
+     "id": "n12",
+     "text": "decorator wants £600 half up front, not happening, get second quote"
+    },
+    {
+     "id": "n13",
+     "text": "fridge is Bosch KGN36 - new door seal £38"
+    },
+    {
+     "id": "n14",
+     "text": "dad's stairlift service Jan, company Acorn, serial on underside SL-90312"
+    },
+    {
+     "id": "n15",
+     "text": "darts thursday, away at the Red Lion, I'm captain this week bring team sheet"
+    },
+    {
+     "id": "n16",
+     "text": "steel toe boots voucher £60 from stores, ask Baz"
+    },
+    {
+     "id": "n17",
+     "text": "quiz team name ideas: Agatha Quiztie"
+    },
+    {
+     "id": "n18",
+     "text": "Duke chewed the post again, fit a basket"
+    },
+    {
+     "id": "n19",
+     "text": "ring the window man about the blown seal in the back pane"
+    },
+    {
+     "id": "n20",
+     "text": "Ruby's glasses prescription changed, order by end of month"
+    },
+    {
+     "id": "n21",
+     "text": "knee clicking, physio self referral form online"
+    },
+    {
+     "id": "n22",
+     "text": "car tax £195 direct debit"
+    },
+    {
+     "id": "n23",
+     "text": "rod tip snapped, Shimano 13ft float, spare section?"
+    },
+    {
+     "id": "n24",
+     "text": "fishing licence renew april, £35 ish"
+    },
+    {
+     "id": "n25",
+     "text": "Sheila moving 30 jan, promised to help with the van boxes"
+    },
+    {
+     "id": "n26",
+     "text": "slug nematodes order april, keep in fridge"
+    },
+    {
+     "id": "n27",
+     "text": "book a half day for Ruby's class assembly"
+    },
+    {
+     "id": "n28",
+     "text": "stair carpet fitter Lee coming 22 jan, move the shoes"
+    },
+    {
+     "id": "n29",
+     "text": "dad wants the racing on - sky sub £35, cancel the sports bit"
+    },
+    {
+     "id": "n30",
+     "text": "statins - GP review feb, fasting bloods first"
+    },
+    {
+     "id": "n31",
+     "text": "Pat's funeral... no, Pat's 80th, village hall 27 feb 7pm"
+    },
+    {
+     "id": "n32",
+     "text": "Ruby inhaler - blue one in school bag, brown at home morning + night"
+    },
+    {
+     "id": "n33",
+     "text": "tree surgeon quote £420 for sycamore, check TPO with council first"
+    },
+    {
+     "id": "n34",
+     "text": "my reading glasses +1.75, spare pair in the van door"
+    },
+    {
+     "id": "n35",
+     "text": "pick up Josh's PE kit from Mel's"
+    },
+    {
+     "id": "n36",
+     "text": "sloe gin - turn bottles weekly, ready by easter"
+    },
+    {
+     "id": "n37",
+     "text": "birthday card for Baz, pass it round"
+    },
+    {
+     "id": "n38",
+     "text": "thank you note to the neighbour for the jam"
+    },
+    {
+     "id": "n39",
+     "text": "Lynne's card, sign before nights"
+    },
+    {
+     "id": "n40",
+     "text": "grit for the front path, bag in the porch"
+    },
+    {
+     "id": "n41",
+     "text": "seed potatoes: Charlotte x 2kg, chit in egg boxes from feb"
+    },
+    {
+     "id": "n42",
+     "text": "rats under decking, council pest £65"
+    },
+    {
+     "id": "n43",
+     "text": "Josh maths tutor Mr Iqbal weds 5pm £25"
+    },
+    {
+     "id": "n44",
+     "text": "roof bars are in dad's garage behind the freezer"
+    },
+    {
+     "id": "n45",
+     "text": "school coats need names in, both kids"
+    },
+    {
+     "id": "n46",
+     "text": "Kelvin (dad's neighbour) has a key and will text if curtains stay shut"
+    },
+    {
+     "id": "n47",
+     "text": "top the car screen with that rain stuff"
+    },
+    {
+     "id": "n48",
+     "text": "kitchen tap dripping, 1/2in ceramic cartridge"
+    },
+    {
+     "id": "n49",
+     "text": "fence on left is ours per deeds, right is theirs"
+    },
+    {
+     "id": "n50",
+     "text": "handover Josh + Ruby sundays 6pm at the Sainsbury's car park"
+    },
+    {
+     "id": "n51",
+     "text": "cambelt due at 80k, currently 76,400, budget £450"
+    },
+    {
+     "id": "n52",
+     "text": "milk + teabags for dad on the way"
+    },
+    {
+     "id": "n53",
+     "text": "bleed bedroom radiator, key in the cutlery drawer"
+    },
+    {
+     "id": "n54",
+     "text": "hearing - ringing in left ear, mention at review"
+    },
+    {
+     "id": "n55",
+     "text": "dad's GP Dr Ashworth, Elm Tree practice, ask about swollen ankles"
+    },
+    {
+     "id": "n56",
+     "text": "Duke's harness broke, size L red one at Pets at Home"
+    },
+    {
+     "id": "n57",
+     "text": "attendance allowance form for dad, 30 pages, Age UK helps tuesdays"
+    },
+    {
+     "id": "n58",
+     "text": "manure delivery from Weston farm £30 a trailer, ring Kev 07700 900845"
+    },
+    {
+     "id": "n59",
+     "text": "trailer is lent to Sheila till after her move"
+    },
+    {
+     "id": "n60",
+     "text": "school ski trip deposit £100 for Josh by 12 jan, total £895"
+    },
+    {
+     "id": "n61",
+     "text": "wiper sizes 24in driver 19in passenger"
+    },
+    {
+     "id": "n62",
+     "text": "pick up bird seed for dad's feeder"
+    },
+    {
+     "id": "n63",
+     "text": "Energy: British Gas fix offered 11.2p, decide by friday"
+    },
+    {
+     "id": "n64",
+     "text": "new bulbs for the hall, bayonet 60w"
+    },
+    {
+     "id": "n65",
+     "text": "pie pastry from Pat: lard + butter half half, ice water"
+    },
+    {
+     "id": "n66",
+     "text": "dad's corned beef hash: waxy spuds, Lea & Perrins, crispy bottom"
+    },
+    {
+     "id": "n67",
+     "text": "old photos of mum - scan them for dad's birthday 23 may"
+    },
+    {
+     "id": "n68",
+     "text": "overtime sat 16th double time, put name down by weds"
+    },
+    {
+     "id": "n69",
+     "text": "dad likes the lemon puffs, two packs"
+    },
+    {
+     "id": "n70",
+     "text": "shift pattern: earlies wk of 4th, lates 11th, nights 18th"
+    },
+    {
+     "id": "n71",
+     "text": "water softener salt, 2 bags, B&Q"
+    },
+    {
+     "id": "n72",
+     "text": "home wifi Hyperoptic, router password on fridge magnet"
+    },
+    {
+     "id": "n73",
+     "text": "dad fell 11 nov in kitchen, tell physio, loose mat now binned"
+    },
+    {
+     "id": "n74",
+     "text": "ask Mel about Ruby's ballet shoes"
+    },
+    {
+     "id": "n75",
+     "text": "onion sets went in too late last yr - do mid march"
+    },
+    {
+     "id": "n76",
+     "text": "chiropodist for dad every 8 wks, Mrs Loveday, £35 she comes to him"
+    },
+    {
+     "id": "n77",
+     "text": "caravan in Borth 9-16 aug, ref HVN-28813"
+    },
+    {
+     "id": "n78",
+     "text": "homebrew bitter bottle on the 14th, prime half tsp sugar each"
+    },
+    {
+     "id": "n79",
+     "text": "Mel's (ex) turn for the kids xmas, mine new year"
+    },
+    {
+     "id": "n80",
+     "text": "Skoda MOT due 30 june, reg ends WFX"
+    },
+    {
+     "id": "n81",
+     "text": "Ruby wants a hamster. think about it. (no)"
+    },
+    {
+     "id": "n82",
+     "text": "fishing match Sunday 7th, peg draw 8am at Larford, maggots from the shop on friday"
+    },
+    {
+     "id": "n83",
+     "text": "freezer drawer cracked, part 00448032 from eSpares"
+    },
+    {
+     "id": "n84",
+     "text": "telly wall bracket needs M8 bolts"
+    },
+    {
+     "id": "n85",
+     "text": "blight on tomatoes aug, don't compost the leaves"
+    },
+    {
+     "id": "n86",
+     "text": "gas meter in cupboard by front door, key is triangle one on the hook"
+    },
+    {
+     "id": "n87",
+     "text": "towbar electrics dead, Halfords said fuse 32"
+    },
+    {
+     "id": "n88",
+     "text": "Duke (dog) worming tablet quarterly, 2 tabs he's 34kg"
+    },
+    {
+     "id": "n89",
+     "text": "charge the drill for Sheila's flat packs"
+    },
+    {
+     "id": "n90",
+     "text": "Shelley at the vets: Duke's insurance claim form, need invoice"
+    },
+    {
+     "id": "n91",
+     "text": "insurance Admiral ends 14 sept, ref P4418-77302"
+    },
+    {
+     "id": "n92",
+     "text": "return the hired carpet cleaner tues"
+    },
+    {
+     "id": "n93",
+     "text": "trampoline park voucher code JUMP-7QK2 expires June"
+    },
+    {
+     "id": "n94",
+     "text": "chilli recipe: dark choc square + marmite, leave overnight"
+    },
+    {
+     "id": "n95",
+     "text": "dig out the camping stove before august"
+    },
+    {
+     "id": "n96",
+     "text": "rhubarb crown from Pat, plant before it dries out"
+    },
+    {
+     "id": "n97",
+     "text": "Duke jabs 18 march, take the card"
+    },
+    {
+     "id": "n98",
+     "text": "Baz wants £5 for the retirement collection (Lynne)"
+    },
+    {
+     "id": "n99",
+     "text": "new football socks for darts night lol no, for Josh, navy"
+    },
+    {
+     "id": "n100",
+     "text": "Ruby wants plaits for picture day weds"
+    },
+    {
+     "id": "n101",
+     "text": "kennels Barkers Lodge booked 9-16 aug, deposit £40 paid"
+    },
+    {
+     "id": "n102",
+     "text": "Kevin at work covering my shift on the 9th, owe him one"
+    },
+    {
+     "id": "n103",
+     "text": "dad's hearing test moved to 3 march 14.20"
+    },
+    {
+     "id": "n104",
+     "text": "frozen meals delivery for dad mondays, account DV4417"
+    },
+    {
+     "id": "n105",
+     "text": "dad's pension letter - reply by 20th, ref PEN/66-2041"
+    },
+    {
+     "id": "n106",
+     "text": "his bank card PIN - NOT writing here"
+    },
+    {
+     "id": "n107",
+     "text": "defrost something for thursday"
+    },
+    {
+     "id": "n108",
+     "text": "water butt for the plot, look on freecycle"
+    },
+    {
+     "id": "n109",
+     "text": "canteen card top up £10"
+    },
+    {
+     "id": "n110",
+     "text": "LPA registered, ref 7000-4418-2290, copy in grey box file"
+    },
+    {
+     "id": "n111",
+     "text": "stop smoking: day count started 2 nov, patches step 2 from 14 dec"
+    },
+    {
+     "id": "n112",
+     "text": "allotment rent £42 due 1 april, plot 17B, pay Sheila"
+    },
+    {
+     "id": "n113",
+     "text": "forklift licence refresher 6 feb, take photocard"
+    },
+    {
+     "id": "n114",
+     "text": "credit card 0% ends 1 july, £1,240 left, move it"
+    },
+    {
+     "id": "n115",
+     "text": "CMS payment £310 20th"
+    },
+    {
+     "id": "n116",
+     "text": "ask Kev if the allotment shed roof felt is left over"
+    },
+    {
+     "id": "n117",
+     "text": "netflix password is the dog's name + year we got him"
+    },
+    {
+     "id": "n118",
+     "text": "Josh footy boots size 4, moulded not studs"
+    },
+    {
+     "id": "n119",
+     "text": "Pat wants her cake tin back"
+    },
+    {
+     "id": "n120",
+     "text": "plot inspection 2nd week of may, clear the brambles at back"
+    }
+   ],
+   "queries": [
+    {
+     "ask": "HVN-28813",
+     "want": "n77",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "what's TPX-009317",
+     "want": "n3",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "JUMP-7QK2",
+     "want": "n93",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "7000-4418-2290",
+     "want": "n110",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "part 00448032",
+     "want": "n83",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "DV4417",
+     "want": "n104",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "the Loveday one",
+     "want": "n76",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "SL-90312",
+     "want": "n14",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "PEN/66-2041",
+     "want": "n105",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "P4418-77302",
+     "want": "n91",
+     "kind": "exact-detail"
+    },
+    {
+     "ask": "breathing puffers for my daughter",
+     "want": "n32",
+     "kind": "other-words"
+    },
+    {
+     "ask": "who keeps an eye on my father's blinds",
+     "want": "n46",
+     "kind": "other-words"
+    },
+    {
+     "ask": "where do i swap the children at the weekend",
+     "want": "n50",
+     "kind": "other-words"
+    },
+    {
+     "ask": "vermin underneath the wooden platform",
+     "want": "n42",
+     "kind": "other-words"
+    },
+    {
+     "ask": "angling competition early start",
+     "want": "n82",
+     "kind": "other-words"
+    },
+    {
+     "ask": "the interest free deal running out in summer",
+     "want": "n114",
+     "kind": "other-words"
+    },
+    {
+     "ask": "getting my brew into glass",
+     "want": "n78",
+     "kind": "other-words"
+    },
+    {
+     "ask": "my pooch's parasite dose",
+     "want": "n88",
+     "kind": "other-words"
+    },
+    {
+     "ask": "timing belt on the motor is nearly at its limit",
+     "want": "n51",
+     "kind": "other-words"
+    },
+    {
+     "ask": "giving a pal a hand when they up sticks",
+     "want": "n25",
+     "kind": "other-words"
+    },
+    {
+     "ask": "that tumble my old man had",
+     "want": "n73",
+     "kind": "vague"
+    },
+    {
+     "ask": "the thing in the garden that needs permission maybe before cutting",
+     "want": "n33",
+     "kind": "vague"
+    },
+    {
+     "ask": "something about who owns which side boundary",
+     "want": "n49",
+     "kind": "vague"
+    },
+    {
+     "ask": "the form for dad's extra money that's really long",
+     "want": "n57",
+     "kind": "vague"
+    },
+    {
+     "ask": "that code on the machine that washes plates",
+     "want": "n7",
+     "kind": "vague"
+    },
+    {
+     "ask": "the pub game i'm in charge of",
+     "want": "n15",
+     "kind": "vague"
+    },
+    {
+     "ask": "the lorry-lifting course at work, the one i need ID for",
+     "want": "n113",
+     "kind": "vague"
+    },
+    {
+     "ask": "the farm guy who brings muck",
+     "want": "n58",
+     "kind": "vague"
+    },
+    {
+     "ask": "my son's trip to the snow and paying something",
+     "want": "n60",
+     "kind": "vague"
+    },
+    {
+     "ask": "when the telly says nothing is coming through",
+     "want": "n9",
+     "kind": "vague"
+    },
+    {
+     "ask": "alotment inspecton bramles",
+     "want": "n120",
+     "kind": "typo"
+    },
+    {
+     "ask": "wipper sizes",
+     "want": "n61",
+     "kind": "typo"
+    },
+    {
+     "ask": "chimny sweap certficate",
+     "want": "n8",
+     "kind": "typo"
+    },
+    {
+     "ask": "atendance allowence",
+     "want": "n57",
+     "kind": "typo"
+    },
+    {
+     "ask": "nematods for slugz",
+     "want": "n26",
+     "kind": "typo"
+    },
+    {
+     "ask": "overtme satuday duble",
+     "want": "n68",
+     "kind": "typo"
+    },
+    {
+     "ask": "bleed raditor kee",
+     "want": "n53",
+     "kind": "typo"
+    },
+    {
+     "ask": "chiropdist",
+     "want": "n76",
+     "kind": "typo"
+    },
+    {
+     "ask": "forklft refresha",
+     "want": "n113",
+     "kind": "typo"
+    },
+    {
+     "ask": "sloe jin botles",
+     "want": "n36",
+     "kind": "typo"
+    }
+   ]
+  }
+ ]
+}

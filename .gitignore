@@ -66,3 +66,12 @@ docs/evidence/loop/soak-partial.json
 # Python
 __pycache__/
 .venv/
+
+# screenshots that browser tests write on each run
+docs/evidence/chat-first/
+docs/evidence/signal/
+docs/verification-screenshots/
+
+# the search model and engine, fetched before a build (scripts/search/fetch-model.mjs)
+public/models/
+models/

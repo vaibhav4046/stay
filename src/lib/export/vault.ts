@@ -129,7 +129,7 @@ export function mailtoLink(summary: { subject: string; body: string }, to = ''):
  */
 const STOP = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'have', 'from', 'your', 'you', 'are', 'was', 'but', 'not', 'can', 'what', 'about', 'some', 'just', 'its', 'his', 'her', 'they', 'them', 'get', 'got', 'need', 'want']);
 const stem = (w: string) => w.replace(/(?:ing|ed|es|s)$/u, '');
-const terms = (s: string) => (s.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !STOP.has(w)).map(stem);
+export const terms = (s: string) => (s.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !STOP.has(w)).map(stem);
 
 export function relevantNotes(query: string, files: VaultFile[], limit = 3): string[] {
   const q = [...new Set(terms(query))];

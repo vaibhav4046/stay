@@ -8,6 +8,7 @@ import { StrategyPatternSummary } from '@/components/StrategyPatternSummary';
 import { weekTally, weekTallyLine } from '@/lib/coach/weekTally';
 import { PageSkeleton } from '@/components/PageSkeleton';
 import { PageHeading } from '@/components/PageHeading';
+import { FindNote } from '@/components/FindNote';
 import type { CoachSessionRecord } from '@/types/domain';
 
 const OUTCOME_LABEL: Record<string, { text: string; color: string }> = {
@@ -57,6 +58,7 @@ export default function HistoryPage() {
       )}
 
       <PageHeading className="mb-5">History</PageHeading>
+      <FindNote sessions={sessions} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] relative">
       <section className="card p-5 sm:p-6" aria-label="Your sessions">
         <p className="text-ink-2" data-testid="week-tally">{weekTallyLine(week)}</p>

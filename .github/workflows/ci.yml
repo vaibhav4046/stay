@@ -24,6 +24,7 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npx tsc --noEmit
       - run: node scripts/claims-lint.mjs
+      - run: node scripts/search/fetch-model.mjs
       - run: npx vitest run
       # pass/fail against the saved baseline; the table also lands in the run's summary
       - run: npm run eval:gate
@@ -33,7 +34,7 @@ jobs:
       - run: npm run data:false-alarms
       - run: npm run eval:score && npm run eval:timing
       - run: npm run test:db
-      - run: npx next build
+      - run: npm run build
   e2e:
     runs-on: ubuntu-latest
     services:
@@ -49,7 +50,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run db:migrate
-      - run: npx next build
+      - run: npm run build
       # the axe sweep has its own job below, so that each one finishes sooner and fails under its own name
       - run: npx playwright test --reporter=line --grep-invert "axe, every route and state"
   accessibility:
@@ -67,7 +68,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run db:migrate
-      - run: npx next build
+      - run: npm run build
       - run: npm run axe
   docker:
     runs-on: ubuntu-latest
@@ -144,7 +145,7 @@ jobs:
       - run: npx playwright install chromium
       - run: npx @guidepup/setup setup --ci
       - run: npx @guidepup/setup install
-      - run: npx next build
+      - run: npm run build
       - run: npx playwright test -c playwright.screenreader.config.mjs
       - name: What NVDA said
         if: always()

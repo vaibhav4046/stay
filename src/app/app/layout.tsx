@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { StayWordmark } from '@/components/StayMark';
 import { UrgentHelpButton } from '@/components/UrgentHelpButton';
 import { InstallPrompt } from '@/components/InstallPrompt';
-import { LatencyRecorder } from '@/components/lab/LatencyRecorder';
 import { CheckinInbox } from '@/components/CheckinInbox';
 import { useCheckinInbox } from '@/lib/push/inbox';
 import { usePublishNudgeContext } from '@/lib/push/context';
@@ -65,7 +64,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <InstallPrompt />
         <CheckinInbox items={inbox} onDismiss={dismiss} />
         {children}
-        <LatencyRecorder />
       </main>
 
       <nav

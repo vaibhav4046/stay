@@ -9,7 +9,8 @@ const isDev = process.env.NODE_ENV !== 'production';
 // What the page may load and connect to. Keys live in localStorage, so a script that should not be there must not run or phone home.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + (isDev ? " 'unsafe-eval'" : ''),
+  // 'wasm-unsafe-eval' lets the on-device search model run (WebAssembly); it does not allow eval of text
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + (isDev ? " 'unsafe-eval'" : ''),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob:",
@@ -28,6 +29,11 @@ const nextConfig = {
   // a self-contained server for the Docker image; `next start` and Vercel are unchanged
   output: process.env.STAY_STANDALONE ? 'standalone' : undefined,
   outputFileTracingRoot: __dirname,
+  // the server's meaning guard: the engine is loaded from node_modules, and it and the model go with the API routes
+  serverExternalPackages: ['onnxruntime-web'],
+  outputFileTracingIncludes: {
+    '/api/**': ['./models/safety/**', './node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{wasm,mjs}', './node_modules/onnxruntime-web/dist/ort.wasm.{mjs,min.mjs,min.js,js}'],
+  },
   async headers() {
     return [
       {

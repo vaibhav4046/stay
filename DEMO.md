@@ -27,7 +27,7 @@ Open http://localhost:3300/app/today. On the first visit answer the two question
 npm run eval:safety
 ```
 
-Say: "On new sentences the word rules miss 17 of 40. With Stay's own small model, which needs no key, 8 of 40; on a newer, harder set, 15 of 60. A provider's safety model is on as a further look when the server has a key."
+Say: "On new sentences the word rules miss 17 of 40. With Stay's own models, which need no key, 3 of 40. On the newest sealed set, far harder, the rules miss 88 of 100 and the app 26, with 13 false alarms. A provider's safety model is on as a further look when the server has a key."
 
 ## 1:10 Your data
 
