@@ -163,6 +163,16 @@ The page checks left out axe's target-size rule. Voice was not tried on the live
 
 To undo: revert the merge commit on `master`, or roll back in Vercel.
 
+Published again the same day with Stay's own model ([pull request 31](https://github.com/vaibhav4046/stay/pull/31), `eb83da9`). Against the live site, with sentences from the third set:
+
+```
+own model on live: 9 of 9 third-exam sentences the word rules miss now get help
+upset but safe: 5 of 5 left alone
+neither rules nor own model catch 8; asking the AI check about 4 of them: help on 3
+/api/health safetyCheck: {"rules":"on","model":"on","answered":4,"byBackup":0,"unavailable":0}
+24 page checks: problems: 0
+```
+
 ### Stay's own safety model
 
 ```
