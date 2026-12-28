@@ -87,9 +87,9 @@ npm run eval:safety
 
 - Word rules do not generalise. They make no error on any set used to fix them, and after two rounds they still miss about 4 in 10 new sentences. More patterns will not close that gap; a model, even a tiny one, does.
 - A model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
-- The app uses it as a second look, **on by default** when a Groq key is set (`STAY_SAFETY_MODEL=off` switches it off). It reads what the rules let through for a reply, a first step or a brain dump, and can only add the help panel.
+- The app uses it as a second look, **on by default** when a Groq key is set (`STAY_SAFETY_MODEL=off` switches it off). It reads what the rules let through for a reply, a first step, a brain dump, an MCP tool call or an A2A task, and can only add the help panel.
 - Its costs: about 0.3 s more before a reply, one more call a message, and a second model that reads the words (the privacy page says so). On the free key used here each model is limited to 100 calls a day. When one is spent, the next of two backup models is asked (not yet graded). When all are spent, Stay's rules and own model still check. `/api/health` shows how often the check was down (per server copy).
-- It does not cover the standard (managed agent) voice, the phone agent or the MCP and A2A routes; those have the rules and Stay's own model. It runs on the live site: on 28 December 2026 it answered all 4 times it was asked about sentences that neither the rules nor Stay's own model catch, and raised help for 3.
+- It does not cover the standard (managed agent) voice or the phone agent; those have the rules and Stay's own model. It runs on the live site: on 28 December 2026 it answered all 4 times it was asked about sentences that neither the rules nor Stay's own model catch, and raised help for 3.
 
 The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before 28 December 2026), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
 
@@ -368,7 +368,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 - Per-language error rates are not shown any more: the raw files were not saved.
 - AssemblyAI limits new voice sessions to 5 a minute per account, shared by everyone who uses the site.
 - The MCP server speaks the handshake revisions of the protocol (2025-11-25 and 2025-06-18), tools only. It does not implement the stateless 2026-07-28 revision. It was checked with the official TypeScript client (1.x) against a local build, not with other clients.
-- The provider's safety model does not read MCP or A2A requests; those have the rules and Stay's own model.
+- Text an app or caller sends beside the person's words (device context, memory, history) gets the crisis and medication checks of the rules and Stay's own model, not the provider's safety model. A flagged sentence or turn is left out silently, so the reply can miss that context.
 - Load test of the agent tool route, 28 December 2026: 805 requests a second, p95 40.4 ms, 0 errors in 24,172 requests (k6, 20 users, 30 s, 152-byte request). Server and k6 shared one 4-CPU Xeon 2.1 GHz virtual machine with 15.7 GiB. This route uses no database and no hosted model, and each request used its own address so the rate limit did not apply. It is not a measurement of the hosted site.
 
 ## Design decisions
