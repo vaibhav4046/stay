@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { normalizeConceptKey } from '@/lib/orb/lexicon';
 import { isSingleEmoji } from '@/lib/orb/points';
 import { callLlm } from '@/lib/llm/provider';

@@ -980,6 +980,23 @@ describe('FastSocket: the server stops a reply to a picture', () => {
     expect(events.find((e) => e.type === 'transcript.agent')?.text).toMatch(/cannot advise on medication/);
   });
 
+  it('an earlier unanswered dose question: the boundary is said once, and neither message is sent again', async () => {
+    fetchMock.mockResolvedValue(json({ safety: 'medication' }));
+    const { s } = await open();
+    s.send(JSON.stringify({ type: 'conversation.message', role: 'user', content: 'can I double my Vyvanse dose?' }));
+    s.send(JSON.stringify({ type: 'conversation.message', role: 'user', content: 'hello?' }));
+    s.send(JSON.stringify({ type: 'reply.create' }));
+    await tick(30);
+    expect(events.find((e) => e.type === 'transcript.agent')?.text).toMatch(/cannot advise on medication/);
+    fetchMock.mockResolvedValue(sse(text('Laundry first.')));
+    s.send(JSON.stringify({ type: 'conversation.message', role: 'user', content: 'the laundry' }));
+    s.send(JSON.stringify({ type: 'reply.create' }));
+    await tick(30);
+    const sent = JSON.parse(fetchMock.mock.calls.at(-1)![1].body as string).messages as Array<{ content: string }>;
+    expect(sent.map((m) => m.content)).not.toContain('can I double my Vyvanse dose?');
+    expect(sent.map((m) => m.content)).not.toContain('hello?');
+  });
+
   it('without a picture the same answer is left to the app, which already checked the persons own words (no double speech)', async () => {
     fetchMock.mockResolvedValue(json({ safety: 'medication' }));
     const { s } = await open();

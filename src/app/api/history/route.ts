@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { BATCH_MAX, SessionSchema } from '@/lib/history/schema';
 import { MAX_SESSIONS_PER_OWNER, db, guarded, hashKey, historyConfigured, ownerOf, readKey, setKeyCookie } from '@/lib/history/server';
 import { readBoundedJson } from '@/lib/security/apiGuard';

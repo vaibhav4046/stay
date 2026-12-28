@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
 import { callLlm, llmHeaders } from '@/lib/llm/provider';
 import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';

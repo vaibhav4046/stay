@@ -14,7 +14,7 @@ import { honestFailureMessage, isFailureLine } from '@/lib/conversation/response
 import { mayChangeLook, mayStartTimer } from '@/lib/conversation/capabilities';
 import { GATED_ACTIONS, mayDoAction } from '@/lib/conversation/actionGates';
 import { outcomeAsOpen } from '@/lib/voice/repairToolCall';
-import { MEDICAL_BOUNDARY_FIXED_MESSAGE } from '@/lib/safety/crisis';
+import { MEDICAL_BOUNDARY_FIXED_MESSAGE, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 import { byokHeaders } from '@/lib/byok/config';
 import { makeThinkFilter } from '@/lib/voice/thinkFilter';
 import { cleanReply } from '@/lib/voice/replyHygiene';
@@ -1519,6 +1519,13 @@ export class FastSocket {
     tick();
   }
 
+  /** Takes the person's messages that have had no answer out of the history, newest first. */
+  private dropUnanswered(): string[] {
+    const dropped: string[] = [];
+    while (this.history.at(-1)?.role === 'user') dropped.push(String(this.history.pop()?.content ?? ''));
+    return dropped;
+  }
+
   /** Stay's last line, so a bare yes can be tied to what Stay offered. */
   private lastAssistantLine(): string {
     const m = [...this.history].reverse().find((x) => x.role === 'assistant' && typeof x.content === 'string');
@@ -1614,8 +1621,17 @@ export class FastSocket {
       // (src/lib/safety/model.ts). Either way a crisis answer must show help: silence here would leave the person alone.
       if (image && safety === 'medication' && gen === this.genId) return this.speakOnly(MEDICAL_BOUNDARY_FIXED_MESSAGE);
       if (safety === 'crisis' && gen === this.genId) {
-        if (this.history.at(-1)?.role === 'user') this.history = this.history.slice(0, -1); // never sent on later
+        this.dropUnanswered(); // never sent on later
         this.emit({ type: 'safety.blocked', safety });
+        return this.finishSilently();
+      }
+      if (safety === 'medication' && gen === this.genId) {
+        // the app speaks the fixed reply itself for a dose question it just heard. When the server stopped this turn for an EARLIER
+        // unanswered one, the app heard nothing to stop, so it is said here. Either way those words are not sent again: the server
+        // reads every unanswered message, so keeping them would refuse every later turn.
+        const [latest, ...earlier] = this.dropUnanswered();
+        const asks = (words: string) => detectMedicationAdviceRequest(words).triggered;
+        if (earlier.some(asks) && !asks(latest)) return this.speakOnly(MEDICAL_BOUNDARY_FIXED_MESSAGE);
         return this.finishSilently();
       }
       if (message && gen === this.genId) return this.speakOnly(message);

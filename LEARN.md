@@ -131,3 +131,58 @@ Each part has two explanations: for an engineer, and for a five-year-old.
 3. **How do you stop one person from reading another's history?** No request carries a user id. The server finds the owner from the key, and each query filters by that owner. The primary key is `(owner_id, id)`, so equal ids do not collide.
 4. **Why did you pick App Runner's replacement, or not?** AWS closed App Runner to new customers in April 2026. API Gateway HTTP APIs cost less than a load balancer, but Stay streams its replies and I did not verify streaming through them. So I chose a load balancer, which costs most of the bill.
 5. **What would you do before real users?** Accounts with recovery, field encryption with a managed key, a data protection impact assessment, a scheduled purge, a shared rate limit, and a test restore of a backup.
+
+---
+
+# Safety and honesty fixes (December 2026)
+
+## 21. Read it before you shape it
+
+**Five-year-old.** A note can come folded inside a box inside a bag. Open everything and read it before you decide it is the wrong kind of box.
+
+**Engineer.** `String({ words: 'help me' })` is `[object Object]`, so a check that runs after coercion reads nothing. `stringsIn` (`src/lib/safety/stringsIn.ts`) walks the whole value, without recursion, and the crisis and medication gates read all of it. Only then does `argumentError` check the types, and a tool never runs on a coerced value. Order: safety, then validation, then the tool.
+
+**Why this and not a schema library alone?** A schema rejects the wrong shape and stops there. A person in danger would get "must be a string" instead of a helpline.
+
+## 22. A handshake is a hello
+
+**Five-year-old.** Before you play, you say "hi, I play these games". If your friend only knows other games, you both find out at once.
+
+**Engineer.** MCP clients of the 2025 revisions send `initialize`, the server answers with a protocol version and its capabilities, the client sends `notifications/initialized` (answered `202`, no body), then calls tools. An unknown `MCP-Protocol-Version` header gets `400`. The 2026-07-28 revision dropped the handshake; this server does not speak it, and the README says so.
+
+**Why hand-written and not the MCP SDK?** Five methods, no sessions, no streaming, and the route already has its own auth and rate limit. The official SDK is used as the test client, outside the app.
+
+## 23. Check everything you have not answered
+
+**Five-year-old.** If you ask two things and nobody answered the first, it still counts.
+
+**Engineer.** An interrupted turn leaves a user message with no reply. The crisis check already read all of them; the medication check read only the newest, so "hello?" could carry a dose question to the model. Now both read every unanswered message, and the app removes blocked messages from its history, or the next turn would be refused for ever. A server check and a client history are one system: change one and look at the other.
+
+## 24. A number on the front page
+
+**Five-year-old.** Do not say "I always catch it" if you sometimes drop it.
+
+**Engineer.** The landing page said crisis wording "pauses everything". On the newest blind set Stay's own checks miss 15 of 60 at-risk sentences (`npm run eval:safety`). Recall is the number a safety claim lives on, so it is stated where the claim is made.
+
+## 25. A new version can break a promise you made to the browser
+
+**Five-year-old.** A new toy may try to do something your house rules do not allow.
+
+**Engineer.** zod 4 builds validators with `new Function`. The Content Security Policy forbids eval, so browsers reported violations. Unit tests passed; only the browser test saw it. `src/lib/zod.ts` turns that off once. This is why upgrades get the end-to-end run, not only the unit tests.
+
+## Ten interview questions on these changes
+
+1. **Why run the safety check before validating types?** A person in danger should get help even if the request is malformed.
+2. **Why not recursion in `stringsIn`?** The body is untrusted; thousands of nested arrays could overflow the stack. A loop with a list cannot.
+3. **Protocol error or tool error for bad arguments?** A tool error (`isError: true`), so the calling model can read it and retry. An unknown tool is a protocol error.
+4. **Why `202` for a notification?** It has no id, so there is nothing to answer.
+5. **Which MCP clients can connect?** Those that speak the 2025-11-25 or 2025-06-18 handshake and send a bearer token. I checked the official TypeScript 1.x client only.
+6. **What is wrong with a static bearer token?** One secret for every caller: no identity, no scopes, no expiry. OAuth would give each caller its own short-lived token.
+7. **Can an app instruction turn the checks off?** No. It used to. Now it is checked itself, and unanswered messages are still checked.
+8. **What is still not covered?** The provider safety model does not read MCP or A2A requests, and Stay's own checks still miss messages.
+9. **What did you remove from the agent card, and why?** A placeholder signature, three endpoints with no route, and memory encryption that no code did. A claim with nothing behind it is worse than no claim.
+10. **What did the upgrade cost?** Two config changes: compile JSX for the new test runner, and stop zod using eval. `overrides` fixed two nested packages without a major upgrade of the storage library.
+
+## One change for you to make
+
+The "15 of 60" in `src/components/landing/Sections.tsx` is typed by hand, so it can go stale. Write a test that works out the miss count on the fourth set (start from `tests/unit/safetyEval.test.ts`) and fails if the landing text says a different number. Run it, change the number on purpose, watch it fail, then put it back. You can then explain in an interview how a public claim is held to a measurement.

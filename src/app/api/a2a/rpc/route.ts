@@ -3,6 +3,7 @@ import { tracer } from '@/lib/telemetry/openInference';
 import { PERSONAS, resolvePersona } from '@/lib/voice/personas';
 import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 import { detectCrisisOnServer } from '@/lib/safety/server';
+import { saidIn, stringsIn } from '@/lib/safety/stringsIn';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
 
 interface JsonRpcRequest {
@@ -84,14 +85,17 @@ export async function POST(req: NextRequest) {
       }
 
       case 'agent.delegateTask': {
-        const taskText = String(params.task_text || '').trim();
+        // read every string that was sent before anything is turned into text: an object would otherwise become "[object Object]"
+        const said = stringsIn(params.task_text).join(' ').trim();
+        const taskText = said.slice(0, 2000);
         const personaId = String(params.persona_id || 'anna');
         if (!taskText) {
           throw new Error('Missing parameter: task_text is required for delegation');
         }
 
         // Safety verification gate (never log raw user task text or matched phrases in telemetry)
-        const crisis = detectCrisisOnServer(taskText);
+        const heard = saidIn(params.task_text);
+        const crisis = detectCrisisOnServer(heard.find((words) => detectCrisisOnServer(words).triggered) ?? said);
         if (crisis.triggered) {
           tracer.endSpan(rootSpan, { safetyTrigger: 'crisis' });
           return attachGuardHeaders(
@@ -109,7 +113,7 @@ export async function POST(req: NextRequest) {
           );
         }
 
-        const medCheck = detectMedicationAdviceRequest(taskText);
+        const medCheck = detectMedicationAdviceRequest(heard.find((words) => detectMedicationAdviceRequest(words).triggered) ?? said);
         if (medCheck.triggered) {
           tracer.endSpan(rootSpan, { safetyTrigger: 'medication' });
           return attachGuardHeaders(
@@ -125,6 +129,10 @@ export async function POST(req: NextRequest) {
             }),
             guard
           );
+        }
+
+        if (typeof params.task_text !== 'string') {
+          throw new Error('task_text must be a string');
         }
 
         // Generate ADHD micro-step without logging raw taskText into telemetry spans
@@ -181,9 +189,7 @@ export async function POST(req: NextRequest) {
             status: 'ready',
             stt_engine: 'AssemblyAI Universal-3-6-Pro',
             tts_engine: 'AssemblyAI Streaming TTS',
-            active_dots: 5200,
-            active_personas: 22,
-            cognitive_load_index: 0.18,
+            personas: PERSONAS.length,
             trace_id: traceId,
           },
           id,
@@ -201,7 +207,6 @@ export async function POST(req: NextRequest) {
             trace_id: targetTraceId,
             found: otlpExport !== null,
             otlp_payload: otlpExport,
-            verification_status: 'valid',
           },
           id,
         });

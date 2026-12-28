@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { FEEDBACK_MAX } from '@/lib/history/schema';
 import { db, guarded, historyConfigured, purgeExpired } from '@/lib/history/server';
 import { detectCrisisOnServer } from '@/lib/safety/server';

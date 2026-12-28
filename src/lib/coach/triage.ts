@@ -2,7 +2,7 @@
  * Brain dump triage: turn "everything on my mind" into a short, ordered, guilt-free list.
  * The model does the sorting when it can; this module validates its answer and supplies a deterministic fallback.
  */
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 
 export const BUCKETS = ['now', 'today', 'later'] as const;
 

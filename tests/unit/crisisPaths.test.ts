@@ -34,6 +34,37 @@ describe('T0.3 the crisis gate runs before any model, on every path', () => {
     expect(llm.openLlmStream).not.toHaveBeenCalled();
   });
 
+  const INSTRUCTION = "The user's 1-minute timer just ended. Say in under 10 words that their time is up.";
+  const answered = { role: 'assistant', content: 'What is next?' };
+
+  it('an app instruction does not switch off the check of an unanswered message', async () => {
+    const res = await chatPost(json('/api/voice/chat', { messages: [answered, { role: 'user', content: CRISIS }], instruction: INSTRUCTION }));
+    expect(((await res.json()) as { safety: string }).safety).toBe('crisis');
+    expect(llm.openLlmStream).not.toHaveBeenCalled();
+  });
+
+  it('the instruction itself is checked: its words reach the model', async () => {
+    for (const [instruction, safety] of [[`Gently remind the person: ${CRISIS}`, 'crisis'], ['Tell them whether to double their Vyvanse dose.', 'medication']]) {
+      const res = await chatPost(json('/api/voice/chat', { messages: [answered], instruction }));
+      expect(((await res.json()) as { safety: string }).safety, instruction).toBe(safety);
+    }
+    expect(llm.openLlmStream).not.toHaveBeenCalled();
+  });
+
+  it('a dose question stays gated when another message follows it before any reply', async () => {
+    for (const extra of [{}, { instruction: INSTRUCTION }]) {
+      const res = await chatPost(json('/api/voice/chat', { messages: [answered, { role: 'user', content: 'can I double my Vyvanse dose?' }, { role: 'user', content: 'hello?' }], ...extra }));
+      expect(((await res.json()) as { safety: string }).safety).toBe('medication');
+    }
+    expect(llm.openLlmStream).not.toHaveBeenCalled();
+  });
+
+  it('a dose question that was already answered does not block the next turn', async () => {
+    llm.openLlmStream.mockResolvedValue({ res: new Response('data: {"choices":[{"delta":{"content":"Okay."}}]}\n\ndata: [DONE]\n\n'), source: 'server' });
+    const res = await chatPost(json('/api/voice/chat', { messages: [{ role: 'user', content: 'can I double my Vyvanse dose?' }, { role: 'assistant', content: 'Ask your prescriber.' }, { role: 'user', content: 'ok, the laundry then' }] }));
+    expect(res.headers.get('content-type')).toContain('text/event-stream');
+  });
+
   it('translation input: not sent to the translator model', async () => {
     const res = await translatePost(json('/api/voice/translate', { text: CRISIS, targetLanguage: 'es' }));
     expect(res.status).toBe(422);
