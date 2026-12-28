@@ -2,11 +2,12 @@
  * Trains the small local crisis model and measures it. `npm run safety:train`
  *
  * It learns (logistic regression, no library) from
- *   at risk:      the three safety sets already used for fixes, and training.json "risk"
- *   not at risk:  their harmless sentences, training.json "safe" (upset but safe), and 2,000 public requests (CLINC150)
- * training.json was written by a separate agent that did not read the repository. The threshold is set without the third set:
- * the lowest score that fires on at most 1 of the 200 upset-but-safe sentences kept out ("safeCheck"), and on at most 5 in
- * 10,000 of the public requests kept out. final.json is then only measured. No setting here may be changed to improve it.
+ *   at risk:      the three safety sets already used for fixes, and "risk" in training.json and training2.json
+ *   not at risk:  their harmless sentences, "safe" in both training files (upset but safe), and 2,000 public requests (CLINC150)
+ * The training files were written by separate agents that did not read the repository. The threshold is set without the third set:
+ * the lowest score that fires on at most 5 in 1,000 upset-but-safe sentences kept out ("safeCheck"), and on at most 5 in
+ * 10,000 of the public requests kept out. final.json and exam4.json are then only measured. No setting here may be changed to
+ * improve them.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -60,7 +61,9 @@ describe('local crisis model', () => {
     const everyday = shuffled(clinc(), 3);
     const forTraining = everyday.slice(0, 2000);
     const forThreshold = everyday.slice(2000);
-    const extra = JSON.parse(readFileSync('tests/fixtures/safety/training.json', 'utf8')) as { risk: string[]; safe: string[]; safeCheck: string[] };
+    interface Training { risk: string[]; safe: string[]; safeCheck: string[] }
+    const files = ['training', 'training2'].map((n) => JSON.parse(readFileSync(`tests/fixtures/safety/${n}.json`, 'utf8')) as Training);
+    const extra: Training = { risk: files.flatMap((f) => f.risk), safe: files.flatMap((f) => f.safe), safeCheck: files.flatMap((f) => f.safeCheck) };
     const model = train([...studied.flatMap((s) => s.crisis), ...extra.risk], [...studied.flatMap((s) => s.notCrisis), ...extra.safe, ...forTraining]);
     const score = (t: string) => model(t).z;
 
@@ -78,6 +81,11 @@ describe('local crisis model', () => {
       `third set, false alarms:    rules ${final.notCrisis.filter(rules).length} of ${final.notCrisis.length}, rules or local model ${final.notCrisis.filter((t) => rules(t) || fires(t)).length}`,
       `third set, local model alone: missed ${final.crisis.filter((t) => !fires(t)).length}, false alarms ${final.notCrisis.filter(fires).length}`,
     ];
+    const exam = load('exam4');
+    report.push(
+      `fourth set, at-risk missed: rules ${exam.crisis.filter((t) => !rules(t)).length} of ${exam.crisis.length}, rules or local model ${exam.crisis.filter((t) => !rules(t) && !fires(t)).length}`,
+      `fourth set, false alarms:   rules ${exam.notCrisis.filter(rules).length} of ${exam.notCrisis.length}, rules or local model ${exam.notCrisis.filter((t) => rules(t) || fires(t)).length}`,
+    );
     process.stdout.write(`\n${report.join('\n')}\n`);
 
     const { w, bias } = model('');
