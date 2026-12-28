@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
-import { APP_TOOL, buildServerVoiceSystemPrompt } from '@/lib/voice/agentTool';
+import { APP_TOOL, buildServerVoiceSystemPrompt, toolInstruction } from '@/lib/voice/agentTool';
 import { carriesAnswer } from '@/lib/conversation/sse';
 import { isOverloaded } from '@/lib/conversation/overload';
 import { isPersistentLowMood } from '@/lib/conversation/lowMood';
@@ -277,7 +277,7 @@ ${VISION_SYSTEM}` : serverSystemPrompt },
             type: 'function',
             function: {
               name: APP_TOOL.name,
-              description: APP_TOOL.description,
+              description: toolInstruction().description,
               // a timer is offered to the model only when the person asked for one or said yes to Stay's offer of one; the orb's shape
               // and colour only when the words ask for a different look
               parameters: withoutActions(APP_TOOL.parameters, [...(mayStartTimer(lastUser, recent) ? [] : ['timer_start']), ...(mayChangeLook(lastUser) ? [] : ['shape', 'color']), ...GATED_ACTIONS.filter((a) => !mayDoAction(a, lastUser, recent.at(-1) ?? ''))]),

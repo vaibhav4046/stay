@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { buildServerVoiceSystemPrompt, toolInstruction } from '@/lib/voice/agentTool';
 import { mayDoAction } from '@/lib/conversation/actionGates';
 import { mayStartTimer, unsupportedActionAnswer } from '@/lib/conversation/capabilities';
 
@@ -34,5 +35,15 @@ describe('the report card’s hidden buttons are offered now', () => {
     ['wrap_up', 'how do you sum up a long report'], ['resume', 'I need to update my resume'], ['style', 'that was a long day'],
   ])('%s stays closed for "%s"', (action, say) => {
     expect(mayDoAction(action, say)).toBe(false);
+  });
+});
+
+describe('the instruction about the app tool', () => {
+  it('is the measured one unless the new one is asked for', () => {
+    expect(buildServerVoiceSystemPrompt()).toContain('only when the user explicitly asks');
+    vi.stubEnv('STAY_TOOL_INSTRUCTION', 'v2');
+    expect(buildServerVoiceSystemPrompt()).toContain('call the tool: do not do it yourself in words');
+    expect(toolInstruction().description).toContain('break a task into steps');
+    vi.unstubAllEnvs();
   });
 });

@@ -41,3 +41,18 @@ if (rerun) {
   console.log(`\nRerun of the tool cases that had failed, after the fix (commit ${meta.commit}). Seen cases, not an independent score.`);
   line('now right', ran.filter((r) => r.pass).length, ran.length);
 }
+
+const runs = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.startsWith('tool-instruction-')).sort() : [];
+if (runs.length) {
+  console.log('\nButton pressing under different instructions (same sentences, same model; `open` also counts for showing a screen)');
+  for (const f of runs.reverse()) {
+    const { label, rows } = read(`${DIR}/${f}`);
+    const ran = rows.filter((r) => r.actions !== null);
+    const asked = ran.filter((r) => r.expect);
+    const quiet = ran.filter((r) => !r.expect);
+    const model = [...new Set(ran.map((r) => r.model))].join(', ');
+    console.log(`  ${label}  (${model}, ${ran.length} of ${rows.length} answered)`);
+    line('    asked: right button pressed', asked.filter((r) => r.actions.includes(r.expect)).length, asked.length);
+    line('    not asked: no button pressed', quiet.filter((r) => !r.actions.length).length, quiet.length);
+  }
+}
