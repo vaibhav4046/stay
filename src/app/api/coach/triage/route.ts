@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { callLlm, llmHeaders } from '@/lib/llm/provider';
 import { enforceLater, fallbackTriage, parseTriageReply, TRIAGE_SYSTEM } from '@/lib/coach/triage';
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
   }
   const { text } = parsed.data;
 
-  if (detectCrisisSignal(text).triggered) return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
+  if (detectCrisisOnServer(text).triggered) return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   if (detectMedicationAdviceRequest(text).triggered) return attachGuardHeaders(NextResponse.json({ safety: 'medication' }), guard);
   if (safetyModelOn() && (await modelSeesRisk(text))) return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
 

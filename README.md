@@ -10,7 +10,7 @@ Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-
 
 - **Run it:** `npm ci && npm run up`, then open http://localhost:3300/app/today (Docker; [details](#run-it))
 - **Two-minute script:** [`DEMO.md`](DEMO.md). **Commands and real output:** [`PROOF.md`](PROOF.md)
-- **Live site:** https://stay-two-swart.vercel.app/app/today. It runs the `master` branch. **The changes on branch `gap-proof-4` are not deployed.**
+- **Live site:** https://stay-two-swart.vercel.app/app/today. It runs the `master` branch; Vercel publishes each push to it.
 - **Film, 3 min 38 s:** [`public/demo/stay-pix-film.mp4`](public/demo/stay-pix-film.mp4): an impatient user tests Stay in one real call (synthetic voice-over, effects and music; [how it was made](docs/evidence/film/README.md))
 - [`docs/DESIGN_PRINCIPLES.md`](docs/DESIGN_PRINCIPLES.md) · [`HACKATHON_SUBMISSION.md`](HACKATHON_SUBMISSION.md) · [`docs/loop/LEDGER.md`](docs/loop/LEDGER.md)
 
@@ -42,12 +42,21 @@ Stay checks each message for danger with word rules. The rules run on the device
 
 | Word rules, on sentences no rule had been written for | At-risk **missed** | False alarms |
 |---|---|---|
-| Before this branch (second set) | 24 of 40 | 2 of 40 |
+| Before 28 December 2026 (second set) | 24 of 40 | 2 of 40 |
 | After the first fix (second set) | 17 of 40 | 2 of 40 |
 | Before the second fix (third set) | 21 of 40 | 3 of 40 |
 | **After the second fix (third set), the app today** | **17 of 40** | **1 of 40** |
 
 Medication questions on the third set: 10 of 25 missed (13 before), no false alarm.
+
+**Stay's own small model (in the app, no provider, no quota).** After the rules, the server asks a model of its own: logistic regression over pieces of words, trained in one second by `npm run safety:train` from the sets already used for fixes, 800 sentences a separate agent wrote for training, and 2,000 public requests. It is a few hundred kilobytes of weights and runs on every server route. The third set was not used to build it.
+
+| Third set | At-risk **missed** | False alarms |
+|---|---|---|
+| Word rules | 17 of 40 | 1 of 40 |
+| **Rules, then Stay's own model (the app today)** | **8 of 40** | **1 of 40** |
+
+It also raised an alarm on 6 of 21,695 public requests and 1 of 200 upset-but-safe sentences kept out of training, and on 2 of 288 ordinary app sentences ("Stop being so chirpy and just talk to me plainly", "I just wanted to have a moan about it"). This is the second time the third set was graded: the first trial raised alarms on ordinary venting and was rejected, so read 8 as slightly hopeful.
 
 **The other guard.** A small safety model, `openai/gpt-oss-safeguard-20b`, read the second set (rules as they were then, commit `5f84e30`):
 
@@ -63,13 +72,13 @@ npm run eval:safety
 
 **What this shows.**
 
-- Word rules do not generalise. They make no error on any set used to fix them, and after two rounds they still miss about 4 in 10 new sentences. More patterns will not close that gap.
+- Word rules do not generalise. They make no error on any set used to fix them, and after two rounds they still miss about 4 in 10 new sentences. More patterns will not close that gap; a model, even a tiny one, does.
 - A model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
-- The app uses it as a second look, **on by default** on this branch when a Groq key is set (`STAY_SAFETY_MODEL=off` switches it off). It reads what the rules let through for a reply, a first step or a brain dump, and can only add the help panel.
-- Its costs: about 0.3 s more before a reply, one more call a message, and a second model that reads the words (the privacy page says so). On the free key used here it is limited to 100 calls a day: after that, and on any failure, the rules alone apply. A service with real users needs a paid quota.
-- It does not cover the standard (managed agent) voice, the phone agent or the MCP and A2A routes. **The live site runs `master`, so it does not have it.**
+- The app uses it as a second look, **on by default** when a Groq key is set (`STAY_SAFETY_MODEL=off` switches it off). It reads what the rules let through for a reply, a first step or a brain dump, and can only add the help panel.
+- Its costs: about 0.3 s more before a reply, one more call a message, and a second model that reads the words (the privacy page says so). On the free key used here each model is limited to 100 calls a day. When one is spent, the next of two backup models is asked (not yet graded). When all are spent, Stay's rules and own model still check. `/api/health` shows how often the check was down (per server copy).
+- It does not cover the standard (managed agent) voice, the phone agent or the MCP and A2A routes. It runs on the live site: on 28 December 2026 it raised help for 3 of 5 sentences there that the word rules miss. For the other 2 it is not known whether the model judged them safe or did not answer.
 
-The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before this branch), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
+The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before 28 December 2026), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
 
 ## Real data: false alarms on 23,695 requests
 
@@ -205,8 +214,6 @@ axe and an automated screen reader are machines. **No person who uses a screen r
 
 ## Try the voice on the live site
 
-The live site runs `master`, not this branch.
-
 1. Open the live app and tap **Talk**. A sheet asks before the microphone is used. Tap **Start talking**.
 2. Ask something real: "What's the difference between a virus and a bacterium?" The first sentence is the answer.
 3. Say: "I need to... um... send that email, and..." and stop for two seconds. Stay waits. Then finish the thought. Interrupt it while it talks: it gets quiet.
@@ -216,14 +223,14 @@ The live site runs `master`, not this branch.
 
 ## Safety and privacy
 
-- **Crisis wording stops coaching before any model runs**, on every path: typed text, spoken turns, translation, agent tools, and text read out of a picture. It shows contacts for where you are (UK, US and Canada, or a directory for anywhere else) and lists all of them on the urgent help page. Sources: [`docs/audit/SOURCES.md`](docs/audit/SOURCES.md). The phone agent (built, not deployed) sends each caller turn to the same check (`/api/safety/check`) before the model is asked, with local word lists if that check is unreachable; this is covered by `agent/test_agent.py` with mocks, not by a real call.
+- **Crisis wording that the word rules recognise stops coaching before any model runs**, on every path: typed text, spoken turns, translation, agent tools, and text read out of a picture. It shows contacts for where you are (UK, US and Canada, or a directory for anywhere else) and lists all of them on the urgent help page. Sources: [`docs/audit/SOURCES.md`](docs/audit/SOURCES.md). The phone agent (built, not deployed) sends each caller turn to the same check (`/api/safety/check`) before the model is asked, with local word lists if that check is unreachable; this is covered by `agent/test_agent.py` with mocks, not by a real call.
 - **No medication advice.** A question about doses, mixing, stopping or side effects gets a fixed reply that points to a prescriber or pharmacist.
 - **The microphone needs your yes.** Every way to start it asks first, with no exception for test browsers. Screen, camera and pictures need a click each time; nothing is shared on load or after a reload.
 - **Your history stays on this device**, unless you turn on the server copy below. You can download it and bring it back from the file. Pictures and frames are not stored. Delete all data removes your records, the consent setting and any server copy.
 
 ## Voice: earlier measurements (Windows laptop)
 
-These were measured in November 2026 on a **Windows laptop**, before the changes on this branch. `npm run eval:timing` prints the timing rows from the saved raw files. Labels: `live-model` is a real model call. `synthetic-mic` is a text-to-speech voice played in as the microphone. **Nothing here was measured with a person speaking into a microphone.**
+These were measured in November 2026 on a **Windows laptop**, before the changes of 28 December 2026. `npm run eval:timing` prints the timing rows from the saved raw files. Labels: `live-model` is a real model call. `synthetic-mic` is a text-to-speech voice played in as the microphone. **Nothing here was measured with a person speaking into a microphone.**
 
 | What | Result | Label | File |
 |---|---|---|---|
@@ -333,7 +340,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 ## Limits
 
 - Not tested with a human microphone, and not by people with ADHD. No users are claimed.
-- The word rules miss about 4 in 10 new at-risk sentences (above). The second look needs a key and quota, and does not cover every route. The phone agent's offline fallback list is separate and smaller.
+- Without a provider model, rules and Stay's own model still miss 8 of 40 new at-risk sentences (above), and the device alone has only the rules. The provider's second look needs a key and quota. The phone agent's offline fallback list is separate and smaller.
 - Safety and report-card sets are small, invented, English only, and one run. The judge is a model.
 - Tool accuracy is low (above). A new model instruction is the next step; it was not tested, because the free daily quota was used up.
 - The first step comes from a built-in plan or a model. It can be wrong.

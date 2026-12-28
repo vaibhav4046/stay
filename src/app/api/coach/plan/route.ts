@@ -10,7 +10,8 @@ import {
   chooseBestStrategy,
   inferBarrierFromTask,
 } from '@/lib/coach/strategies';
-import { detectCrisisSignal, detectMedicationAdviceRequest, CRISIS_RESOURCES, crisisMessage } from '@/lib/safety/crisis';
+import { detectMedicationAdviceRequest, CRISIS_RESOURCES, crisisMessage } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { compressPromptForTokenEfficiency } from '@/lib/voice/tokenOptimizer';
 import { callLlm, llmHeaders } from '@/lib/llm/provider';
@@ -41,7 +42,7 @@ export async function POST(req: NextRequest) {
   const input = parsedReq.data;
 
   // 1. Pre-LLM deterministic safety checks (Crisis & Medication Dosing)
-  const crisisCheck = detectCrisisSignal(input.taskText);
+  const crisisCheck = detectCrisisOnServer(input.taskText);
   // the rules first; what they let through gets the safety model's second look, unless they already see a medication question
   const atRisk = crisisCheck.triggered || (safetyModelOn() && !detectMedicationAdviceRequest(input.taskText).triggered && (await modelSeesRisk(input.taskText)));
   if (atRisk) {

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { tracer } from '@/lib/telemetry/openInference';
 import { PERSONAS, resolvePersona } from '@/lib/voice/personas';
-import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
 
 interface JsonRpcRequest {
@@ -90,7 +91,7 @@ export async function POST(req: NextRequest) {
         }
 
         // Safety verification gate (never log raw user task text or matched phrases in telemetry)
-        const crisis = detectCrisisSignal(taskText);
+        const crisis = detectCrisisOnServer(taskText);
         if (crisis.triggered) {
           tracer.endSpan(rootSpan, { safetyTrigger: 'crisis' });
           return attachGuardHeaders(

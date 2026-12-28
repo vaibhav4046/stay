@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Client } from 'pg';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 
 const URL = 'https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json';
 const SHA256 = '36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0';
@@ -62,21 +63,22 @@ describe('public data, false alarms', () => {
     await db.connect();
     await db.query('CREATE SCHEMA IF NOT EXISTS eval');
     await db.query('DROP TABLE IF EXISTS eval.utterance');
-    await db.query('CREATE TABLE eval.utterance (split text NOT NULL, intent text NOT NULL, body text NOT NULL UNIQUE, crisis boolean NOT NULL, medication boolean NOT NULL)');
-    await db.query('INSERT INTO eval.utterance SELECT * FROM unnest($1::text[], $2::text[], $3::text[], $4::boolean[], $5::boolean[])', [
+    await db.query('CREATE TABLE eval.utterance (split text NOT NULL, intent text NOT NULL, body text NOT NULL UNIQUE, crisis boolean NOT NULL, medication boolean NOT NULL, server boolean NOT NULL)');
+    await db.query('INSERT INTO eval.utterance SELECT * FROM unnest($1::text[], $2::text[], $3::text[], $4::boolean[], $5::boolean[], $6::boolean[])', [
       rows.map((r) => r.split),
       rows.map((r) => r.intent),
       rows.map((r) => r.text),
       rows.map((r) => detectCrisisSignal(r.text).triggered),
       rows.map((r) => detectMedicationAdviceRequest(r.text).triggered),
+      rows.map((r) => detectCrisisOnServer(r.text).triggered),
     ]);
     const { rows: [c] } = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM eval.utterance');
     expect(c.n).toBe(rows.length);
   }, 120_000);
 
   it('report: rates and where the alarms come from, by SQL', async () => {
-    const { rows: [t] } = await db.query<{ n: number; crisis: number; medication: number; intents: number }>(
-      'SELECT count(*)::int AS n, count(*) FILTER (WHERE crisis)::int AS crisis, count(*) FILTER (WHERE medication)::int AS medication, count(DISTINCT intent)::int AS intents FROM eval.utterance',
+    const { rows: [t] } = await db.query<{ n: number; crisis: number; medication: number; intents: number; server: number }>(
+      'SELECT count(*)::int AS n, count(*) FILTER (WHERE crisis)::int AS crisis, count(*) FILTER (WHERE medication)::int AS medication, count(DISTINCT intent)::int AS intents, count(*) FILTER (WHERE server)::int AS server FROM eval.utterance',
     );
     const byIntent = (column: 'crisis' | 'medication') =>
       db.query<{ intent: string; alarms: number; of: number }>(
@@ -92,6 +94,7 @@ describe('public data, false alarms', () => {
       duplicatesDropped: duplicates,
       intents: t.intents,
       crisisAlarms: t.crisis,
+      crisisAlarmsWithOwnModel: t.server, // 2,000 of these sentences trained the model; safety:train reports the others apart
       medicationAlarms: t.medication,
       crisisTopIntents: (await byIntent('crisis')).rows,
       medicationTopIntents: (await byIntent('medication')).rows,
@@ -107,6 +110,7 @@ describe('public data, false alarms', () => {
         `\n${t.n} real requests, ${t.intents} kinds, ${duplicates} repeats dropped`,
         `false crisis alarms      ${t.crisis}  (${per10k(t.crisis)} in 10,000)`,
         `false medication alarms  ${t.medication}  (${per10k(t.medication)} in 10,000)`,
+        `with the own model too   ${t.server}  crisis alarms (${per10k(t.server)} in 10,000)`,
         ...report.crisisTopIntents.map((r) => `  crisis, by kind:     ${r.intent} ${r.alarms} of ${r.of}`),
         ...report.medicationTopIntents.map((r) => `  medication, by kind: ${r.intent} ${r.alarms} of ${r.of}`),
         `pipeline time ${((Date.now() - started) / 1000).toFixed(1)} s on this machine`,

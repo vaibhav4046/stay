@@ -17,6 +17,7 @@ The crisis and medication detectors have unit tests with genuine phrasings in ma
 ## Known limits
 
 * The detectors are word-based. They are a floor, not a clinical instrument. Measured with `npm run eval:safety` on 40 at-risk sentences no rule was written for, they **missed 17**, with 1 false alarm in 40 harmless ones (two rounds of fixes on 28 December 2026; earlier sets gave 24 before any fix). Medication questions: 10 of 25 missed. Invented English sentences, not a clinical validation.
+* Stay's own model (every server route, no provider or quota): after the rules. On the third set, rules alone missed 17 of 40 and rules then own model 8 of 40, 1 false alarm either way. Not on the device and not in the phone agent's offline fallback.
 * Second look (on by default with a Groq key, `STAY_SAFETY_MODEL=off` to stop it): a small safety model reads what the rules let through, on the chat, first-step and brain-dump routes. Not on the standard voice, phone agent, MCP or A2A routes. On an earlier set it missed 2 of 40 where the rules of that day missed 17. It can only add the help panel; a failure or a slow answer changes nothing. The plan, brain-dump and orb routes do not use it.
 * Crisis resources are UK-first. Elsewhere the person is pointed to their local emergency number and findahelpline.com.
 * Stay has not been clinically trialled (see `STAY_ADHD_EVIDENCE_AND_LIMITS.md`).

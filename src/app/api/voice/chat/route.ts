@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { APP_TOOL, buildServerVoiceSystemPrompt, toolInstruction } from '@/lib/voice/agentTool';
 import { carriesAnswer } from '@/lib/conversation/sse';
@@ -232,7 +233,7 @@ export async function POST(req: NextRequest) {
 
   // an app-started turn answers the instruction, not the person's last words (those were already checked, answered and gated on their own turn)
   const lastUser = instruction ? '' : [...clientMessages].reverse().find((m) => m.role === 'user')?.content || '';
-  if (detectCrisisSignal(lastUser).triggered) {
+  if (detectCrisisOnServer(lastUser).triggered) {
     return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   }
   if (detectMedicationAdviceRequest(lastUser).triggered) {

@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { buildDeterministicFirstStep } from '@/lib/coach/strategies';
 import { fallbackTriage } from '@/lib/coach/triage';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
-import { CRISIS_FIXED_MESSAGE, MEDICAL_BOUNDARY_FIXED_MESSAGE, detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { CRISIS_FIXED_MESSAGE, MEDICAL_BOUNDARY_FIXED_MESSAGE, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 
 export const runtime = 'nodejs';
 
@@ -120,7 +121,7 @@ export async function POST(req: NextRequest) {
 
       // crisis and medication gates come before any tool, as on every other path
       const toolInput = [args.taskText, args.rawThoughts].filter((v): v is string => typeof v === 'string').join(' ');
-      const toolSafety = detectCrisisSignal(toolInput).triggered ? 'crisis' : detectMedicationAdviceRequest(toolInput).triggered ? 'medication' : null;
+      const toolSafety = detectCrisisOnServer(toolInput).triggered ? 'crisis' : detectMedicationAdviceRequest(toolInput).triggered ? 'medication' : null;
       if (toolSafety) {
         return attachGuardHeaders(
           NextResponse.json({

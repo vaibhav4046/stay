@@ -5,6 +5,7 @@
   "duplicatesDropped": 5,
   "intents": 151,
   "crisisAlarms": 0,
+  "crisisAlarmsWithOwnModel": 6,
   "medicationAlarms": 1,
   "crisisTopIntents": [],
   "medicationTopIntents": [
