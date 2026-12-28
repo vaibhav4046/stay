@@ -1410,7 +1410,7 @@ export function StayHome({
           </p>
         )}
         <form
-          className="flex w-full items-center gap-1.5 rounded-2xl border border-line bg-surface/95 p-1.5 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md focus-within:border-accent"
+          className="flex w-full items-center gap-1.5 rounded-2xl border max-[379px]:flex-wrap border-line bg-surface/95 p-1.5 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md focus-within:border-accent"
           action="javascript:void(0);"
           onSubmit={(e) => {
             e.preventDefault();
@@ -1421,7 +1421,7 @@ export function StayHome({
         >
           <button
             type="button"
-            className={`btn btn-ghost h-11 w-11 shrink-0 !px-0 ${sheet === 'vision' || share ? 'text-accent' : ''}`}
+            className={`btn btn-ghost h-11 w-11 shrink-0 !px-0 max-[379px]:mr-auto ${sheet === 'vision' || share ? 'text-accent' : ''}`}
             onClick={() => setSheet(sheet === 'vision' ? null : 'vision')}
             aria-label="Show Stay something"
             aria-expanded={sheet === 'vision'}
@@ -1433,7 +1433,7 @@ export function StayHome({
           </button>
           <input
             ref={inputRef}
-            className="field h-11 min-w-0 flex-1 !border-0 !bg-transparent focus:!outline-none"
+            className="field h-11 min-w-0 flex-1 !border-0 !bg-transparent focus:!outline-none max-[379px]:order-first max-[379px]:basis-full"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {

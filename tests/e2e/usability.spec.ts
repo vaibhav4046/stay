@@ -1,6 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 
-/** Faults a person meets that axe does not name. Each of these failed before its fix (28 December 2026). */
+/**
+ * Faults a person meets that axe does not name. The field width and the two voice tests failed before their fixes
+ * (28 December 2026). The hidden-focus test passed already: it stays as a guard.
+ */
+
+test.use({ launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--mute-audio'] } });
 
 async function home(page: Page, more: Record<string, string> = {}) {
   await page.addInitScript((extra) => {
@@ -52,7 +57,7 @@ test.describe('on a 320 px phone', () => {
 });
 
 test.describe('when the voice cannot start', () => {
-  test.use({ permissions: ['microphone'], launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--mute-audio'] } });
+  test.use({ permissions: ['microphone'] });
 
   const refuseTokens = async (page: Page) => {
     await page.route('**/api/voice/fast-token**', (r) => r.fulfill({ status: 503, json: { error: 'SIMULATED' } }));

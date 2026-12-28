@@ -195,6 +195,7 @@ export const NATIVE_VOICE_FOR_LANG: Record<string, string> = NATIVE_PERSONA_FOR_
 export const AGENT_VERIFIED_LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'hi', 'ja', 'zh', 'ko', 'nl', 'ru', 'tr', 'ar', 'sv', 'no', 'da', 'fi', 'ro', 'vi', 'id', 'ms', 'he'] as const;
 /** Languages the fast path hears but the voice cannot speak: replies are written in Roman letters and spoken by the English voice. */
 const FAST_HEARS_ONLY = new Set(['hi']);
+const VOICE_UNAVAILABLE = 'Voice is not available right now. You can type below.';
 
 /** Commands a typed message may run on the device, without the model: panels and screens, corrections, pause and resume, language and voice. */
 const LOCAL_SAFE_COMMANDS = new Set<string>([
@@ -2087,6 +2088,16 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
     [disconnectVoiceSession, stopPlaybackQueue, speakDeterministicBoundary, playEarcon, chatByText]
   );
 
+  /** No ears at all: close what is open (the microphone included), and say so in words, so nobody waits at "Connecting". */
+  const giveUpVoice = useCallback(
+    (message: string) => {
+      disconnectVoiceSession();
+      setErrorMessage(message);
+      setVisualState('error');
+    },
+    [disconnectVoiceSession],
+  );
+
   const startNativeSpeechRecognition = useCallback(() => {
     if (typeof window === 'undefined') return;
     const SpeechRecognition =
@@ -2096,10 +2107,7 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
         .webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      setErrorMessage(
-        'Live speech recognition is unavailable in this browser. You can type in the box below.'
-      );
-      setVisualState('error');
+      giveUpVoice('Live speech recognition is unavailable in this browser. You can type in the box below.');
       return;
     }
 
@@ -2123,7 +2131,15 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
           ? navigator.language
           : 'en-US';
 
+      // some browsers accept start() and then say nothing at all
+      let started = false;
+      const watchdog = window.setTimeout(() => {
+        if (!started && speechRecRef.current === rec) giveUpVoice(VOICE_UNAVAILABLE);
+      }, 10_000);
+
       rec.onstart = () => {
+        started = true;
+        window.clearTimeout(watchdog);
         sessionReadyRef.current = true;
         setIsConnected(true);
         setVisualState('listening');
@@ -2231,10 +2247,14 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
       rec.onerror = (e: any) => {
         if (e.error === 'no-speech') return;
         if (e.error === 'not-allowed') {
-          setErrorMessage('Microphone access was denied. Please allow microphone permissions.');
-          setVisualState('error');
-          setIsConnected(false);
+          window.clearTimeout(watchdog);
+          giveUpVoice('Microphone access was denied. Please allow microphone permissions, or type below.');
           return;
+        }
+        // these do not get better by trying again; a network fault does, once listening has started
+        if (['service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error) || (e.error === 'network' && !started)) {
+          window.clearTimeout(watchdog);
+          giveUpVoice(VOICE_UNAVAILABLE);
         }
       };
 
@@ -2250,10 +2270,9 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
 
       rec.start();
     } catch {
-      setErrorMessage('Browser speech recognition unavailable. You can type in the box below.');
-      setVisualState('error');
+      giveUpVoice('Browser speech recognition unavailable. You can type in the box below.');
     }
-  }, [playEarcon, sendUserTextMessage]);
+  }, [playEarcon, sendUserTextMessage, giveUpVoice]);
 
   const startVoiceSessionInner = useCallback(async () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {

@@ -110,6 +110,11 @@ body {
   outline-offset: 2px;
   border-radius: 8px;
 }
+/* the composer and the tab bar float over the page: scrolling to a focused control leaves it clear of them (WCAG 2.4.11) */
+html:has([data-testid="composer"]) { scroll-padding-bottom: 9rem; }
+@media (max-width: 379px) { html:has([data-testid="composer"]) { scroll-padding-bottom: 12rem; } }
+@media (min-width: 640px) { html:has([data-testid="composer"]) { scroll-padding-bottom: 6rem; } }
+
 .font-display { font-family: var(--font-display); }
 .tnum { font-variant-numeric: tabular-nums; }
 
