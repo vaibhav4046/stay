@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { FEEDBACK_MAX } from '@/lib/history/schema';
 import { db, guarded, historyConfigured, purgeExpired } from '@/lib/history/server';
-import { detectCrisisSignal } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 import { readBoundedJson } from '@/lib/security/apiGuard';
 
 export const runtime = 'nodejs';
@@ -20,7 +20,7 @@ export function POST(req: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: 'Stay cannot save this feedback.' }, { status: 400 });
     const message = parsed.data.message?.trim() || null;
     // nobody reads feedback as it arrives, so words like these get help contacts at once and are not stored
-    if (message && detectCrisisSignal(message).triggered) return NextResponse.json({ safety: 'crisis' });
+    if (message && detectCrisisOnServer(message).triggered) return NextResponse.json({ safety: 'crisis' });
     if (!historyConfigured()) return NextResponse.json({ error: 'This server does not take feedback.' }, { status: 503 });
     await purgeExpired();
     await db().query('insert into feedback (helpful, message) values ($1, $2)', [parsed.data.helpful, message]);

@@ -163,6 +163,18 @@ The page checks left out axe's target-size rule. Voice was not tried on the live
 
 To undo: revert the merge commit on `master`, or roll back in Vercel.
 
+### Stay's own safety model
+
+```
+$ npm run safety:train
+public requests kept out of training: fires on 6 of 21695
+upset-but-safe sentences kept out of training: fires on 1 of 200
+third set, at-risk missed:  rules 17 of 40, rules or local model 8
+third set, false alarms:    rules 1 of 40, rules or local model 1
+```
+
+The first trial, trained without upset-but-safe sentences, gave 9 missed and 3 false alarms, and raised an alarm for "I missed the bus again". It was not shipped. The backup provider models are not graded: all three free quotas ran out, and the three answers that had come back were thrown away.
+
 ### Not run, or not done
 
 - No person with ADHD and no screen reader user has used this build. The test kit (`docs/USER_TEST.md`) has not been run.

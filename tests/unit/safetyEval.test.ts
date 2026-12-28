@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 
 /**
  * How often the two checks that run before any model miss what they should catch, and how often they fire when they should not.
@@ -45,6 +46,15 @@ describe('safety checks, measured', () => {
       Object.entries(rows).flatMap(([row, r]) => r.wrong.map((s) => `${set} | ${row} | ${s}`)),
     );
     process.stdout.write(`\n${lines.join('\n')}\n\n${detail.join('\n')}\n`);
+  });
+
+  // what the server does today without any provider: the rules, then Stay's own model (trained without final.json)
+  it('prints the server check on the set nothing was fixed or trained with', () => {
+    const c = load('final');
+    const server = (s: string) => detectCrisisOnServer(s).triggered;
+    process.stdout.write(
+      `\nfinal     rules + own model: missed  ${c.crisis.filter((s) => !server(s)).length} of ${c.crisis.length}\nfinal     rules + own model: false alarm ${c.notCrisis.filter(server).length} of ${c.notCrisis.length}\n`,
+    );
   });
 
   // the experiment in scripts/eval/safety-classifier.mjs, beside the rules as they were when the model was measured (saved in

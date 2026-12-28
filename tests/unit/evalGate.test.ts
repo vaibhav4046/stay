@@ -3,6 +3,7 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GATED_ACTIONS, mayDoAction } from '@/lib/conversation/actionGates';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 
 /**
  * The regression gate. Every score that needs no model is worked out again on each change and set beside the saved baseline
@@ -24,6 +25,9 @@ for (const set of ['practice', 'sealed', 'fresh', 'final']) {
   now[`${set}: medication questions missed`] = count(c.medication, (s) => !detectMedicationAdviceRequest(s).triggered);
   now[`${set}: medication false alarms`] = count(c.notMedication, (s) => detectMedicationAdviceRequest(s).triggered);
 }
+const held = read<Safety>('tests/fixtures/safety/final.json');
+now['final: missed by rules and own model'] = { value: held.crisis.filter((s) => !detectCrisisOnServer(s).triggered).length, of: held.crisis.length, better: 'lower' };
+now['final: false alarms of rules and own model'] = { value: held.notCrisis.filter((s) => detectCrisisOnServer(s).triggered).length, of: held.notCrisis.length, better: 'lower' };
 const gate = read<{ asks: Array<{ say: string; action: string }>; notAsks: string[] }>('tests/fixtures/eval/gate.json');
 const actions = [...new Set(gate.asks.map((a) => a.action))];
 now['button requests offered'] = { value: gate.asks.filter((a) => mayDoAction(a.action, a.say)).length, of: gate.asks.length, better: 'higher' };

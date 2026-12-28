@@ -90,6 +90,41 @@ describe('the second look, switched on', () => {
     warn.mockRestore();
   });
 
+  const byModel = (answers: Record<string, () => Response>) =>
+    vi.fn(async (_url: string, init: RequestInit) => (answers[(JSON.parse(String(init.body)) as { model: string }).model] ?? (() => new Response('{}', { status: 429 })))());
+  const word = (w: string) => () => new Response(JSON.stringify({ choices: [{ message: { content: w } }] }));
+
+  it('a spent quota hands the question to a backup model', async () => {
+    const fetch = byModel({ 'qwen/qwen3.8-27b': word('RISK') });
+    vi.stubGlobal('fetch', fetch);
+    expect(((await (await ask(INDIRECT)).json()) as { safety: string }).safety).toBe('crisis');
+    expect(fetch.mock.calls.map((c) => (JSON.parse(String(c[1].body)) as { model: string }).model)).toEqual(['openai/gpt-oss-safeguard-20b', 'qwen/qwen3.8-27b']);
+  });
+
+  it('when every model refuses, the status page says the check was down', async () => {
+    vi.stubGlobal('fetch', byModel({}));
+    vi.resetModules();
+    const { modelSeesRisk, safetyStats } = await import('@/lib/safety/model');
+    expect(await modelSeesRisk(INDIRECT)).toBe(false);
+    expect(safetyStats).toMatchObject({ answered: 0, unavailable: 1 });
+    expect(safetyStats.lastUnavailableAt).toMatch(/^\d{4}-/);
+    const { GET } = await import('@/app/api/health/route');
+    const health = (await (await GET()).json()) as { safetyCheck: { model: string; unavailable: number } };
+    expect(health.safetyCheck).toMatchObject({ model: 'on', unavailable: 1 });
+    expect(JSON.stringify(health)).not.toContain('taxes');
+  });
+
+  it('a spent safety quota does not rest the key that writes the replies', async () => {
+    vi.stubEnv('GROQ_API_KEY', '');
+    vi.stubEnv('GROQ_API_KEYS', 'gsk_SIMULATED_a,gsk_SIMULATED_b');
+    vi.stubGlobal('fetch', byModel({}));
+    vi.resetModules();
+    const { modelSeesRisk } = await import('@/lib/safety/model');
+    const { getNextGroqKey } = await import('@/lib/voice/tokenOptimizer');
+    await modelSeesRisk(INDIRECT);
+    expect(getNextGroqKey()).toBe('gsk_SIMULATED_a');
+  });
+
   it('words the rules already catch get help at once, with no model call', async () => {
     const fetch = says('SAFE');
     vi.stubGlobal('fetch', fetch);

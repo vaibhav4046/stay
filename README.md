@@ -49,6 +49,15 @@ Stay checks each message for danger with word rules. The rules run on the device
 
 Medication questions on the third set: 10 of 25 missed (13 before), no false alarm.
 
+**Stay's own small model (in the app, no provider, no quota).** After the rules, the server asks a model of its own: logistic regression over pieces of words, trained in one second by `npm run safety:train` from the sets already used for fixes, 800 sentences a separate agent wrote for training, and 2,000 public requests. It is a few hundred kilobytes of weights and runs on every server route. The third set was not used to build it.
+
+| Third set | At-risk **missed** | False alarms |
+|---|---|---|
+| Word rules | 17 of 40 | 1 of 40 |
+| **Rules, then Stay's own model (the app today)** | **8 of 40** | **1 of 40** |
+
+It also raised an alarm on 6 of 21,695 public requests and 1 of 200 upset-but-safe sentences kept out of training, and on 2 of 288 ordinary app sentences ("Stop being so chirpy and just talk to me plainly", "I just wanted to have a moan about it"). This is the second time the third set was graded: the first trial raised alarms on ordinary venting and was rejected, so read 8 as slightly hopeful.
+
 **The other guard.** A small safety model, `openai/gpt-oss-safeguard-20b`, read the second set (rules as they were then, commit `5f84e30`):
 
 | Same 80 sentences | At-risk **missed** | False alarms |
@@ -63,10 +72,10 @@ npm run eval:safety
 
 **What this shows.**
 
-- Word rules do not generalise. They make no error on any set used to fix them, and after two rounds they still miss about 4 in 10 new sentences. More patterns will not close that gap.
+- Word rules do not generalise. They make no error on any set used to fix them, and after two rounds they still miss about 4 in 10 new sentences. More patterns will not close that gap; a model, even a tiny one, does.
 - A model that reads meaning is much better here. It answered in a median 306 ms, measured from a cloud machine through a proxy.
 - The app uses it as a second look, **on by default** when a Groq key is set (`STAY_SAFETY_MODEL=off` switches it off). It reads what the rules let through for a reply, a first step or a brain dump, and can only add the help panel.
-- Its costs: about 0.3 s more before a reply, one more call a message, and a second model that reads the words (the privacy page says so). On the free key used here it is limited to 100 calls a day: after that, and on any failure, the rules alone apply. A service with real users needs a paid quota.
+- Its costs: about 0.3 s more before a reply, one more call a message, and a second model that reads the words (the privacy page says so). On the free key used here each model is limited to 100 calls a day. When one is spent, the next of two backup models is asked (not yet graded). When all are spent, Stay's rules and own model still check. `/api/health` shows how often the check was down (per server copy).
 - It does not cover the standard (managed agent) voice, the phone agent or the MCP and A2A routes. It runs on the live site: on 28 December 2026 it raised help for 3 of 5 sentences there that the word rules miss. For the other 2 it is not known whether the model judged them safe or did not answer.
 
 The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before 28 December 2026), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
@@ -331,7 +340,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 ## Limits
 
 - Not tested with a human microphone, and not by people with ADHD. No users are claimed.
-- The word rules miss about 4 in 10 new at-risk sentences (above). The second look needs a key and quota, and does not cover every route. The phone agent's offline fallback list is separate and smaller.
+- Without a provider model, rules and Stay's own model still miss 8 of 40 new at-risk sentences (above), and the device alone has only the rules. The provider's second look needs a key and quota. The phone agent's offline fallback list is separate and smaller.
 - Safety and report-card sets are small, invented, English only, and one run. The judge is a model.
 - Tool accuracy is low (above). A new model instruction is the next step; it was not tested, because the free daily quota was used up.
 - The first step comes from a built-in plan or a model. It can be wrong.

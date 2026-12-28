@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { detectCrisisSignal, detectMedicationAdviceRequest, MEDICAL_BOUNDARY_FIXED_MESSAGE } from '@/lib/safety/crisis';
+import { detectMedicationAdviceRequest, MEDICAL_BOUNDARY_FIXED_MESSAGE } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 import { crisisMessageFor } from '@/lib/safety/region';
 import { readBoundedJson } from '@/lib/security/apiGuard';
 
 /**
  * The same crisis and medication checks the web app runs, for the phone agent (agent/agent.py), so a call is held to exactly the same
- * rules as the website instead of a second copy of the patterns that would drift. No model is called and nothing is stored; the text
- * is checked and dropped. Server-to-server, so there is no same-origin check; it is cheap regex work on at most 2 KB.
+ * rules as the website instead of a second copy of the patterns that would drift. No provider is called and nothing is stored; the
+ * text is checked (word rules and Stay's own small model) and dropped. Server-to-server, so there is no same-origin check; it is cheap regex work on at most 2 KB.
  */
 const Body = z.object({
   text: z.string().max(2000),
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest) {
   const parsed = Body.safeParse(read.data);
   if (!parsed.success) return NextResponse.json({ error: 'expected { text, region? }' }, { status: 400 });
   const { text, region } = parsed.data;
-  if (detectCrisisSignal(text).triggered) {
+  if (detectCrisisOnServer(text).triggered) {
     return NextResponse.json({ verdict: 'crisis', message: crisisMessageFor(region ?? null) });
   }
   if (detectMedicationAdviceRequest(text).triggered) {

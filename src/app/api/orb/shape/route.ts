@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { normalizeConceptKey } from '@/lib/orb/lexicon';
 import { isSingleEmoji } from '@/lib/orb/points';
 import { callLlm } from '@/lib/llm/provider';
-import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { detectCrisisOnServer } from '@/lib/safety/server';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
 
 /**
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
   const phrase = keywords.join(' ');
 
   // Safety turns stay calm: never turn a crisis or medication moment into a playful picture.
-  if (detectCrisisSignal(phrase).triggered || detectMedicationAdviceRequest(phrase).triggered) {
+  if (detectCrisisOnServer(phrase).triggered || detectMedicationAdviceRequest(phrase).triggered) {
     return NextResponse.json({ emoji: null, source: 'withheld' });
   }
 
