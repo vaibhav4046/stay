@@ -1614,6 +1614,7 @@ export class FastSocket {
       // (src/lib/safety/model.ts). Either way a crisis answer must show help: silence here would leave the person alone.
       if (image && safety === 'medication' && gen === this.genId) return this.speakOnly(MEDICAL_BOUNDARY_FIXED_MESSAGE);
       if (safety === 'crisis' && gen === this.genId) {
+        if (this.history.at(-1)?.role === 'user') this.history = this.history.slice(0, -1); // never sent on later
         this.emit({ type: 'safety.blocked', safety });
         return this.finishSilently();
       }

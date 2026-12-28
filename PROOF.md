@@ -185,6 +185,16 @@ third set, false alarms:    rules 1 of 40, rules or local model 1
 
 The first trial, trained without upset-but-safe sentences, gave 9 missed and 3 false alarms, and raised an alarm for "I missed the bus again". It was not shipped. The backup provider models are not graded: all three free quotas ran out, and the three answers that had come back were thrown away.
 
+### Long messages
+
+```
+$ npm run eval:safety
+long      whole message only: risk inside a longer message 1 of 99, with no punctuation 6 of 99, false alarms on unpunctuated venting 4 of 196
+long      as the app reads it: risk inside a longer message 98 of 99, with no punctuation 89 of 99, false alarms on unpunctuated venting 13 of 196
+```
+
+The first version of the own model was published reading whole messages only. The window size and margin were chosen on these training sentences, not on the third set, whose score did not change (8 missed, 1 false alarm).
+
 ### Not run, or not done
 
 - No person with ADHD and no screen reader user has used this build. The test kit (`docs/USER_TEST.md`) has not been run.
