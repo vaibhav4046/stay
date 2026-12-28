@@ -126,6 +126,18 @@ Faults found by a person looking at the screens, or by a new test, each fixed af
 | Sign-in dialog | Did not take focus or close on Escape |
 | "Can we play a focus game?" | Answered "I can't open other apps" |
 
+### Screen reader, and the triage service
+
+The `screen-reader` job (Windows, NVDA 3 tests) passed on `8d59957`. What NVDA said on urgent help before the fix:
+
+```
+If you might be in danger, talk to a person now, dialog | list, with 7 items, findahelpline dot com, link | 999, link | 111, link
+```
+
+The numbers had no context. Each link is now named with its number and service (`dfa63c7`); `usability.spec.ts` failed first.
+
+`services/triage`: 11 tests. Run for real beside the built app with no model key, the three routes answered `sorted`, `needs_human` and `medication`, and neither log held the words sent.
+
 ### A review of this pass
 
 A second agent reviewed the app changes. It found eight real faults that this pass had made or left. The worst: an exception added for "overdosed on coffee" also silenced "I've overdosed on caffeine pills", which was caught before this branch. All eight are fixed in `774d177`; 19 tests for the detector and key-pool faults failed first. The two voice fixes (the watchdog during the microphone question, and all-day reconnect) have no test of their own. The scores did not move (`npm run eval:gate`: no line better or worse).
@@ -136,9 +148,9 @@ A clone of `gap-proof-4` from GitHub at `4ab0bd4`, `npm ci`, then `docker compos
 
 ### Not run, or not done
 
-- No person with ADHD and no screen reader user has used this build.
+- No person with ADHD and no screen reader user has used this build. The test kit (`docs/USER_TEST.md`) has not been run.
 - Kubernetes ran only on a throwaway cluster in CI. Terraform was never applied. Nothing was deployed.
-- The report card ran once. The free daily quota then ran out, so a new tool instruction was not tried.
+- The report card ran once. The free daily quotas of both models then ran out, so the new tool instruction is in the code but switched off and not measured.
 - Voice was not measured again.
 
 ## Earlier: the history API (27 December 2026, Windows laptop)

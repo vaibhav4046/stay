@@ -27,7 +27,8 @@ Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-
 | Cost and latency | Measured token counts priced from the public list | `npm run eval:cost`, `eval:timing` |
 | Agents and MCP | A typed app tool (zod), an MCP route (`src/app/api/mcp`), a phone agent (mocks only) | `npx vitest run` |
 | Containers and cloud | Docker Compose, Kubernetes on a throwaway cluster in CI, Terraform (validated only) | [CI](.github/workflows/ci.yml) |
-| Accessibility | axe on every route and state at two widths | `npm run axe` |
+| Accessibility | axe on every route and state at two widths, and a real screen reader (NVDA) on the main screens | `npm run axe`, the `screen-reader` job |
+| FastAPI and LangGraph | [A triage service](services/triage/README.md) with typed answers and a pause for human review | `python -m pytest` in `services/triage` |
 
 ## The problem
 
@@ -118,7 +119,7 @@ Product model `openai/gpt-oss-120b`, judge `qwen/qwen3.8-27b`, commit `f5d1e5d`.
 **Tool accuracy is the weak part.** Two causes, found from the saved replies:
 
 1. The app offers a button to the model only when word rules match. On 60 requests no rule was written for, the rules offered it 31 times before and **36 times now**. Ordinary talk opened one 5 times in 40, before and after. `npm run eval:tools`
-2. When the button is offered, the model often answers in words. After the fix, the 12 failed cases ran again: 4 of 12 pressed the button. These are the cases the fix was made for, so this is not a new score.
+2. When the button is offered, the model often answers in words. After the fix, the 12 failed cases ran again: 4 of 12 pressed the button. These are the cases the fix was made for, so this is not a new score. A new instruction for this is in the code, switched off (`STAY_TOOL_INSTRUCTION=v2`), until it is measured.
 
 ## How it works
 
@@ -185,6 +186,7 @@ npm run dev
 | Types and unit tests | `npx tsc --noEmit && npx vitest run` |
 | Database tests (real PostgreSQL) | `npm run db:up && npm run test:db` |
 | Score gate and public-data pipeline | `npm run eval:gate`, `npm run db:up && npm run data:false-alarms` |
+| Triage service | `cd services/triage && python -m pytest -q` |
 | Kubernetes (needs a cluster) | the `kubernetes` job in [CI](.github/workflows/ci.yml) is the script |
 | Browser tests | `npm run build && npx playwright test` |
 | axe on every route and state, desktop and 320 px | `npm run axe` |
@@ -197,7 +199,9 @@ Reviewing with an AI coding agent? [`REVIEWERS.md`](REVIEWERS.md) has the file m
 
 `npm run axe` runs axe with WCAG 2.0, 2.1 and 2.2 A and AA rules and axe's best practices, at all impact levels, on 91 states at two widths (1280 px and 320 px): 182 checks. It also fails on sideways scrolling. The first run, on 180 checks, failed 52 (some through faults in the test itself); the faults are fixed. Target size is judged with the floating bars laid into the page, and a separate test checks that a focused control is not hidden under them.
 
-axe checks what a machine can check. **No screen reader user and no person with ADHD has tested this.**
+A `screen-reader` job drives the home screen, urgent help and settings with NVDA on Windows and prints what it said. Listening found a fault axe did not: urgent help numbers were announced as "999, link" with nothing to say what each was for. They now are.
+
+axe and an automated screen reader are machines. **No person who uses a screen reader and no person with ADHD has tested this.** The kit for that is [`docs/USER_TEST.md`](docs/USER_TEST.md); it has not been run.
 
 ## Try the voice on the live site
 

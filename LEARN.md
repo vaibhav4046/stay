@@ -112,6 +112,18 @@ Each part has two explanations: for an engineer, and for a five-year-old.
 
 **Five-year-old.** You told the alarm to ignore toast smoke. Check it still rings when the toaster is on fire.
 
+## 19. A screen reader hears, it does not see
+
+**Engineer.** axe checks that a control has a name. It cannot tell that the name is useless out of context. Driving NVDA showed two links called "999" and "111" with nothing else.
+
+**Five-year-old.** Close your eyes. If someone only says "button, button", which one do you press?
+
+## 20. Pause for a grown-up (LangGraph)
+
+**Engineer.** A graph with a checkpointer can stop at a node (`interrupt`) and resume later with a person's answer. Put the urgent reply before the pause: a safety message must not wait in a queue.
+
+**Five-year-old.** Shout "careful!" first. Then go and fetch a grown-up.
+
 ## Five interview questions
 
 1. **Why a cookie and not a token in localStorage?** A script on the page can read localStorage and send the token away. It cannot read an HttpOnly cookie. It can still act while the page is open.
