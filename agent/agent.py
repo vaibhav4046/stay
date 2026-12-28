@@ -28,6 +28,9 @@ load_dotenv()
 logger = logging.getLogger("stay-phone")
 logger.setLevel(logging.INFO)
 
+# /api/safety/check reads 4 KB, and the JSON sent writes a non-ASCII letter as 6 bytes: so a turn goes in pieces this long,
+# and each repeats the end of the one before, so that no phrase is cut in two
+PIECE, OVERLAP = 600, 200
 STAY_URL = os.getenv("STAY_URL", "https://stay-two-swart.vercel.app").rstrip("/")
 GROQ_BASE = "https://api.groq.com/openai/v1"
 VOICE_ID = os.getenv("ASSEMBLYAI_VOICE_ID", "49c443a4-8a1d-5f7e-b70b-98bdbd9823c3")
@@ -86,28 +89,49 @@ def local_verdict(text: str) -> tuple[str, str | None]:
     return "ok", None
 
 
+def _pieces(text: str) -> list[str]:
+    """The turn in pieces of at most PIECE characters, cut between words where there is a space."""
+    pieces = []
+    while len(text) > PIECE:
+        cut = text.rfind(" ", OVERLAP + 1, PIECE)
+        cut = PIECE if cut < 0 else cut
+        pieces.append(text[:cut])
+        back = text.find(" ", cut - OVERLAP, cut)
+        text = text[back + 1 if back >= 0 else cut - OVERLAP :]
+    return [*pieces, text]
+
+
 async def check_safety(text: str, region: str | None, http: aiohttp.ClientSession | None = None) -> tuple[str, str | None]:
     """The web app's verdict for these words: ('crisis' | 'medication' | 'ok', message to say). Falls back to the local lists."""
-    body = {"text": text[:2000], **({"region": region} if region else {})}
     own = http is None
     session = http or aiohttp.ClientSession()
+    try:
+        found = await asyncio.gather(*(_ask_web(piece, region, session) for piece in _pieces(text)))
+    finally:
+        if own:
+            await session.close()
+    for wanted in ("crisis", "medication"):
+        for answer in found:
+            if answer and answer[0] == wanted:
+                return answer
+    # the local list can only add a stop the web check missed, never lift one; it reads the whole turn
+    return local_verdict(text)
+
+
+async def _ask_web(piece: str, region: str | None, session: aiohttp.ClientSession) -> tuple[str, str | None] | None:
+    """One piece's verdict from the web app, or None when it cannot be had."""
+    body = {"text": piece, **({"region": region} if region else {})}
     try:
         async with session.post(f"{STAY_URL}/api/safety/check", json=body, timeout=aiohttp.ClientTimeout(total=2.5)) as res:
             if res.status == 200:
                 data = await res.json()
                 verdict = data.get("verdict")
                 if verdict in ("crisis", "medication", "ok"):
-                    # the local list can only add a stop the web check missed, never lift one
-                    if verdict == "ok":
-                        return local_verdict(text)
                     return verdict, data.get("message")
             logger.warning("safety check answered %s; using the local lists", res.status)
     except Exception as err:  # noqa: BLE001 - any failure falls back to the local lists
         logger.warning("safety check unreachable (%s); using the local lists", err)
-    finally:
-        if own:
-            await session.close()
-    return local_verdict(text)
+    return None
 
 
 class StayPhone(Agent):

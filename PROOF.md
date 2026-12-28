@@ -2,6 +2,32 @@
 
 Each claim has a command and its real output. All data is simulated or public.
 
+## Client text, long phone turns and the agent routes (28 December 2026)
+
+Machine: a Windows 11 laptop, Node 24.22.3. Code at `18b7d35`. No provider was called: the model is a stand-in in these tests.
+
+```
+$ npx vitest run
+ Test Files  138 passed | 1 skipped (139)
+      Tests  1992 passed | 1 skipped (1993)     (1973 passed before these changes)
+$ npx tsc --noEmit            # no output
+$ npm run eval:gate && npm run eval:safety && npm run eval:tools     # all pass
+$ uv run --no-project --with-requirements agent/requirements.txt --with pytest pytest agent/test_agent.py -q
+21 passed
+$ npx playwright test safetyAndPrivacy typedChat standardVoiceSafety chatPanels
+  29 passed
+$ npx playwright test chatPanels --repeat-each=8
+  80 passed
+```
+
+The one recorded local failure of `chatPanels.spec.ts` (below, an older browser that names a style value `flow-start`) did not occur with the browser the test library asks for.
+
+| Bug | Effect | Test |
+|---|---|---|
+| Device context, memory, history and tool calls sent by a client reached the model unchecked | Crisis words or an order about medication could steer a reply | `tests/unit/clientText.test.ts` |
+| `targetLanguage` was any 32 characters, inside the system prompt | A caller could add an instruction to the translator | the same file |
+| The phone agent checked the first 2,000 characters only; above about 680 non-ASCII characters the check refused the request | Later words were judged by the short offline list only | `agent/test_agent.py` |
+
 ## The quality pass (28 December 2026)
 
 Machine: a Linux cloud container, 4 CPUs, Node 22.24.0, Docker 29.10.2. **Latency and load numbers below this pass come from a Windows laptop and keep that label.** Commit for the command outputs in this part: `9d417d3`; the unit tests were run again at `774d177`, after the review fixes.
