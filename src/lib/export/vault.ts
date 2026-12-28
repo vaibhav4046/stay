@@ -123,23 +123,35 @@ export function mailtoLink(summary: { subject: string; body: string }, to = ''):
 }
 
 /**
- * Whole-vault retrieval: the few notes that matter for what was just said, by plain word overlap (no model, no upload). Used so a long
- * history never has to be sent whole: only the best two or three lines go to the model, as data.
+ * Whole-vault retrieval: the few notes that matter for what was just said (no model, no upload). Used so a long history never has
+ * to be sent whole: only the best two or three lines go to the model, as data. BM25, the textbook ranking formula of search
+ * engines, with very light stemming. Measured against plain word overlap: `npm run eval:retrieval`.
  */
+const STOP = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'have', 'from', 'your', 'you', 'are', 'was', 'but', 'not', 'can', 'what', 'about', 'some', 'just', 'its', 'his', 'her', 'they', 'them', 'get', 'got', 'need', 'want']);
+const stem = (w: string) => w.replace(/(?:ing|ed|es|s)$/u, '');
+const terms = (s: string) => (s.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !STOP.has(w)).map(stem);
+
 export function relevantNotes(query: string, files: VaultFile[], limit = 3): string[] {
-  const words = (s: string) => new Set(s.toLowerCase().match(/\p{L}{4,}/gu) ?? []);
-  const q = words(query);
-  if (!q.size) return [];
-  const scored: Array<{ score: number; line: string }> = [];
-  for (const f of files) {
-    for (const raw of f.content.split('\n')) {
-      const line = raw.replace(/^[-#>\s]+/, '').trim();
-      if (line.length < 12 || line.startsWith('---')) continue;
-      const w = words(line);
-      let hits = 0;
-      for (const x of q) if (w.has(x)) hits++;
-      if (hits) scored.push({ score: hits / Math.sqrt(w.size + 1), line: line.slice(0, 160) });
-    }
-  }
-  return scored.sort((a, b) => b.score - a.score).slice(0, limit).map((s) => s.line);
+  const q = [...new Set(terms(query))];
+  if (!q.length) return [];
+  const lines = files.flatMap((f) => f.content.split('\n').map((raw) => raw.replace(/^[-#>\s]+/, '').trim())).filter((l) => l.length >= 12 && !l.startsWith('---'));
+  const docs = lines.map(terms);
+  const mean = docs.reduce((n, d) => n + d.length, 0) / (docs.length || 1);
+  const df = new Map<string, number>();
+  for (const d of docs) for (const w of new Set(d)) df.set(w, (df.get(w) ?? 0) + 1);
+  return docs
+    .map((d, i) => {
+      let score = 0;
+      for (const t of q) {
+        const tf = d.filter((w) => w === t).length;
+        if (!tf) continue;
+        const n = df.get(t) ?? 0;
+        score += (Math.log(1 + (docs.length - n + 0.5) / (n + 0.5)) * tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * (d.length / mean)));
+      }
+      return { score, line: lines[i].slice(0, 160) };
+    })
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((r) => r.line);
 }

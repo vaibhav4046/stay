@@ -31,7 +31,8 @@
     "screenshots": "node scripts/screenshots.mjs",
     "data:false-alarms": "vitest run --config vitest.data.config.ts --silent=false",
     "eval:gate": "vitest run tests/unit/evalGate.test.ts --silent=false",
-    "eval:cost": "node scripts/eval/cost.mjs"
+    "eval:cost": "node scripts/eval/cost.mjs",
+    "eval:retrieval": "vitest run tests/unit/retrievalEval.test.ts --silent=false"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

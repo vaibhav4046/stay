@@ -21,6 +21,7 @@ Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-
 | LLM evaluation and QA | Three blind safety sets, a report card (rule and judge marks), independent exam writers | `npm run eval:safety`, `eval:score` |
 | Regression gate in CI | Every score that needs no model, against a saved baseline; the table is in the run's summary | `npm run eval:gate` |
 | AI assurance | Safety gates before any model, an escalation to human help, injection and medication limits, audited claims | [Safety and privacy](#safety-and-privacy) |
+| Retrieval (RAG) | The few notes sent to the model, BM25 against two baselines | `npm run eval:retrieval` |
 | Baseline against AI | Word rules against a safety model, on the same sentences | [The hard problem](#the-hard-problem-notice-danger-before-any-model-writes-a-reply) |
 | Data pipeline and SQL | 23,700 real requests: fingerprint, quality checks, PostgreSQL, report by SQL | `npm run data:false-alarms` |
 | Cost and latency | Measured token counts priced from the public list | `npm run eval:cost`, `eval:timing` |
@@ -79,6 +80,18 @@ The blind sets above are small and written by an AI. For false alarms there is r
 | False medication alarms | 1 ("find repair shop that will diagnosis dead car battery": the rule takes "diagnosis" as medical) |
 
 **The insight:** plain task requests almost never set the rules off. The false alarms come from idiom and exaggeration, which this set has little of. It says nothing about misses.
+
+## Finding the right note (retrieval)
+
+Before a voice reply, Stay picks up to three lines from your own notes and sends only those to the model. 48 questions about 4 invented people, written by a separate agent that did not read the code. The question: is the needed note among the three? `npm run eval:retrieval`
+
+| Method | Needed note found |
+|---|---|
+| Dumb baseline: the three newest facts | 8 of 48 |
+| Shared words (the method before) | 22 of 48 |
+| BM25 search formula (in the app now) | 30 of 48 |
+
+It still misses 18 of 48, mostly where the question uses other words than the note. Meaning-based (vector) search would be the next step; it is not built.
 
 ## Cost of the model per 1,000 turns
 
