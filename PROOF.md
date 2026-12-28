@@ -205,6 +205,20 @@ $ git checkout bca69b4 && npm run eval:safety      # the experiment
 fourth    rules + own model: missed 20 of 60, false alarms 5 of 60
 ```
 
+### Search over your own notes
+
+```
+$ npm run eval:find
+all          words    first 35 of 72, in the first three 36 of 72
+all          meaning  first 64 of 72, in the first three 71 of 72
+all          both     first 54 of 72, in the first three 68 of 72
+other-words  words    first 0 of 36, in the first three 0 of 36
+other-words  meaning  first 28 of 36, in the first three 35 of 36
+other-words  both     first 18 of 36, in the first three 32 of 36
+```
+
+One model was tried, chosen before the exam was read. About 8 ms a search on this cloud machine after the notes are read once; not measured on a phone.
+
 ### Not run, or not done
 
 - No person with ADHD and no screen reader user has used this build. The test kit (`docs/USER_TEST.md`) has not been run.

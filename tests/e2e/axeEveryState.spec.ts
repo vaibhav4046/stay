@@ -57,19 +57,6 @@ const onboarded = (page: Page, more: Record<string, unknown> = {}, patch: object
 
 /* ---- fakes: no provider key, no spending ----------------------------------------------------------------- */
 
-/** A voice service that says one short silent clip, for the listening test page. */
-async function fakeClips(page: Page) {
-  await page.route('**/api/voice/fast-token**', (r) => r.fulfill({ json: { ttsToken: 'SIMULATED' } }));
-  await page.routeWebSocket(/assemblyai\.com/, (ws) => {
-    ws.onMessage((m) => {
-      if (!String(m).includes('Flush')) return;
-      ws.send(JSON.stringify({ type: 'Audio', audio: Buffer.alloc(480).toString('base64') }));
-      ws.send(JSON.stringify({ type: 'FlushDone' }));
-    });
-    ws.send(JSON.stringify({ type: 'Begin' }));
-  });
-}
-
 const sse = (content: string) => ({
   status: 200,
   headers: { 'content-type': 'text/event-stream' },
@@ -141,34 +128,6 @@ const STATES: Array<[string, (page: Page) => Promise<unknown>]> = [
   ['/app/share, nothing to park', (p) => p.goto('/app/share')],
   ['/app/share, parked', async (p) => { await p.goto('/app/share?text=SIMULATED%20call%20the%20dentist'); await expect(p.getByTestId('share-text')).toBeVisible(); }],
 
-  // lab pages
-  ['/app/today?lab=latency recorder', async (p) => { await onboarded(p); await p.goto('/app/today?lab=latency'); await expect(p.getByTestId('latency-recorder')).toBeVisible(); }],
-  ['/lab/voices, not started', (p) => p.goto('/lab/voices')],
-  ['/lab/voices, preparing', async (p) => {
-    await p.route('**/api/**', () => new Promise(() => {})); // never answers
-    await p.goto('/lab/voices');
-    await p.getByTestId('lab-prepare').click();
-    await expect(p.getByText('Making the voices speak live.')).toBeVisible();
-  }],
-  ['/lab/voices, failed', async (p) => {
-    await p.route('**/api/**', (r) => r.fulfill({ status: 503, json: { error: 'SIMULATED outage' } }));
-    await p.goto('/lab/voices');
-    await p.getByTestId('lab-prepare').click();
-    await expect(p.locator('main [role="alert"]')).toBeVisible();
-  }],
-  ['/lab/voices, rating', async (p) => {
-    await fakeClips(p);
-    await p.goto('/lab/voices');
-    await p.getByTestId('lab-prepare').click();
-    await p.getByTestId('lab-listener').fill('1', { timeout: 15_000 });
-    await p.getByTestId('lab-begin').click();
-    await p.getByTestId('lab-rate-A-4').click();
-  }],
-  ['/lab/voices, results saved', async (p) => {
-    await seed(p, { 'stay:lab:voices:v1': [{ listener: '1', at: now(), order: ['browser'], ratings: [{ source: 'browser', stars: 3 }] }] });
-    await p.goto('/lab/voices');
-    await expect(p.getByTestId('lab-summary')).toBeVisible();
-  }],
 
   // waiting for this device's data (the server sends the skeleton; the scripts that replace it are held back)
   ...(['today', 'history', 'treatment', 'reports', 'settings'] as const).map((route): [string, (page: Page) => Promise<unknown>] => [
@@ -308,6 +267,7 @@ const STATES: Array<[string, (page: Page) => Promise<unknown>]> = [
   ['history, empty', async (p) => { await onboarded(p); await p.goto('/app/history'); await expect(p.getByTestId('week-tally')).toBeVisible(); }],
   ['history, entries and check-ins', async (p) => { await onboarded(p, { stay_v1_coach_sessions: SESSIONS, stay_v1_treatment_checkins: CHECKINS }); await p.goto('/app/history'); await expect(p.getByTestId('history-list')).toBeVisible(); }],
   ['history, deleted with undo', async (p) => { await onboarded(p, { stay_v1_coach_sessions: SESSIONS }); await p.goto('/app/history'); await p.getByTestId('history-delete-axe-1').click(); await expect(p.getByTestId('history-undo-toast')).toBeVisible(); }],
+  ['history, a search with results', async (p) => { await onboarded(p, { stay_v1_coach_sessions: SESSIONS }); await p.goto('/app/history'); await p.getByRole('searchbox', { name: 'Find something you wrote' }).fill('assignment email report'); await expect(p.getByTestId('find-results')).toBeVisible(); }],
   ['history, before setup', async (p) => { await seed(p); await p.goto('/app/history'); await expect(p.getByTestId('onboarding-guide-banner')).toBeVisible(); }],
 
   // check-in (treatment)

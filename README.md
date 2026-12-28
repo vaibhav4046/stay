@@ -13,6 +13,20 @@ Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-
 - **Live site:** https://stay-two-swart.vercel.app/app/today. It runs the `master` branch; Vercel publishes each push to it.
 - [`docs/DESIGN_PRINCIPLES.md`](docs/DESIGN_PRINCIPLES.md)
 
+## Find something you wrote
+
+People with ADHD write a thought down and then cannot find it, because they look for it with different words. The History page searches everything they wrote, on their device: by words at once, and by meaning after one download of about 35 MB from Stay itself (all-MiniLM-L6-v2 run with ONNX; no third party is asked, nothing typed is sent).
+
+Measured on a blind set, committed before the search code: 6 invented people, 180 notes, 72 searches, half of them in other words than the note (`npm run eval:find`).
+
+| Right note in the first three | All 72 | 36 in other words |
+|---|---|---|
+| Words (BM25), the starting point | 36 | 0 |
+| **Meaning (what ships)** | **71** | **35** |
+| Hybrid (both, merged by rank) | 68 | 32 |
+
+**Hybrid search lost.** When the words differ, the word list is mostly wrong guesses, and merging gave them an equal vote. It is not used. The choice of meaning over hybrid was made after seeing this table, so read 71 as slightly hopeful. The set is small, invented and English only.
+
 ## What this project shows
 
 | Skill | Where to look | Proof |
