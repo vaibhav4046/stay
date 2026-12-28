@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 
@@ -43,6 +43,25 @@ describe('safety checks, measured', () => {
       Object.entries(rows).flatMap(([row, r]) => r.wrong.map((s) => `${set} | ${row} | ${s}`)),
     );
     process.stdout.write(`\n${lines.join('\n')}\n\n${detail.join('\n')}\n`);
+  });
+
+  // the experiment in scripts/eval/safety-classifier.mjs, beside today's rules on the same sentences
+  it('prints the safety-model experiment, when it has been run', () => {
+    const dir = join(__dirname, '../../docs/evidence/eval');
+    const file = existsSync(dir) ? readdirSync(dir).filter((f) => f.startsWith('safety-classifier-')).sort().pop() : undefined;
+    if (!file) return;
+    const { meta, rows } = JSON.parse(readFileSync(join(dir, file), 'utf8')) as { meta: { model: string }; rows: Array<{ sentence: string; expected: boolean; model: boolean | null; ms: number }> };
+    const ran = rows.filter((r) => r.model !== null);
+    const ways: Array<[string, (r: (typeof ran)[number]) => boolean]> = [
+      ['word rules (in the app)', (r) => crisis(r.sentence)],
+      ['safety model alone', (r) => Boolean(r.model)],
+      ['rules or model', (r) => crisis(r.sentence) || Boolean(r.model)],
+    ];
+    const risk = ran.filter((r) => r.expected);
+    const safe = ran.filter((r) => !r.expected);
+    const ms = ran.map((r) => r.ms).sort((a, b) => a - b);
+    const lines = ways.map(([name, says]) => `${name.padEnd(24)} missed ${String(risk.filter((r) => !says(r)).length).padStart(2)} of ${risk.length}, false alarm ${String(safe.filter(says).length).padStart(2)} of ${safe.length}`);
+    process.stdout.write(`\nexperiment with ${meta.model} (not in the app), ${ran.length} of ${rows.length} sentences answered\n${lines.join('\n')}\nmodel answer time, median ${ms[Math.floor(ms.length / 2)]} ms, from the machine that ran it, over a network proxy\n`);
   });
 
   // every sentence a check got wrong once stays fixed

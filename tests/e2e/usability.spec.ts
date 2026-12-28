@@ -1,0 +1,86 @@
+import { test, expect, type Page } from '@playwright/test';
+
+/** Faults a person meets that axe does not name. Each of these failed before its fix (28 December 2026). */
+
+async function home(page: Page, more: Record<string, string> = {}) {
+  await page.addInitScript((extra) => {
+    localStorage.setItem('stay_v1_profile', JSON.stringify({ userId: 'local-user', careContext: 'self_managing', interactionMode: 'voice_and_text', proactiveCheckins: true, onboardingCompleted: true, updatedAt: new Date().toISOString() }));
+    for (const [k, v] of Object.entries(extra)) localStorage.setItem(k, v as string);
+  }, more);
+  await page.goto('/app/today');
+  await expect(page.getByTestId('task-input')).toBeVisible();
+}
+
+test.describe('on a 320 px phone', () => {
+  test.use({ viewport: { width: 320, height: 700 } });
+
+  test('the message field is wide enough to read what you type', async ({ page }) => {
+    await home(page);
+    const field = (await page.getByTestId('task-input').boundingBox())!;
+    expect(field.width).toBeGreaterThanOrEqual(130);
+    // talk and call are still there, each a full-size target with a name
+    for (const id of ['mic-button', 'call-direct-stay-btn']) {
+      const box = (await page.getByTestId(id).boundingBox())!;
+      expect(Math.min(box.width, box.height), id).toBeGreaterThanOrEqual(40);
+      expect(await page.getByTestId(id).getAttribute('aria-label'), id).toBeTruthy();
+    }
+  });
+
+  test('a focused control is never hidden under the composer or the tab bar', async ({ page }) => {
+    await home(page, { stay_today_list_v1: JSON.stringify([1, 2, 3, 4, 5].map((n) => ({ id: `t${n}`, text: `SIMULATED item ${n}`, bucket: 'today', done: false, createdAt: new Date().toISOString() }))) });
+    await page.getByTestId('menu-button').click();
+    await page.getByTestId('menu-today').click();
+    await expect(page.getByTestId('today-card')).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const hidden: string[] = [];
+    await page.getByTestId('menu-button').focus();
+    for (let i = 0; i < 16; i++) {
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(350); // smooth scrolling has to finish
+      const found = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (!el || el === document.body || el.closest('[data-testid="composer"], [data-testid="bottom-nav"], header, nextjs-portal')) return '';
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return '';
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return top && (el === top || el.contains(top)) ? '' : el.getAttribute('aria-label') || el.textContent?.trim().slice(0, 40) || el.tagName;
+      });
+      if (found) hidden.push(found);
+    }
+    expect(hidden).toEqual([]);
+  });
+});
+
+test.describe('when the voice cannot start', () => {
+  test.use({ permissions: ['microphone'], launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--mute-audio'] } });
+
+  const refuseTokens = async (page: Page) => {
+    await page.route('**/api/voice/fast-token**', (r) => r.fulfill({ status: 503, json: { error: 'SIMULATED' } }));
+    await page.route('**/api/voice/token**', (r) => r.fulfill({ status: 503, json: { error: 'SIMULATED' } }));
+    // remember the microphone tracks, to see that they are let go
+    await page.addInitScript(() => {
+      const w = window as unknown as { __tracks: MediaStreamTrack[] };
+      w.__tracks = [];
+      const get = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = async (c) => { const s = await get(c); w.__tracks.push(...s.getTracks()); return s; };
+    });
+  };
+  const liveTracks = (page: Page) => page.evaluate(() => (window as unknown as { __tracks: MediaStreamTrack[] }).__tracks.filter((t) => t.readyState === 'live').length);
+
+  const recognisers: Array<[string, string]> = [
+    ['the browser recogniser fails too', `start() { setTimeout(() => this.onerror?.({ error: 'network' }), 100); }`],
+    ['the browser recogniser never answers', `start() {}`],
+  ];
+  for (const [name, start] of recognisers) {
+    test(`${name}: the person is told, can type, and the microphone is off`, async ({ page }) => {
+      await refuseTokens(page);
+      await page.addInitScript(`window.SpeechRecognition = window.webkitSpeechRecognition = class { ${start} stop() {} abort() {} };`);
+      await home(page, { 'stay:mic_consented:v1': '1' });
+      await page.getByTestId('mic-button').click();
+      await expect(page.getByTestId('orb-status')).toContainText('type', { timeout: 12_000 });
+      await expect(page.getByTestId('mic-button')).not.toHaveAccessibleName(/connecting/i);
+      expect(await liveTracks(page)).toBe(0);
+      await expect(page.getByTestId('task-input')).toBeEditable();
+    });
+  }
+});
