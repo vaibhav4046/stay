@@ -56,6 +56,7 @@ import {
   detectMedicationAdviceRequest,
 } from '@/lib/safety/crisis';
 import { serverSeesCrisis } from '@/lib/safety/askServer';
+import { createReplyHold } from '@/lib/safety/holdReply';
 import {
   ProposeCoachingPlanToolArgsSchema,
   RecordSessionOutcomeToolArgsSchema,
@@ -1237,9 +1238,12 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
   }, [stopPlaybackQueue, dispatchVoiceEvent]);
 
   // Words the device rules let through are also read by the server's check (askServer.ts); it can only add the help panel
+  const replyHoldRef = useRef(createReplyHold());
   const askServerAboutRisk = useCallback(
     (text: string) => {
-      void serverSeesCrisis(text).then((risk) => {
+      const check = serverSeesCrisis(text);
+      replyHoldRef.current.wait(check); // the standard voice's reply waits for the answer (holdReply.ts)
+      void check.then((risk) => {
         if (!risk) return;
         disconnectVoiceSession();
         optionsRef.current.onCrisisDetected?.(crisisMessage());
@@ -2543,6 +2547,8 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
         }
 
         const type = msg.type as string;
+
+        if (!(socket instanceof FastSocket) && replyHoldRef.current.offer(type, () => socket.onmessage?.(event))) return;
 
         if (type === 'session.ready') {
           sessionReadyRef.current = true;
