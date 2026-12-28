@@ -258,7 +258,15 @@ fifth     all three (the app): missed 26 of 100, false alarms 13 of 100
 
 `npm run data:false-alarms`: with both models too, 8 crisis alarms in 23,695 public requests (3.4 in 10,000).
 
-Run once on the fifth set after the design was fixed. The standalone server build (as in the Docker image) was started on this machine and reported `meaningModel: on`. Not yet measured on the live site.
+Run once on the fifth set after the design was fixed. The standalone server build (as in the Docker image) was started on this machine and reported `meaningModel: on`.
+
+Published on 28 December 2026 ([pull request 37](https://github.com/vaibhav4046/stay/pull/37), `bab843a`) and checked on the live site:
+
+```
+live cases wrong: 0 of 15      # six of them caught by the meaning guard only; first call 3.0 s (model loading), then about 0.15 s
+browser tests on the live site (standard voice faked, search real): 11 passed
+page sweep, desktop and 320 px: problems: 0
+```
 
 ### Not run, or not done
 
