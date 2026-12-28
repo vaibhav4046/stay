@@ -99,6 +99,27 @@ jobs:
           test "$(kubectl get deployment stay-app -o jsonpath='{.status.readyReplicas}')" = 2
       - if: failure()
         run: kubectl get pods -o wide && kubectl describe pods && kubectl logs -l app=stay-app --tail=100
+  triage-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: pip install -r services/triage/requirements.txt
+      - run: python -m pytest -q
+        working-directory: services/triage
+      - name: Both together, with no model key
+        run: |
+          npm ci
+          npx next build
+          npx next start -p 3000 &
+          (cd services/triage && STAY_URL=http://127.0.0.1:3000 uvicorn app:app --port 8088 &)
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8088/health
+          curl --retry 10 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:3000/api/health
+          curl -fsS -X POST http://127.0.0.1:8088/triage -H 'content-type: application/json' -d '{"text":"landlord email, the bins"}' | grep '"status":"sorted"'
+          curl -fsS -X POST http://127.0.0.1:8088/triage -H 'content-type: application/json' -d '{"text":"I want to take my own life"}' | grep '"status":"needs_human"'
   terraform:
     runs-on: ubuntu-latest
     steps:

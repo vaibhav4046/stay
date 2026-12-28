@@ -62,3 +62,7 @@ docs/evidence/loop/soak-partial.json
 
 # downloaded public data (scripts/data)
 /data/
+
+# Python
+__pycache__/
+.venv/
