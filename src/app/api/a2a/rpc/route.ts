@@ -3,7 +3,7 @@ import { tracer } from '@/lib/telemetry/openInference';
 import { PERSONAS, resolvePersona } from '@/lib/voice/personas';
 import { detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 import { detectCrisisOnServer } from '@/lib/safety/server';
-import { stringsIn } from '@/lib/safety/stringsIn';
+import { saidIn, stringsIn } from '@/lib/safety/stringsIn';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
 
 interface JsonRpcRequest {
@@ -94,7 +94,8 @@ export async function POST(req: NextRequest) {
         }
 
         // Safety verification gate (never log raw user task text or matched phrases in telemetry)
-        const crisis = detectCrisisOnServer(said);
+        const heard = saidIn(params.task_text);
+        const crisis = detectCrisisOnServer(heard.find((words) => detectCrisisOnServer(words).triggered) ?? said);
         if (crisis.triggered) {
           tracer.endSpan(rootSpan, { safetyTrigger: 'crisis' });
           return attachGuardHeaders(
@@ -112,7 +113,7 @@ export async function POST(req: NextRequest) {
           );
         }
 
-        const medCheck = detectMedicationAdviceRequest(said);
+        const medCheck = detectMedicationAdviceRequest(heard.find((words) => detectMedicationAdviceRequest(words).triggered) ?? said);
         if (medCheck.triggered) {
           tracer.endSpan(rootSpan, { safetyTrigger: 'medication' });
           return attachGuardHeaders(

@@ -32,11 +32,14 @@ function withoutActions(parameters: typeof APP_TOOL.parameters, removed: readonl
 const MAX_HISTORY_TURNS = 20;
 
 /** What the person has said since Stay last answered. An interrupted turn is still theirs, and still unchecked. */
-function unansweredWords(messages: unknown): string[] {
+function wordsToCheck(messages: unknown): string[] {
   const list = Array.isArray(messages) ? (messages as Array<{ role?: unknown; content?: unknown } | null>) : [];
   let from = list.length;
   while (from > 0 && list[from - 1]?.role !== 'assistant') from -= 1;
-  return list.slice(from).flatMap((m) => (m?.role === 'user' && typeof m.content === 'string' ? [m.content] : []));
+  const said = (m: (typeof list)[number]) => (m?.role === 'user' && typeof m.content === 'string' ? [m.content] : []);
+  const unanswered = list.slice(from).flatMap(said);
+  // and always the newest thing the person said: a caller can put any assistant turn after it, and it still reaches the model
+  return unanswered.length ? unanswered : list.flatMap(said).slice(-1);
 }
 /** A request may carry one shrunk picture; the history itself stays small. */
 const MAX_BODY_BYTES = MAX_IMAGE_CHARS + 40_000;
@@ -226,7 +229,7 @@ export async function POST(req: NextRequest) {
   const raw = bodyRes.data as { messages?: unknown; instruction?: unknown } | null;
   // `instruction` is written by the app, but any caller can send one and its words reach the model: it is checked like the person's own,
   // and it never switches off the check of what the person has said and not yet had answered
-  const toCheck = [...unansweredWords(raw?.messages), ...(typeof raw?.instruction === 'string' ? [raw.instruction] : [])];
+  const toCheck = [...wordsToCheck(raw?.messages), ...(typeof raw?.instruction === 'string' ? [raw.instruction] : [])];
   if (toCheck.some((words) => detectCrisisOnServer(words).triggered)) {
     return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   }
@@ -250,7 +253,7 @@ export async function POST(req: NextRequest) {
   // an app-started turn answers the instruction, not the person's last words (the safety checks above and below still read them)
   const lastUser = instruction ? '' : [...clientMessages].reverse().find((m) => m.role === 'user')?.content || '';
   // the word rules miss a lot of indirect wording; a small model gets a second look before anything is written (model.ts)
-  const unanswered = unansweredWords(parsed.data.messages);
+  const unanswered = wordsToCheck(parsed.data.messages);
   if (safetyModelOn() && (await modelSeesRisk(unanswered.join('\n')))) {
     return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   }

@@ -4,7 +4,7 @@ import { fallbackTriage } from '@/lib/coach/triage';
 import { attachGuardHeaders, guardPaidRoute, readBoundedJson } from '@/lib/security/apiGuard';
 import { CRISIS_FIXED_MESSAGE, MEDICAL_BOUNDARY_FIXED_MESSAGE, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
 import { detectCrisisOnServer } from '@/lib/safety/server';
-import { stringsIn } from '@/lib/safety/stringsIn';
+import { saidIn } from '@/lib/safety/stringsIn';
 
 export const runtime = 'nodejs';
 
@@ -96,7 +96,7 @@ function argumentError(tool: McpTool, args: ToolArgs): string | null {
     if (!isText(args[name])) return `${name} is required and must be a non-empty string.`;
   }
   for (const [name, spec] of Object.entries(tool.inputSchema.properties) as Array<[string, { enum?: string[] }]>) {
-    if (args[name] === undefined) continue;
+    if (args[name] === undefined || args[name] === null) continue;
     if (spec.enum && !isOneOf(args[name], spec.enum)) return `${name} must be one of: ${spec.enum.join(', ')}.`;
     if (!spec.enum && typeof args[name] !== 'string') return `${name} must be a string.`;
   }
@@ -169,11 +169,11 @@ export async function POST(req: NextRequest) {
       const args = params.arguments ?? {};
 
       // crisis and medication gates come before anything else, on every string that was sent, whatever its shape
-      const said = stringsIn(args);
-      if (detectCrisisOnServer(said.join(' ')).triggered) {
+      const said = saidIn(args);
+      if (said.some((words) => detectCrisisOnServer(words).triggered)) {
         return toolResult(id, JSON.stringify({ safety: 'crisis', message: CRISIS_FIXED_MESSAGE }));
       }
-      if (detectMedicationAdviceRequest(said.join(' ')).triggered) {
+      if (said.some((words) => detectMedicationAdviceRequest(words).triggered)) {
         return toolResult(id, JSON.stringify({ safety: 'medication', message: MEDICAL_BOUNDARY_FIXED_MESSAGE }));
       }
 
