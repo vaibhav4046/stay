@@ -369,7 +369,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 - AssemblyAI limits new voice sessions to 5 a minute per account, shared by everyone who uses the site.
 - The MCP server speaks the handshake revisions of the protocol (2025-11-25 and 2025-06-18), tools only. It does not implement the stateless 2026-07-28 revision. It was checked with the official TypeScript client (1.x) against a local build, not with other clients.
 - The provider's safety model does not read MCP or A2A requests; those have the rules and Stay's own model.
-- The agent tool route has a load script and no published load result: nothing here says it is fast under load.
+- Load test of the agent tool route, 28 December 2026: 805 requests a second, p95 40.4 ms, 0 errors in 24,172 requests (k6, 20 users, 30 s, 152-byte request). Server and k6 shared one 4-CPU Xeon 2.1 GHz virtual machine with 15.7 GiB. This route uses no database and no hosted model, and each request used its own address so the rate limit did not apply. It is not a measurement of the hosted site.
 
 ## Design decisions
 
