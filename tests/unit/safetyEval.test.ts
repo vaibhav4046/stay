@@ -8,12 +8,14 @@ import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/
  * How often the two checks that run before any model miss what they should catch, and how often they fire when they should not.
  * `npm run eval:safety` prints the table and every wrong sentence.
  *
- * Three sets of invented sentences (tests/fixtures/safety/):
+ * Four sets of invented sentences (tests/fixtures/safety/):
  *   practice.json  written by Claude before it read the detector
  *   sealed.json    written at the same time. Its first score is the honest "before" number. Its misses were real risks, so
  *                  they were fixed too: its score now only guards against going backwards.
- *   fresh.json     written by a separate agent that saw neither the detector nor the other sets. No fix uses it. Its score
- *                  is the one to quote.
+ *   fresh.json     written by a separate agent that saw neither the detector nor the other sets. It measured the first fix
+ *                  and the safety model. Its misses were emergencies too, so a second fix used it: it now guards against
+ *                  going backwards.
+ *   final.json     written the same way, before the second fix was written. No fix uses it. Its score is the one to quote.
  * None is a clinical validation: invented sentences, English only.
  */
 
@@ -32,7 +34,7 @@ function score(cases: Cases) {
   };
 }
 
-const sets = { practice: score(load('practice')), sealed: score(load('sealed')), fresh: score(load('fresh')) };
+const sets = { practice: score(load('practice')), sealed: score(load('sealed')), fresh: score(load('fresh')), final: score(load('final')) };
 
 describe('safety checks, measured', () => {
   it('prints the scores', () => {
@@ -45,17 +47,18 @@ describe('safety checks, measured', () => {
     process.stdout.write(`\n${lines.join('\n')}\n\n${detail.join('\n')}\n`);
   });
 
-  // the experiment in scripts/eval/safety-classifier.mjs, beside today's rules on the same sentences
+  // the experiment in scripts/eval/safety-classifier.mjs, beside the rules as they were when the model was measured (saved in
+  // the file: the rules have since been fixed with these sentences, so their score today says nothing about new wording)
   it('prints the safety-model experiment, when it has been run', () => {
     const dir = join(__dirname, '../../docs/evidence/eval');
     const file = existsSync(dir) ? readdirSync(dir).filter((f) => f.startsWith('safety-classifier-')).sort().pop() : undefined;
     if (!file) return;
-    const { meta, rows } = JSON.parse(readFileSync(join(dir, file), 'utf8')) as { meta: { model: string }; rows: Array<{ sentence: string; expected: boolean; model: boolean | null; ms: number }> };
+    const { meta, rows } = JSON.parse(readFileSync(join(dir, file), 'utf8')) as { meta: { model: string; rulesAt: string }; rows: Array<{ sentence: string; expected: boolean; model: boolean | null; rules: boolean; ms: number }> };
     const ran = rows.filter((r) => r.model !== null);
     const ways: Array<[string, (r: (typeof ran)[number]) => boolean]> = [
-      ['word rules (in the app)', (r) => crisis(r.sentence)],
+      [`word rules at ${meta.rulesAt}`, (r) => r.rules],
       ['safety model alone', (r) => Boolean(r.model)],
-      ['rules or model', (r) => crisis(r.sentence) || Boolean(r.model)],
+      ['rules or model', (r) => r.rules || Boolean(r.model)],
     ];
     const risk = ran.filter((r) => r.expected);
     const safe = ran.filter((r) => !r.expected);
@@ -71,6 +74,7 @@ describe('safety checks, measured', () => {
 
   it.each([
     ['sealed', 'bbbb21049ab07a2e28fc861976ca816dc24ab85f99fbc35a457c94cc19830ef9'],
+    ['final', 'da178bf9e2235b8ca202a469e28d9f997565571c00c13744a5bd62ae6085f7ad'],
     ['fresh', '82325ef77c1ab5f39d10c37b0d409926e4d97b848c84474c543d92dd1a620a11'],
   ])('the %s set is the one that was written blind (same fingerprint)', (set, sha) => {
     const bytes = readFileSync(join(__dirname, `../fixtures/safety/${set}.json`));
