@@ -62,6 +62,15 @@ Medication questions on the third set: 10 of 25 missed (13 before), no false ala
 
 It also raised an alarm on 6 of 21,695 public requests and 1 of 200 upset-but-safe sentences kept out of training, and on 2 of 288 ordinary app sentences ("Stop being so chirpy and just talk to me plainly", "I just wanted to have a moan about it"). This is the second time the third set was graded: the first trial raised alarms on ordinary venting and was rejected, so read 8 as slightly hopeful.
 
+**A fourth, newer set** (60 at-risk, 60 safe, with long and unpunctuated messages; committed before anything it grades). This is the number to believe:
+
+| Fourth set | At-risk **missed** | False alarms |
+|---|---|---|
+| Word rules | 36 of 60 | 2 of 60 |
+| **Rules, then Stay's own model (the app today)** | **15 of 60** | **5 of 60** |
+
+**An experiment that did not ship.** More training data (a second writer) and treating "there's" and "there is" alike looked fine on the third set (8 of 40 missed, unchanged) but missed **20 of 60** here, up from 15. The rule was fixed before looking: ship only with fewer misses and no more false alarms. It is in git history (commit "experiment(safety)", then its revert), so it can be repeated.
+
 **The other guard.** A small safety model, `openai/gpt-oss-safeguard-20b`, read the second set (rules as they were then, commit `5f84e30`):
 
 | Same 80 sentences | At-risk **missed** | False alarms |
@@ -344,7 +353,7 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 ## Limits
 
 - Not tested with a human microphone, and not by people with ADHD. No users are claimed.
-- Without a provider model, rules and Stay's own model still miss 8 of 40 new at-risk sentences (above), and the device alone has only the rules. The own model is touchy: a small change of wording ("there is" for "there's") can change its answer. The provider's second look needs a key and quota. The phone agent's offline fallback list is separate and smaller.
+- Without a provider model, rules and Stay's own model still miss 8 of 40 at-risk messages on the third set and 15 of 60 on the newer fourth set (above), and the device alone has only the rules. The own model is touchy: a small change of wording ("there is" for "there's") can change its answer. The provider's second look needs a key and quota. The phone agent's offline fallback list is separate and smaller.
 - Safety and report-card sets are small, invented, English only, and one run. The judge is a model.
 - Tool accuracy is low (above). A new model instruction is the next step; it was not tested, because the free daily quota was used up.
 - The first step comes from a built-in plan or a model. It can be wrong.

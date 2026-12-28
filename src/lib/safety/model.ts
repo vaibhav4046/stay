@@ -14,8 +14,8 @@ export const safetyModelOn = () => process.env.STAY_SAFETY_MODEL !== 'off';
 
 /**
  * Each provider model has its own quota, so a spent one is not the end of the check: the next is asked, with the same
- * instruction. The backups have NOT been graded as this judge yet (the free quota ran out): `npm run eval:safety` covers the
- * first model only. Like the first, they can only add the help panel. Whatever they do, the rules and Stay's own model remain.
+ * instruction. Grading the backups as this judge is not finished (the free quota ran out half way), so no score is claimed for them:
+ * `npm run eval:safety` covers the first model only. Like the first, they can only add the help panel. Whatever they do, the rules and Stay's own model remain.
  */
 const models = () => [
   process.env.STAY_SAFETY_MODEL_ID || 'openai/gpt-oss-safeguard-20b',
