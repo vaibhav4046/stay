@@ -1609,10 +1609,11 @@ export class FastSocket {
       } catch {
         // not JSON: nothing to say
       }
-      // The person's own words are checked by the app before they get here. What can arrive here is the picture path: the server
-      // read the model's reply to a picture and stopped it (crisis wording in the picture, or an instruction about medication).
+      // The person's own words are checked by the app before they get here. What can arrive here is the picture path (the server
+      // read the model's reply to a picture and stopped it) or, when switched on, the server's second look at the words
+      // (src/lib/safety/model.ts). Either way a crisis answer must show help: silence here would leave the person alone.
       if (image && safety === 'medication' && gen === this.genId) return this.speakOnly(MEDICAL_BOUNDARY_FIXED_MESSAGE);
-      if (image && safety === 'crisis' && gen === this.genId) {
+      if (safety === 'crisis' && gen === this.genId) {
         this.emit({ type: 'safety.blocked', safety });
         return this.finishSilently();
       }

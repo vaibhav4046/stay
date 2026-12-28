@@ -2935,7 +2935,7 @@ export function useVoiceAgent(options: UseVoiceAgentOptions = {}) {
         }
 
         if (type === 'safety.blocked') {
-          // the server stopped a reply to a picture because of crisis wording in it: same screen as when the person's own words trigger it
+          // the server saw a crisis the app did not (in a picture, or with its second look): same screen as when the words trigger it here
           disconnectVoiceSession();
           optionsRef.current.onCrisisDetected?.(crisisMessage());
           return;

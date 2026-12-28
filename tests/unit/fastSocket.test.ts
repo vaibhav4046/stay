@@ -711,6 +711,15 @@ describe('FastSocket', () => {
     expect(types()).toContain('reply.done');
   });
 
+  it('a crisis the server alone found in spoken words: the app is told, so help is shown', async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ safety: 'crisis' }), { headers: { 'content-type': 'application/json' } }));
+    const { stt } = await open();
+    stt.push({ type: 'Turn', transcript: 'the taxes can wait, I will not be needing them.', end_of_turn: true, turn_order: 0 });
+    await tick(20);
+    expect(types()).toContain('safety.blocked');
+    expect(types()).not.toContain('reply.audio');
+  });
+
   it('forwards mic audio to speech-to-text as bytes and closes cleanly on session.end', async () => {
     const { s, stt, tts } = await open();
     s.send(JSON.stringify({ type: 'input.audio', audio: 'AAECAw==' }));

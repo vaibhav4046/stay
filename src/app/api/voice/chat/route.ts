@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+import { modelSeesRisk, safetyModelOn } from '@/lib/safety/model';
 import { APP_TOOL, buildServerVoiceSystemPrompt } from '@/lib/voice/agentTool';
 import { carriesAnswer } from '@/lib/conversation/sse';
 import { isOverloaded } from '@/lib/conversation/overload';
@@ -236,6 +237,10 @@ export async function POST(req: NextRequest) {
   }
   if (detectMedicationAdviceRequest(lastUser).triggered) {
     return attachGuardHeaders(NextResponse.json({ safety: 'medication' }), guard);
+  }
+  // opt-in: the word rules miss a lot of indirect wording; a small model gets a second look before anything is written
+  if (safetyModelOn() && (await modelSeesRisk(lastUser))) {
+    return attachGuardHeaders(NextResponse.json({ safety: 'crisis' }), guard);
   }
 
   // a question about Stay itself gets its straight answer at once (no model, no delay, nothing invented)
