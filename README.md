@@ -138,7 +138,7 @@ Reviewing with an AI coding agent? [`REVIEWERS.md`](REVIEWERS.md) has the file m
 
 ## Accessibility
 
-`npm run axe` runs axe with WCAG 2.0, 2.1 and 2.2 A and AA rules and axe's best practices, at all impact levels, on 90 states at two widths (1280 px and 320 px): 180 checks. It also fails on sideways scrolling. The first run failed 52 of them; the faults are fixed. Target size is judged with the floating bars laid into the page, and a separate test checks that a focused control is not hidden under them.
+`npm run axe` runs axe with WCAG 2.0, 2.1 and 2.2 A and AA rules and axe's best practices, at all impact levels, on 91 states at two widths (1280 px and 320 px): 182 checks. It also fails on sideways scrolling. The first run, on 180 checks, failed 52 (some through faults in the test itself); the faults are fixed. Target size is judged with the floating bars laid into the page, and a separate test checks that a focused control is not hidden under them.
 
 axe checks what a machine can check. **No screen reader user and no person with ADHD has tested this.**
 
