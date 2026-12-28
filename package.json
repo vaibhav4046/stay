@@ -21,7 +21,8 @@
     "test:db": "vitest run --config vitest.integration.config.ts",
     "up": "docker compose up --build",
     "measure": "node scripts/measure-history-api.mjs",
-    "cost": "node infra/aws/cost.mjs"
+    "cost": "node infra/aws/cost.mjs",
+    "eval:safety": "vitest run tests/unit/safetyEval.test.ts --silent=false"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

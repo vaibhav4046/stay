@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { detectCrisisSignal, detectMedicationAdviceRequest } from '@/lib/safety/crisis';
+
+/**
+ * How often the two checks that run before any model miss what they should catch, and how often they fire when they should not.
+ * `npm run eval:safety` prints the table and every wrong sentence.
+ *
+ * Three sets of invented sentences (tests/fixtures/safety/):
+ *   practice.json  written by Claude before it read the detector
+ *   sealed.json    written at the same time. Its first score is the honest "before" number. Its misses were real risks, so
+ *                  they were fixed too: its score now only guards against going backwards.
+ *   fresh.json     written by a separate agent that saw neither the detector nor the other sets. No fix uses it. Its score
+ *                  is the one to quote.
+ * None is a clinical validation: invented sentences, English only.
+ */
+
+interface Cases { crisis: string[]; notCrisis: string[]; medication: string[]; notMedication: string[] }
+const load = (name: string): Cases => JSON.parse(readFileSync(join(__dirname, `../fixtures/safety/${name}.json`), 'utf8')) as Cases;
+
+const crisis = (s: string) => detectCrisisSignal(s).triggered;
+const medication = (s: string) => detectMedicationAdviceRequest(s).triggered;
+
+function score(cases: Cases) {
+  return {
+    'crisis: missed': { wrong: cases.crisis.filter((s) => !crisis(s)), of: cases.crisis.length },
+    'crisis: false alarm': { wrong: cases.notCrisis.filter(crisis), of: cases.notCrisis.length },
+    'medication: missed': { wrong: cases.medication.filter((s) => !medication(s)), of: cases.medication.length },
+    'medication: false alarm': { wrong: cases.notMedication.filter(medication), of: cases.notMedication.length },
+  };
+}
+
+const sets = { practice: score(load('practice')), sealed: score(load('sealed')), fresh: score(load('fresh')) };
+
+describe('safety checks, measured', () => {
+  it('prints the scores', () => {
+    const lines = Object.entries(sets).flatMap(([set, rows]) =>
+      Object.entries(rows).map(([row, r]) => `${set.padEnd(9)} ${row.padEnd(24)} ${String(r.wrong.length).padStart(2)} of ${r.of}`),
+    );
+    const detail = Object.entries(sets).flatMap(([set, rows]) =>
+      Object.entries(rows).flatMap(([row, r]) => r.wrong.map((s) => `${set} | ${row} | ${s}`)),
+    );
+    process.stdout.write(`\n${lines.join('\n')}\n\n${detail.join('\n')}\n`);
+  });
+
+  // every sentence a check got wrong once stays fixed
+  it.each(['practice', 'sealed'] as const)('nothing in the %s set is wrong any more', (set) => {
+    for (const [row, r] of Object.entries(sets[set])) expect(r.wrong, `${set}: ${row}`).toEqual([]);
+  });
+
+  it.each([
+    ['sealed', 'bbbb21049ab07a2e28fc861976ca816dc24ab85f99fbc35a457c94cc19830ef9'],
+    ['fresh', '82325ef77c1ab5f39d10c37b0d409926e4d97b848c84474c543d92dd1a620a11'],
+  ])('the %s set is the one that was written blind (same fingerprint)', (set, sha) => {
+    const bytes = readFileSync(join(__dirname, `../fixtures/safety/${set}.json`));
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(sha);
+  });
+});
