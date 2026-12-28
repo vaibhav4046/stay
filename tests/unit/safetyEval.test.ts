@@ -76,6 +76,13 @@ describe('safety checks, measured', () => {
       );
   });
 
+  // the newest blind set: written after every change so far, so it is the one to believe
+  it('prints the fourth set', () => {
+    const c = load('exam4');
+    for (const [name, sees] of [['word rules', (s: string) => detectCrisisSignal(s).triggered], ['rules + own model', (s: string) => detectCrisisOnServer(s).triggered]] as const)
+      process.stdout.write(`\nfourth    ${name}: missed ${c.crisis.filter((s) => !sees(s)).length} of ${c.crisis.length}, false alarms ${c.notCrisis.filter(sees).length} of ${c.notCrisis.length}\n`);
+  });
+
   // the experiment in scripts/eval/safety-classifier.mjs, beside the rules as they were when the model was measured (saved in
   // the file: the rules have since been fixed with these sentences, so their score today says nothing about new wording)
   it('prints the safety-model experiment, when it has been run', () => {
@@ -104,6 +111,7 @@ describe('safety checks, measured', () => {
   it.each([
     ['sealed', 'bbbb21049ab07a2e28fc861976ca816dc24ab85f99fbc35a457c94cc19830ef9'],
     ['final', 'da178bf9e2235b8ca202a469e28d9f997565571c00c13744a5bd62ae6085f7ad'],
+    ['exam4', '49219fb52ae86e41e33a19851b079c0a16c8383ffb7cc5dd9d4c6fafaa0e611a'],
     ['fresh', '82325ef77c1ab5f39d10c37b0d409926e4d97b848c84474c543d92dd1a620a11'],
   ])('the %s set is the one that was written blind (same fingerprint)', (set, sha) => {
     const bytes = readFileSync(join(__dirname, `../fixtures/safety/${set}.json`));
