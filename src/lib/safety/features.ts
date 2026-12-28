@@ -11,31 +11,8 @@ const hash = (s: string) => {
   return (h >>> 0) % BUCKETS;
 };
 
-/** "there's", "theres" and "there is" must count as the same words, or a small change of spelling changes the answer. */
-const SHORT_FORMS: Record<string, string> = {
-  im: 'i am', ive: 'i have', dont: 'do not', cant: 'can not', wont: 'will not', isnt: 'is not', arent: 'are not', doesnt: 'does not', didnt: 'did not',
-  wasnt: 'was not', couldnt: 'could not', wouldnt: 'would not', shouldnt: 'should not', theres: 'there is', thats: 'that is', whats: 'what is',
-  youre: 'you are', theyre: 'they are', gonna: 'going to', wanna: 'want to', gotta: 'got to', cannot: 'can not',
-};
-const plain = (text: string) =>
-  text
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/[’‘]/g, "'")
-    .replace(/\bwon't\b/g, 'will not')
-    .replace(/\bcan't\b/g, 'can not')
-    .replace(/n't\b/g, ' not')
-    .replace(/'re\b/g, ' are')
-    .replace(/'ve\b/g, ' have')
-    .replace(/'m\b/g, ' am')
-    .replace(/'ll\b/g, ' will')
-    .replace(/'d\b/g, ' would')
-    .replace(/\b(it|he|she|that|there|what|here|who)'s\b/g, '$1 is')
-    .replace(/'/g, '')
-    .replace(/\b[a-z]+\b/g, (w) => SHORT_FORMS[w] ?? w);
-
 export function features(text: string): Map<number, number> {
-  const words = plain(text).match(/[\p{L}\p{N}]+/gu)?.slice(0, 200) ?? [];
+  const words = text.normalize('NFKC').toLowerCase().replace(/[’‘']/g, '').match(/[\p{L}\p{N}]+/gu)?.slice(0, 200) ?? [];
   const counts = new Map<number, number>();
   const add = (k: string) => {
     const i = hash(k);
