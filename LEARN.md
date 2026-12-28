@@ -104,6 +104,12 @@ Each part has two explanations: for an engineer, and for a five-year-old.
 
 **Five-year-old.** Before answering, look in the right drawer. Count how often you open the right one.
 
+## 18. Review what you made quieter
+
+**Engineer.** Every exception added to a safety rule is a place where something dangerous can now pass. Ours let "overdosed on caffeine pills" through. Test the exception with its nearest dangerous neighbours, and have someone else try to break it.
+
+**Five-year-old.** You told the alarm to ignore toast smoke. Check it still rings when the toaster is on fire.
+
 ## Five interview questions
 
 1. **Why a cookie and not a token in localStorage?** A script on the page can read localStorage and send the token away. It cannot read an HttpOnly cookie. It can still act while the page is open.
