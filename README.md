@@ -14,6 +14,20 @@ Built on **AssemblyAI Universal-3.6 Pro** (speech to text) and **AssemblyAI TTS-
 - **Film, 3 min 38 s:** [`public/demo/stay-pix-film.mp4`](public/demo/stay-pix-film.mp4): an impatient user tests Stay in one real call (synthetic voice-over, effects and music; [how it was made](docs/evidence/film/README.md))
 - [`docs/DESIGN_PRINCIPLES.md`](docs/DESIGN_PRINCIPLES.md) · [`HACKATHON_SUBMISSION.md`](HACKATHON_SUBMISSION.md) · [`docs/loop/LEDGER.md`](docs/loop/LEDGER.md)
 
+## What this project shows
+
+| Skill | Where to look | Proof |
+|---|---|---|
+| LLM evaluation and QA | Three blind safety sets, a report card (rule and judge marks), independent exam writers | `npm run eval:safety`, `eval:score` |
+| Regression gate in CI | Every score that needs no model, against a saved baseline; the table is in the run's summary | `npm run eval:gate` |
+| AI assurance | Safety gates before any model, an escalation to human help, injection and medication limits, audited claims | [Safety and privacy](#safety-and-privacy) |
+| Baseline against AI | Word rules against a safety model, on the same sentences | [The hard problem](#the-hard-problem-notice-danger-before-any-model-writes-a-reply) |
+| Data pipeline and SQL | 23,700 real requests: fingerprint, quality checks, PostgreSQL, report by SQL | `npm run data:false-alarms` |
+| Cost and latency | Measured token counts priced from the public list | `npm run eval:cost`, `eval:timing` |
+| Agents and MCP | A typed app tool (zod), an MCP route (`src/app/api/mcp`), a phone agent (mocks only) | `npx vitest run` |
+| Containers and cloud | Docker Compose, Kubernetes on a throwaway cluster in CI, Terraform (validated only) | [CI](.github/workflows/ci.yml) |
+| Accessibility | axe on every route and state at two widths | `npm run axe` |
+
 ## The problem
 
 An adult with ADHD can know exactly what to do and still not start. Stay takes one sentence about the task and gives back one small step. People talk to it late at night and on bad days. So some of them will say something that needs a person, not a productivity tool.
@@ -52,6 +66,23 @@ npm run eval:safety
 - The app can use it as a second look: `STAY_SAFETY_MODEL=on`. **It is off by default, and the live site does not use it.** It can only add the help panel. If it fails, is slow or is out of quota, the app behaves as without it. Switching it on is the most useful next step.
 
 The earlier numbers can be printed again: `git checkout a537796 && npm run eval:safety` (before this branch), `git checkout 18fa158` (before the second fix). These sentences are invented, English only, and few. This is **not** a clinical validation.
+
+## Real data: false alarms on 23,695 requests
+
+The blind sets above are small and written by an AI. For false alarms there is real data: [CLINC150](https://github.com/clinc/oos-eval) (Larson et al., EMNLP 2019, licence CC BY 3.0), requests typed by many crowd workers. None is about danger or medication advice.
+
+`npm run data:false-alarms` downloads the file, checks its fingerprint and every row, loads it into PostgreSQL with what each check said, and reports by SQL:
+
+| 23,695 requests (5 repeats dropped) | Result |
+|---|---|
+| False crisis alarms | 0 |
+| False medication alarms | 1 ("find repair shop that will diagnosis dead car battery": the rule takes "diagnosis" as medical) |
+
+**The insight:** plain task requests almost never set the rules off. The false alarms come from idiom and exaggeration, which this set has little of. It says nothing about misses.
+
+## Cost of the model per 1,000 turns
+
+`npm run eval:cost`: a reply about USD 0.26, the optional safety look about USD 0.04. Token counts were measured on 28 December 2026; prices are Groq's public list. The reply tokens were counted on `gpt-oss-20b` (same prompt), because the free daily quota of the product model was used up. Speech to text and the voice are billed by AssemblyAI and are not included.
 
 ## Report card: the model behind the replies
 
@@ -138,6 +169,8 @@ npm run dev
 |---|---|
 | Types and unit tests | `npx tsc --noEmit && npx vitest run` |
 | Database tests (real PostgreSQL) | `npm run db:up && npm run test:db` |
+| Score gate and public-data pipeline | `npm run eval:gate`, `npm run db:up && npm run data:false-alarms` |
+| Kubernetes (needs a cluster) | the `kubernetes` job in [CI](.github/workflows/ci.yml) is the script |
 | Browser tests | `npm run build && npx playwright test` |
 | axe on every route and state, desktop and 320 px | `npm run axe` |
 | Safety, gate, report card, timing | `npm run eval:safety`, `eval:tools`, `eval:score`, `eval:timing` |
@@ -286,6 +319,8 @@ It does not remove what you made by hand: the certificate, the DNS record and an
 - Tool accuracy is low (above). A new model instruction is the next step; it was not tested, because the free daily quota was used up.
 - The first step comes from a built-in plan or a model. It can be wrong.
 - Restore from a file brings back history and check-ins only, not memory or settings.
+- The Kubernetes files have run only on a throwaway cluster in CI. The database there keeps nothing.
+- The cost figure comes from a few turns. A long conversation costs more.
 - AssemblyAI TTS speaks English, Spanish, French, German, Italian and Portuguese. Other languages get a text reply with a note.
 - The phone line is not deployed. The phone agent was tested with mocks only.
 - Per-language error rates are not shown any more: the raw files were not saved.

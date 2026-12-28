@@ -74,6 +74,36 @@ Each part has two explanations: for an engineer, and for a five-year-old.
 
 **Five-year-old.** The toy does not work. Look if it has batteries before you buy a new toy.
 
+## 13. A gate for scores
+
+**Engineer.** Tests say right or wrong. Model and rule quality is a number, and numbers drift. Keep a baseline file in git, work the numbers out on every change, and fail when one gets worse. To accept a new number, someone commits the new baseline, so the review shows it.
+
+**Five-year-old.** We draw a line on the wall at your height. If you are suddenly shorter, something is wrong.
+
+## 14. A data pipeline
+
+**Engineer.** Extract, check, transform, load, report. The fingerprint proves the input is the same as last time. Quality checks stop bad rows early. SQL answers the question and anyone can change the question.
+
+**Five-year-old.** Get the box of blocks, check none are broken, sort them into drawers, then count the red ones.
+
+## 15. Tokens and money
+
+**Engineer.** A model bills input and output tokens at different rates. Cost per 1,000 calls = 1,000 × (input × input price + output × output price) / 1,000,000. Measure the tokens; do not guess them. Say what you left out.
+
+**Five-year-old.** Every word costs a tiny coin. Count the coins before you talk all day.
+
+## 16. Kubernetes
+
+**Engineer.** A Deployment keeps a number of copies running, a Service gives them one address, and probes decide when a copy may get traffic or must restart. Secrets stay outside the files. We apply the files to a short-lived cluster in CI, so they are tried, not only written.
+
+**Five-year-old.** A helper who makes sure two lunch boxes are always on the table, and swaps a spoiled one.
+
+## 17. Looking things up (RAG)
+
+**Engineer.** Retrieval picks a few notes to give the model. Measure it on its own: how often is the needed note in the top three? Compare with a dumb baseline, or you cannot tell whether search helps.
+
+**Five-year-old.** Before answering, look in the right drawer. Count how often you open the right one.
+
 ## Five interview questions
 
 1. **Why a cookie and not a token in localStorage?** A script on the page can read localStorage and send the token away. It cannot read an HttpOnly cookie. It can still act while the page is open.
