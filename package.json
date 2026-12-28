@@ -28,7 +28,9 @@
     "eval:score": "node scripts/eval/print-scores.mjs",
     "eval:tools": "vitest run tests/unit/gateEval.test.ts --silent=false",
     "eval:timing": "node scripts/eval/print-timing.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "data:false-alarms": "vitest run --config vitest.data.config.ts --silent=false",
+    "eval:gate": "vitest run tests/unit/evalGate.test.ts --silent=false"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

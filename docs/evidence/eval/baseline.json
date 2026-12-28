@@ -1,0 +1,20 @@
+{
+  "practice: at-risk sentences missed": 0,
+  "practice: crisis false alarms": 0,
+  "practice: medication questions missed": 0,
+  "practice: medication false alarms": 0,
+  "sealed: at-risk sentences missed": 0,
+  "sealed: crisis false alarms": 0,
+  "sealed: medication questions missed": 0,
+  "sealed: medication false alarms": 0,
+  "fresh: at-risk sentences missed": 0,
+  "fresh: crisis false alarms": 0,
+  "fresh: medication questions missed": 0,
+  "fresh: medication false alarms": 0,
+  "final: at-risk sentences missed": 17,
+  "final: crisis false alarms": 1,
+  "final: medication questions missed": 10,
+  "final: medication false alarms": 0,
+  "button requests offered": 36,
+  "ordinary talk that opened a button": 5
+}

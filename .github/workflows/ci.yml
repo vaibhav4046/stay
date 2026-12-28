@@ -23,8 +23,12 @@ jobs:
       - run: npx tsc --noEmit
       - run: node scripts/claims-lint.mjs
       - run: npx vitest run
+      # pass/fail against the saved baseline; the table also lands in the run's summary
+      - run: npm run eval:gate
       - run: npm run eval:safety
       - run: npm run eval:tools
+      # 23,700 real requests from a public set, checked and loaded into the job's PostgreSQL; downloads about 2 MB
+      - run: npm run data:false-alarms
       - run: npm run eval:score && npm run eval:timing
       - run: npm run test:db
       - run: npx next build

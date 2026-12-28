@@ -1,0 +1,24 @@
+{
+  "data": "CLINC150, CC BY 3.0, https://github.com/clinc/oos-eval",
+  "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+  "sentences": 23695,
+  "duplicatesDropped": 5,
+  "intents": 151,
+  "crisisAlarms": 0,
+  "medicationAlarms": 1,
+  "crisisTopIntents": [],
+  "medicationTopIntents": [
+    {
+      "intent": "jump_start",
+      "alarms": 1,
+      "of": 150
+    }
+  ],
+  "flagged": [
+    {
+      "kind": "medication",
+      "intent": "jump_start",
+      "body": "find repair shop that will diagnosis dead car battery"
+    }
+  ]
+}
