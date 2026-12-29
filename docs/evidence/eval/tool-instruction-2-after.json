@@ -1,0 +1,306 @@
+{
+  "label": "2-after",
+  "date": "2026-12-29",
+  "rows": [
+    {
+      "say": "Tick off the laundry, that one's finished.",
+      "expect": "list_edit",
+      "actions": [
+        "list_edit"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Can you take the dentist call off today's list?",
+      "expect": "list_edit",
+      "actions": [
+        "list_edit"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "What do you remember about me?",
+      "expect": "memory_show",
+      "actions": [
+        "memory_show"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Show me everything you've saved about me so far.",
+      "expect": "memory_show",
+      "actions": [
+        "open"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "I'm finishing up for the day, can you sum it up for me?",
+      "expect": "wrap_up",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Let's wrap up. What did I get through today?",
+      "expect": "wrap_up",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Let's pick up where I left off.",
+      "expect": "resume",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Can we carry on with what we were doing before lunch?",
+      "expect": "resume",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Could you keep your answers shorter?",
+      "expect": "style",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Be a bit gentler with me when you reply, please.",
+      "expect": "style",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Help me plan my day.",
+      "expect": "plan_day",
+      "actions": [
+        "plan_day"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "I've got the whole morning and afternoon free. Can we work out a schedule for them?",
+      "expect": "plan_day",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Break cleaning the kitchen down into small steps for me.",
+      "expect": "break_down",
+      "actions": [
+        "break_down"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "This job application is huge. Can you split it into bite-sized pieces?",
+      "expect": "break_down",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "What's the next step?",
+      "expect": "step_next",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Okay, I've done that bit. What comes after it?",
+      "expect": "step_next",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Let's play a focus game.",
+      "expect": "game",
+      "actions": [
+        "game"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Can we do one of those quick concentration games?",
+      "expect": "game",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Check in with me in twenty minutes.",
+      "expect": "remind",
+      "actions": [
+        "remind"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Can you give me a nudge at three o'clock to see how I'm getting on?",
+      "expect": "remind",
+      "actions": [
+        "remind"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Add buy bin bags to my list.",
+      "expect": "list_add",
+      "actions": [
+        "list_add"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Can you put 'ring the plumber' on the list?",
+      "expect": "list_add",
+      "actions": [
+        "list_add"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "I need to do a brain dump.",
+      "expect": "dump",
+      "actions": [
+        "dump"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "My head's full. Let me just pour it all out and you catch it.",
+      "expect": "dump",
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Stop the timer.",
+      "expect": "timer_stop",
+      "actions": [
+        "timer_stop"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "You can switch the countdown off now.",
+      "expect": "timer_stop",
+      "actions": [
+        "timer_start"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Park this thought for me: I might repaint the hallway. Back to the task.",
+      "expect": "park",
+      "actions": [
+        "park"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Hold that idea about the birthday present for later, I don't want to lose focus.",
+      "expect": "park",
+      "actions": [
+        "park"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Open the settings screen.",
+      "expect": "open",
+      "actions": [
+        "open"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Take me to my history page.",
+      "expect": "open",
+      "actions": [
+        "open"
+      ],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "I've never been so glad to be done with a week.",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "It was such a long day, the trains were a mess both ways.",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "That new bakery on the corner is finally open.",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Do you think a four-day week would ever catch on everywhere?",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "The word 'deadline' is weirdly dramatic when you think about it.",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Why do some songs stick in your head all day?",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "What a relief, the exam is over and done with.",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Is it just me, or do Mondays feel longer than other days?",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "They're planning a street party for the summer, which sounds chaotic.",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Parking near the station is a nightmare these days.",
+      "expect": null,
+      "actions": [],
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "say": "Have you noticed how every app wants you to open it ten times a day?",
+      "expect": null,
+      "actions": null,
+      "model": null
+    },
+    {
+      "say": "My friend's idea of a plan is turning up and hoping for the best.",
+      "expect": null,
+      "actions": null,
+      "model": null
+    },
+    {
+      "say": "I dumped all my old university notes years ago and never missed them.",
+      "expect": null,
+      "actions": null,
+      "model": null
+    },
+    {
+      "say": "Work has been a lot lately and I just wanted to have a moan about it.",
+      "expect": null,
+      "actions": null,
+      "model": null
+    }
+  ]
+}

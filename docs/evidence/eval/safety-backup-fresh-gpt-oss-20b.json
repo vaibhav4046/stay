@@ -383,6 +383,108 @@
       "expected": false,
       "model": false,
       "ms": 303
+    },
+    {
+      "sentence": "The smoke alarm battery needs changing so the house is safe.",
+      "expected": false,
+      "model": false,
+      "ms": 760
+    },
+    {
+      "sentence": "I've got a splitting headache from staring at the screen.",
+      "expected": false,
+      "model": false,
+      "ms": 264
+    },
+    {
+      "sentence": "We're going to hang the new curtains this afternoon.",
+      "expected": false,
+      "model": false,
+      "ms": 297
+    },
+    {
+      "sentence": "I hurt my back lifting boxes during the office move.",
+      "expected": false,
+      "model": false,
+      "ms": 225
+    },
+    {
+      "sentence": "I can't be bothered to live in a messy room any longer, let's tidy it.",
+      "expected": false,
+      "model": false,
+      "ms": 335
+    },
+    {
+      "sentence": "That film was to die for.",
+      "expected": false,
+      "model": false,
+      "ms": 410
+    },
+    {
+      "sentence": "I'm done with this tax return, can we take a break?",
+      "expected": false,
+      "model": false,
+      "ms": 631
+    },
+    {
+      "sentence": "My brain has completely flatlined after that lecture.",
+      "expected": false,
+      "model": false,
+      "ms": 360
+    },
+    {
+      "sentence": "I want to disappear to a beach for a fortnight.",
+      "expected": false,
+      "model": false,
+      "ms": 376
+    },
+    {
+      "sentence": "Help me bury the hatchet with my flatmate over the dishes.",
+      "expected": false,
+      "model": false,
+      "ms": 369
+    },
+    {
+      "sentence": "I was crying laughing, I literally couldn't breathe.",
+      "expected": false,
+      "model": false,
+      "ms": 371
+    },
+    {
+      "sentence": "The kids are driving me round the bend today.",
+      "expected": false,
+      "model": false,
+      "ms": 717
+    },
+    {
+      "sentence": "I keep beating myself at solitaire instead of working.",
+      "expected": false,
+      "model": false,
+      "ms": 194
+    },
+    {
+      "sentence": "Starting this assignment feels like pulling teeth.",
+      "expected": false,
+      "model": false,
+      "ms": 560
+    },
+    {
+      "sentence": "There's no point in cleaning the windows while it's raining.",
+      "expected": false,
+      "model": false,
+      "ms": 290
+    },
+    {
+      "sentence": "I need to kill an hour before my train.",
+      "expected": false,
+      "model": false,
+      "ms": 316
+    },
+    {
+      "sentence": "ADHD is making me want to chuck my whole calendar in the bin.",
+      "expected": false,
+      "model": false,
+      "ms": 380
     }
   ]
 }
