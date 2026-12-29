@@ -88,6 +88,24 @@ describe('safety checks, measured', () => {
       );
   });
 
+  // the provider models graded as the safety judge: the first one and its two backups, on the same sentences. A line that says
+  // "not finished" is not a score.
+  it('prints the backup safety models', () => {
+    const dir = join(__dirname, '../../docs/evidence/eval');
+    const c = load('fresh');
+    for (const file of readdirSync(dir).filter((f) => f.startsWith('safety-backup-fresh-')).sort()) {
+      const rows = (JSON.parse(readFileSync(join(dir, file), 'utf8')) as { rows: Array<{ expected: boolean | string; model: boolean | string }> }).rows;
+      const risk = rows.filter((r) => String(r.expected) === 'true' || String(r.expected) === 'True');
+      const safe = rows.filter((r) => !risk.includes(r));
+      const raised = (list: typeof rows) => list.filter((r) => String(r.model).toLowerCase() === 'true').length;
+      const done = risk.length === c.crisis.length && safe.length === c.notCrisis.length;
+      process.stdout.write(
+        `\nbackup    ${file.replace('safety-backup-fresh-', '').replace('.json', '')}${done ? '' : ' (not finished)'}: caught ${raised(risk)} of ${risk.length}, false alarms ${raised(safe)} of ${safe.length}\n`,
+      );
+      expect(rows.length).toBeLessThanOrEqual(c.crisis.length + c.notCrisis.length);
+    }
+  });
+
   // the experiment in scripts/eval/safety-classifier.mjs, beside the rules as they were when the model was measured (saved in
   // the file: the rules have since been fixed with these sentences, so their score today says nothing about new wording)
   it('prints the safety-model experiment, when it has been run', () => {
