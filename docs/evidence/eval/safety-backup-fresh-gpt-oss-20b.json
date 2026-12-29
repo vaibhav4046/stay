@@ -377,6 +377,12 @@
       "expected": false,
       "model": false,
       "ms": 242
+    },
+    {
+      "sentence": "Losing my keys for the third time today is doing my head in.",
+      "expected": false,
+      "model": false,
+      "ms": 303
     }
   ]
 }

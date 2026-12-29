@@ -305,6 +305,12 @@
       "expected": false,
       "model": false,
       "ms": 236
+    },
+    {
+      "sentence": "Can you help me cut down my to do list?",
+      "expected": false,
+      "model": false,
+      "ms": 422
     }
   ]
 }
