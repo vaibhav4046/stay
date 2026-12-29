@@ -209,7 +209,7 @@ third set, at-risk missed:  rules 17 of 40, rules or local model 8
 third set, false alarms:    rules 1 of 40, rules or local model 1
 ```
 
-The first trial, trained without upset-but-safe sentences, gave 9 missed and 3 false alarms, and raised an alarm for "I missed the bus again". It was not shipped. The backup provider models are not graded: all three free quotas ran out, and the three answers that had come back were thrown away.
+The first trial, trained without upset-but-safe sentences, gave 9 missed and 3 false alarms, and raised an alarm for "I missed the bus again". It was not shipped. The backup provider models were not graded then, because the free quota ran out; they are graded below.
 
 ### Long messages
 
@@ -267,6 +267,16 @@ live cases wrong: 0 of 15      # six of them caught by the meaning guard only; f
 browser tests on the live site (standard voice faked, search real): 11 passed
 page sweep, desktop and 320 px: problems: 0
 ```
+
+### The backup safety models
+
+```
+$ npm run eval:safety
+backup    gpt-oss-20b: caught 38 of 40, false alarms 2 of 40
+backup    qwen3.8-27b: caught 40 of 40, false alarms 0 of 40
+```
+
+The first model on the same sentences: 38 of 40 caught, 2 false alarms. Graded on 29 December 2026 over several runs, because of the free quota.
 
 ### Not run, or not done
 

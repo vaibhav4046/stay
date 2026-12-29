@@ -6,9 +6,10 @@
  *
  * The same sentences each time: from tests/fixtures/eval/gate.json (written by an agent that did not read the code), the first
  * two requests for each action and every third sentence that asks for nothing. Writes
- * docs/evidence/eval/tool-instruction-<label>.json; `npm run eval:score` prints the runs side by side.
+ * docs/evidence/eval/tool-instruction-<label>.json; `npm run eval:score` prints the runs side by side. Run again with the same
+ * label to fill in only the sentences no model answered (the free quota can end mid-run).
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const [label, base = 'http://127.0.0.1:3000'] = process.argv.slice(2);
 if (!label) throw new Error('give the run a label');
@@ -21,9 +22,10 @@ const cases = [
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rows = [];
 const OUT = `docs/evidence/eval/tool-instruction-${label}.json`;
+const answered = new Map((existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')).rows : []).filter((r) => r.actions !== null).map((r) => [r.say, r]));
 
 for (const c of cases) {
-  let row = { say: c.say, expect: c.action, actions: null, model: null };
+  let row = answered.get(c.say) ?? { say: c.say, expect: c.action, actions: null, model: null };
   for (let attempt = 0; attempt < 4 && row.actions === null; attempt++) {
     await sleep(attempt ? 30_000 : 6000);
     const res = await fetch(`${base}/api/voice/chat`, { method: 'POST', headers: { 'content-type': 'application/json', origin: base }, body: JSON.stringify({ messages: [{ role: 'user', content: c.say }], withTools: true }) });
